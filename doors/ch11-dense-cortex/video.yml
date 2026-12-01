@@ -1,0 +1,81 @@
+# Door spec for render/compose_door.py: cards shown one after another.
+# Text from Ch.11, reworded with the chapter's own phrasing
+# (Introduction, Abstract, Sec. 3 and Sec. 5.3).
+reference: "Herlyng et al., Numerical Analysis and Scientific Computing: an Anthology, 2026"
+link: "doi.org/10.1007/978-3-032-33428-2_14"
+paper_pdf: ../../papers/ch11-herlyng2026-woudschoten-arxiv.pdf  # arXiv version; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.02, 0.91, 0.568]  # title, authors and abstract, the text block centred; the e-mails are in the footer, outside the crop
+paper_mask: [[0.0, 0.2, 0.12, 0.8]]  # whites out the arXiv identifier in the left margin
+panel:
+  frames: results/clip3d
+colorbar:
+  colors: ["#1a2606", "#3f6a10", "#7fb81f", "#c6ec5a", "#f4ffd0"]  # lime, as clip_potassium_3d.py's K_CMAP
+  clim: [-5, 150]  # as rendered (µM)
+  range: [0, 150]
+  label: "rise in K⁺ in the gaps"
+  lo: "0"
+  hi: "0.15+ mM"  # the largest rise is 0.18 mM (check_checkpoints.txt, 1.5 ms); the colours stop at 0.15
+key: "white: the firing axon"
+tools:
+  - [FEniCSx, fenicsproject.org]
+  - [multiphenicsx, github.com/multiphenics/multiphenicsx]
+  - [PETSc, petsc.org]
+  - [hypre, github.com/hypre-space/hypre]
+  - [EMI-Mesh, github.com/scientificcomputing/emimesh]
+  - [fTetWild, github.com/wildmeshing/fTetWild]
+  - [PyVista, pyvista.org]
+rerun: "The simulation re-runs the openly published code on open data. Post-processing and visualisation are new."
+links:
+  - [Data, "IARPA MICrONS · microns-explorer.org"]
+  - [Code, github.com/hherlyng/knp-emi-cgx]
+thumbnail_t: 7.9  # the firing card at ~2 ms
+cards:
+  - {type: visual, dur: 3.2, phase: reveal, headline: "Dense reconstructions of cortical tissue: nerve and glial cells, separated by the tortuous extracellular space."}
+  - {type: text, dur: 2.4, bold: true, text: "An axon fires. Where does the potassium go?"}
+  - {type: visual, dur: 5.6, phase: fire, stamp: true, colorbar: true, slowdown: "one action potential, slowed down 1120×", slide_ms: 2.0}
+  - {type: visual, dur: 3.4, stills_ms: [2.0], stamp: true, headline: "Into the narrow gap around the axon first. From there it spreads rapidly through the extracellular space."}
+  - type: visual  # the astrocyte next to the axon at 2.5 ms (clip_glia.py; chapter Fig. 13A, Sec. 5.3)
+    dur: 3.4
+    frames: results/clip_glia
+    phase: orbit
+    stamp: true
+    colorbar: true
+    key: "white: the firing axon"
+    slowdown: "In the model, over half of this rise happens even without the spike."  # the line under the time stamp; README: control run, membrane mean 0.40 of 0.67 µM at 2.5 ms
+    cb: {colors: ["#1d3434", "#2f8f88", "#4fd8c4", "#8ffff0"], clim: [0.36, 1.51], label: "rise in the astrocyte's K⁺", lo: "0.4 µM", hi: "1.5 µM"}
+    headline: "In the astrocyte next to the axon, K⁺ rises too: most in slender processes closest to the neuron."
+  - type: visual
+    dur: 2.8
+    headline: "Modeling electrodiffusion in this tissue requires efficient numerical methods and robust implementations."
+    equations:  # KNP-EMI, chapter eqs (1), (5), (6), (7)-(8)
+      - ['\mathbf{J}_k = -D_k \nabla c_k - \frac{D_k z_k F}{RT}\, c_k \nabla\phi', "Nernst–Planck flux: diffusion and drift of Na⁺, K⁺, Cl⁻"]
+      - ['\frac{\partial c_k}{\partial t} + \nabla\cdot\mathbf{J}_k = f_k', "conservation of ions, in the cells and the extracellular space"]
+      - ['F \sum_k z_k \nabla\cdot\mathbf{J}_k = 0', "bulk electroneutrality"]
+      - ['C_m \frac{\partial\phi_m}{\partial t} + I_{\mathrm{ion}} = F \sum_k z_k\, \mathbf{J}_{k,i}\cdot\mathbf{n}_i', "the membrane as a capacitor, with φₘ = φᵢ − φₑ"]
+  - type: visual  # the coupled response across compartments (traces.py)
+    dur: 3.4
+    headline: "Potentials and ion concentrations are computed together, across the neuron, the extracellular space and the glia."
+    traces:
+      file: results/1AP/traces.json
+      x: t_ms
+      xlabel: "time (ms)"
+      digits: {axon_vm: 0, gap_K: 2, astro_vm: 1, astro_K: 1}
+      series:
+        - [axon_vm, "axon: membrane potential", "mV", "#e8e8e8", 1.0, 0.0]
+        - [gap_K, "next to the axon: extracellular K⁺", "mM", "#c6ec5a", 1.0, 0.0]
+        - [astro_vm, "astrocyte: membrane potential", "mV", "#3fbfb0", 1.0, 0.0]
+        - [astro_K, "astrocyte: rise in K⁺", "µM", "#9ff0e0", 1000.0, -101.414173]  # the first value (traces.json), so the rise starts at 0 and ends at 1.9 µM
+  - {type: tools, dur: 2.8}
+  - type: check  # numbers from check_checkpoints.py vs the chapter's Sec. 5 text
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Action potential peak", "64 mV", "~65 mV"]
+      - ["Change in the axon's K⁺ and Na⁺", "3.5 mM", "~4 mM"]
+      - ["Rise in the glial membrane potential", "0.66 mV", "0.6 mV"]
+    note: "About half of the glial rise is there even without the spike: the glia start slightly out of balance (control run without the stimulus).\nMesh regenerated from the public EM data; the published code and settings."
+  - type: paper  # last: the paper itself, with the funding from its acknowledgements
+    dur: 3.0
+    funding: "Supported by the Research Council of Norway (eX3, 270053), EU Horizon 2020 (EBRAINS 2.0, 101147319), the European Research Council (aCleanBrain, 101141807), Stiftelsen Kristian Gerhard Jebsen (K. G. Jebsen Centre for Brain Fluid Research) and Wellcome (313298/Z/24/Z)."

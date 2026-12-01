@@ -1,0 +1,13 @@
+# Single-case emimesh config for the Ch.11 mesh (arXiv 2512.03224, Sec. 3):
+# 5 µm cube, 20 nm isotropic voxels, the 100 largest cells, fTetWild envelope 18 nm.
+# `name` must stay "cortical_mm3": emimesh reads the fixed options (data source,
+# mip 2 = 32x32x40 nm, centre 225182-107314-22000, processing operations) from
+# external/emimesh/config_files/cortical_mm3.yml.
+name: cortical_mm3
+raw:
+  size: [5000]
+processing:
+  dx: 20
+  ncells: [100]
+meshing:
+  envelopsize: [18]

@@ -1,0 +1,14 @@
+# Variant of config.yml following the chapter text (arXiv 2512.03224, Sec. 2.1):
+# "ideal edge length (1-1.5 % of the bounding box length)". fTetWild's edge_length_r
+# is relative to the bounding-box diagonal; 0.0125 gives ~108 nm for the 5 µm cube.
+# The code at b81c9155 uses 50 * envelope (= 900 nm), which gives a coarser mesh
+# than the chapter's (Table 3: 1,219,172 KNP-EMI unknowns for L = 5 µm, N = 100).
+name: cortical_mm3
+raw:
+  size: [5000]
+processing:
+  dx: 20
+  ncells: [100]
+meshing:
+  envelopsize: [18]
+  edgelengthr: [0.0125]

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 2026 Rognes Advent Calendar</title>
-<meta name="description" content="The 2026 Rognes Advent Calendar. The first door opens on 1 December 2026.">
+<meta name="description" content="The 2026 Rognes Advent Calendar: 24 papers, each door a short video made by running the paper's openly published code again.">
 <style>
 :root {
   --bg: #000;  --panel: #0a0d0c;  --line: #1f2723;
@@ -74,14 +74,19 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <header>
     <div class="ribbon"></div>
     <h1>The 2026 Rognes Advent Calendar</h1>
-    <p class="status">The first door opens on <b>1 December 2026</b>.</p>
+    <p class="tagline">24 papers. Run each again.</p>
+    <p class="lede">From Marie E. Rognes and her team, one paper a day from 1 to 24 December.</p>
+    <p class="lede">Each door is a short video made by running the paper's openly published code again,
+      on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
+      simulations compute. The pipeline was built with Claude Code.</p>
+    <p class="status"><b>1</b> of 24 doors open · the next one opens on <b>2 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
     <h2 id="h-doors">December</h2>
     <nav class="doors">
-      <div class="tile" aria-label="1 December, not open yet">
-        <span class="num">1</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-1" aria-label="1 December, open">
+        <img src="media/01.jpg" alt=""><span class="num">1</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="2 December, not open yet">
         <span class="num">2</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="3 December, not open yet">
@@ -132,8 +137,30 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   </section>
 
   
+  <section aria-labelledby="h-open">
+    <h2 id="h-open">Open doors</h2>
+    <div class="open-doors">
+      <article class="door" id="dec-1">
+        <video src="media/01.mp4?v=d4a23a84" poster="media/01.jpg?v=694aa105" controls muted playsinline
+               preload="metadata" aria-label="the whole cube of reconstructed tissue, the question, the axon firing with potassium spreading through the gaps, the answer, the astrocyte, the equations, potentials and concentrations over time, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">1</span><span class="mon">December</span></div>
+          <p class="question">An axon fires. Where does the potassium go?</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation: one action potential (5 ms, 1.13 M unknowns) in 87 min on 10 cores, 9.9 GB. Matches the chapter&#39;s numbers.</p>
+          <a class="carousel" href="media/01.pdf?v=6004f3ed"><img src="media/01-slides.jpg?v=3f876813" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Herlyng et al., Numerical Analysis and Scientific Computing: an Anthology, 2026 · <a href="https://doi.org/10.1007/978-3-032-33428-2_14">doi.org/10.1007/978-3-032-33428-2_14</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/ch11-dense-cortex">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+  
 
-  <footer>One door opens every morning from 1 to 24 December.</footer>
+  <footer>One door opens every morning from 1 to 24 December. The code behind each door is at
+    <a href="https://github.com/meg-simula/advent-2026">github.com/meg-simula/advent-2026</a>.</footer>
 
 </div>
 </body>

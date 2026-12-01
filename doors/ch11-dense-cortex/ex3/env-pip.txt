@@ -1,0 +1,3 @@
+cgx==0.0.3
+gmsh==4.15.2
+multiphenicsx==0.3.9
