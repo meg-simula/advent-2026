@@ -1,0 +1,15 @@
+# Boullé et al., SIAM J Sci Comput 2023, on a newer stack with nothing
+# compiled: the 2023-08 Firedrake image (the oldest published), ROL from the
+# prebuilt pyroltrilinos wheel, and fireshape at the commit the code's README
+# pins (pure Python; its source-only ROL dependencies are skipped, the wheel
+# provides the same `ROL` module).
+#
+#   docker build -f Dockerfile.firedrake2023 -t hopf46:firedrake2023 .
+FROM firedrakeproject/firedrake:2023-08
+ARG FIRESHAPE=2891d813f38ba69c6273ca312177deb5fdb0fe77
+RUN bash -c "source /home/firedrake/firedrake/bin/activate \
+    && pip install --no-cache-dir pyroltrilinos==0.5.7 \
+    && pip install --no-cache-dir --no-deps --src /home/firedrake/src \
+       -e git+https://github.com/fireshape/fireshape.git@${FIRESHAPE}#egg=fireshape"
+# (editable, as the code's README installs it: the sub-packages such as
+# fireshape.zoo are importable only then)

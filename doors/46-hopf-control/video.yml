@@ -1,0 +1,83 @@
+# Door spec for render/compose_door.py: Boullé et al., SIAM J Sci Comput
+# 2023. Methods.
+# The paper's four examples at their Hopf points, then flow past an obstacle at the onset of vortex
+# shedding (a Hopf bifurcation), then the paper's shape optimisation that moves
+# that onset from Re 46 to Re 20, and both shedding at their onset (the paper's
+# Figs. 6-8), from the re-runs on the 2023-08 Firedrake image (README.md;
+# hopf_frames.py). Card text from the paper (sources noted per card).
+reference: "Boullé et al., SIAM Journal on Scientific Computing, 2023"
+link: "doi.org/10.1137/22M1474448"  # from the published PDF
+paper_pdf: ../../papers/46-boulle2023-sisc-arxiv.pdf  # arXiv version; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.05, 0.84, 0.368]  # title, authors, abstract, key words and AMS codes, the text block centred; the e-mails are in the footer, outside the crop
+paper_mask: [[0.0, 0.2, 0.09, 0.8]]  # whites out the arXiv identifier in the left margin
+panel:
+  frames: results/frames  # hopf_frames.py: circle, shape, shed
+colorbar:  # the shedding cards: vorticity (spin) of the computed flow
+  colors: ["#bde7db", "#4798ce", "#444282", "#1f1e1e", "#782c3f", "#e25f33", "#ffd4ac"]  # icefire
+  clim: [-1.5, 1.5]
+  label: "spin of the flow (vorticity)"
+  lo: "clockwise"
+  mid: "0"
+  hi: "anticlockwise"
+  outline: true
+tools:
+  - [Firedrake, firedrakeproject.org]
+  - [fireshape, github.com/fireshape/fireshape]
+  - [ROL, trilinos.github.io/rol.html]
+  - [PETSc, petsc.org]
+  - [SLEPc, slepc.upv.es]
+  - [MUMPS, mumps-solver.org]
+rerun: "The simulations re-run the openly published code, numerics unchanged, on the 2023 Firedrake image. Visualisation is new."  # small patches: Fig. 8 settings as arguments, one undefined variable set for Rayleigh–Bénard (README.md)
+links:
+  - [Code, github.com/NBoulle/Hopf_Control]
+thumbnail_t: 25.0  # the two wakes side by side
+cards:
+  # Abstract: "Numerical applications are presented in systems arising from
+  # biology and fluid dynamics, such as the FitzHugh-Nagumo model,
+  # Ginzburg-Landau equation, Rayleigh-Benard convection problem, and
+  # Navier-Stokes equations"; hopf_frames.py (modes): the three PDE examples'
+  # Hopf eigenmodes, one cycle of the linear oscillation at onset, and the
+  # neuron model's time course past its Hopf point (the repo's fhn.py as
+  # published); all from the paper's repository (README.md)
+  - {type: visual, dur: 5.5, phase: modes, slide_at: 0.4, headline: "Past a critical point, many systems start to oscillate."}  # the four examples named and labelled in the tiles
+  # Sec. 4.4: "the flow transitions from stationary to periodic at a critical
+  # Reynolds number, Re = Re_c, through a Hopf bifurcation"; the circle at its
+  # onset, Re 46.23 (navier_stokes.py, as Fig. 8 left), vorticity
+  - {type: visual, dur: 4.5, phase: circle, colorbar: true, key: "Re: flow speed × size ÷ viscosity", headline: "Flow past an obstacle creates a wake that swings from side to side above a critical speed (Re = 46 past a circle)."}  # "swings": vortex shedding in plain words; 2D, so a circle (cylinder), not a sphere
+  - {type: text, dur: 2.0, bold: true, text: "Can a new shape make the wake swing at a lower characteristic flow speed?"}
+  # Sec. 4.4: "We aim to control, i.e. advance or delay, the Hopf bifurcation
+  # by minimizing ... with respect to the shape of the domain"; "volumetric and
+  # barycentric constraints ... the area and location of the obstacle remain
+  # constant"; main.py, target 20 (as Fig. 7 left)
+  - type: visual
+    dur: 7.0
+    phase: shape
+    stamp: true
+    colorbar: true  # vorticity, as cards 2 and 5, on the close-up's wider range
+    cb:
+      colors: ["#bde7db", "#4798ce", "#444282", "#1f1e1e", "#782c3f", "#e25f33", "#ffd4ac"]  # icefire
+      clim: [-5, 5]
+      label: "spin of the flow (vorticity)"
+      lo: "clockwise"
+      mid: "0"
+      hi: "anticlockwise"
+      outline: true
+    headline: "An optimiser reshapes the obstacle, area and centre fixed, solving for the onset at every step."
+  # Sec. 4.4: "the obstacle is deformed in the vertical direction to reach a
+  # final ellipsoid shape with sharp edges"; both at their onset, the same
+  # time in both (navier_stokes.py, as Fig. 8), vorticity
+  - {type: visual, dur: 8.0, phase: shed, colorbar: true, headline: "Past the new shape, the wake already swings at the target Re = 20."}
+  - {type: tools, dur: 1.2}
+  - type: check  # our runs (README.md) vs the paper's text
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Onset of shedding, circle", "Re 46.23", "Re 46.23"]
+      - ["Shedding frequency at the onset, circle (Strouhal)", "0.138", "0.138"]
+      - ["Onset after optimising for Re 20", "Re 20.0000", "Re 19.9995"]
+    note: "The published examples, numerics unchanged, on the 2023-08 Firedrake image (the 2021 install no longer works)."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the EPSRC (EP/L015803/1, EP/R029423/1, EP/W026163/1), Simula Research Laboratory, an INI-Simons Postdoctoral Research Fellowship and the European Research Council (714892)."

@@ -1,0 +1,532 @@
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/FitzHugh_Nagumo/main.py HopfControl.port/FitzHugh_Nagumo/main.py
+--- HopfControl/FitzHugh_Nagumo/main.py	2026-11-15 15:21:02.852607908 +0100
++++ HopfControl.port/FitzHugh_Nagumo/main.py	2026-11-16 00:46:49.526523156 +0100
+@@ -2,7 +2,8 @@
+ from MS_system import MS_constraint
+ import numpy as np
+ from ReducedFunctionalSafe import ReducedFunctionalSafe
+-from firedrake_adjoint import *
++from firedrake.adjoint import *
++continue_annotation()
+ 
+ def parameter_optimization(target):
+     
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/FitzHugh_Nagumo/MS_system.py HopfControl.port/FitzHugh_Nagumo/MS_system.py
+--- HopfControl/FitzHugh_Nagumo/MS_system.py	2026-11-15 15:21:02.851495815 +0100
++++ HopfControl.port/FitzHugh_Nagumo/MS_system.py	2026-11-16 00:50:25.683854735 +0100
+@@ -1,3 +1,5 @@
++import ufl
++from ufl.algorithms import expand_derivatives
+ from firedrake import *
+ from slepc4py import SLEPc
+ from petsc4py import PETSc
+@@ -49,8 +51,8 @@
+         self.inner_w = Constant(1)
+         
+         # Define the weak form
+-        F2 = derivative(self.residual(x, y, params_MS, tvx, tvy), self.u, as_vector([vx, vy, 0, 0, 0, 0, 0, 0])) + mu*inner(w,tv)*dx
+-        F3 = derivative(self.residual(x, y, params_MS, twx, twy), self.u, as_vector([wx, wy, 0, 0, 0, 0, 0, 0])) - mu*inner(v,tw)*dx
++        F2 = expand_derivatives(ufl.derivative(self.residual(x, y, params_MS, tvx, tvy), self.u, as_vector([vx, vy, 0, 0, 0, 0, 0, 0]))) + mu*inner(w,tv)*dx
++        F3 = expand_derivatives(ufl.derivative(self.residual(x, y, params_MS, twx, twy), self.u, as_vector([wx, wy, 0, 0, 0, 0, 0, 0]))) - mu*inner(v,tw)*dx
+         F4 = (inner(v,self.c)-self.inner_v)*tb*dx
+         F5 = (inner(w,self.c)-self.inner_w)*tmu*dx
+         self.F = F1 + F2 + F3 + F4 + F5
+@@ -137,9 +139,9 @@
+         (tx,ty) = split(tu)
+         Fsol = self.residual(x, y, params_MS, tx, ty)
+         solve(Fsol == 0, usol, solver_parameters=solver_params)
+-        x = interpolate(usol[0], self.V)
+-        y = interpolate(usol[1], self.V)
+-        print("params_MS = %f: x = %f, y = %f" % (params_MS, x(0.5), y(0.5)))
++        x = Function(self.V).interpolate(usol[0])
++        y = Function(self.V).interpolate(usol[1])
++        print("params_MS = %f: x = %f, y = %f" % (params_MS, x.at(0.5), y.at(0.5)))
+         
+         # Parameters of the eigenvalue solver
+         solver_parameters = {
+@@ -195,18 +197,20 @@
+         eigenvalues = []
+         eigenfunctions_R = []
+         eigenfunctions_I = []
+-        ev_re, ev_im = A.M.handle.getVecs()
++        ev_re, ev_im = A.M.handle.createVecs()
+         
+         for i in range(eps.getConverged()):
+             eigenvalues.append(eps.getEigenvalue(i))
+             eps.getEigenpair(i, ev_re, ev_im)
+             # Save the real part
+             eigenfunction = Function(self.W, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_re)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_re.copy(_w)
+             eigenfunctions_R.append(eigenfunction)
+             # Save the imaginary part
+             eigenfunction = Function(self.W, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_im)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_im.copy(_w)
+             eigenfunctions_I.append(eigenfunction)
+         
+         # Select the eigenvalue and eigenvector
+@@ -228,27 +232,31 @@
+         
+         ### Assign the initial guess
+         # x, y
+-        self.u.split()[0].assign(usol)
++        self.u.subfunctions[0].assign(usol)
+         # b
+-        self.u.split()[1].assign(params_MS)
++        self.u.subfunctions[1].assign(params_MS)
+         # mu
+-        self.u.split()[2].assign(mu_sol)
++        self.u.subfunctions[2].assign(mu_sol)
+         # v
+-        self.u.split()[3].assign(eig_R)
++        self.u.subfunctions[3].assign(eig_R)
+         # w
+-        self.u.split()[4].assign(eig_I)
++        self.u.subfunctions[4].assign(eig_I)
+     
+     # Print parameters of the system
+     def print_state(self):
+-        x = interpolate(self.u[0], self.V)
+-        y = interpolate(self.u[1], self.V)
+-        params_MS = interpolate(self.u[2], self.V)
+-        mu = interpolate(self.u[3], self.V)
+-        print("a = %f: x = %f, y = %f, params_MS = %f, mu = %f" % (self.a.dat.data[:], x(0.5), y(0.5), params_MS(0.5), mu(0.5)))
++        x = Function(self.V).interpolate(self.u[0])
++        y = Function(self.V).interpolate(self.u[1])
++        params_MS = Function(self.V).interpolate(self.u[2])
++        mu = Function(self.V).interpolate(self.u[3])
++        print("a = %f: x = %f, y = %f, params_MS = %f, mu = %f" % (self.a.dat.data[0], x.at(0.5), y.at(0.5), params_MS.at(0.5), mu.at(0.5)))
+     
+     # Solve the generalized Moore-Spence system
+     def solve_MS(self):
+-        solve(self.F == 0, self.u, solver_parameters=self.solver_params)
++        # newer Firedrake: the matrix-free field split on the R spaces fails; a
++        # direct solve of the assembled system instead (same equations)
++        sp = {k: v for k, v in self.solver_params.items() if not k.startswith(("pc_", "fieldsplit_", "ksp_", "mat_"))}
++        sp.update({"mat_type": "aij", "ksp_type": "preonly", "pc_type": "lu", "pc_factor_mat_solver_type": "mumps"})
++        solve(self.F == 0, self.u, solver_parameters=sp)
+         self.print_state()
+         
+ if __name__ == "__main__":
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/FitzHugh_Nagumo/ReducedFunctionalSafe.py HopfControl.port/FitzHugh_Nagumo/ReducedFunctionalSafe.py
+--- HopfControl/FitzHugh_Nagumo/ReducedFunctionalSafe.py	2026-11-15 15:21:02.852607908 +0100
++++ HopfControl.port/FitzHugh_Nagumo/ReducedFunctionalSafe.py	2026-11-16 00:47:54.200764628 +0100
+@@ -1,4 +1,5 @@
+-from firedrake_adjoint import *
++from firedrake.adjoint import *
++continue_annotation()
+ from pyadjoint.tape import no_annotations
+ import numpy as np
+ from firedrake import *
+@@ -11,10 +12,10 @@
+             func_value = ReducedFunctional.__call__(self, values)
+             blocks = self.tape.get_blocks()
+             u = blocks[1].get_outputs()[0].checkpoint
+-            x = u.split()[0].dat.data[0,0]
+-            y = u.split()[0].dat.data[0,1]
+-            params_MS = u.split()[1].dat.data[0]
+-            mu = u.split()[2].dat.data[0]
++            x = u.subfunctions[0].dat.data[0,0]
++            y = u.subfunctions[0].dat.data[0,1]
++            params_MS = u.subfunctions[1].dat.data[0]
++            mu = u.subfunctions[2].dat.data[0]
+             a = values[0].dat.data[0]
+             print("a = %f: x = %f, y = %f, params_MS = %f, mu = %f" % (a, x, y, params_MS, mu), flush=True)
+         except:
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Ginzburg_Landau/minimize_problem.py HopfControl.port/Ginzburg_Landau/minimize_problem.py
+--- HopfControl/Ginzburg_Landau/minimize_problem.py	2026-11-15 15:21:02.853172759 +0100
++++ HopfControl.port/Ginzburg_Landau/minimize_problem.py	2026-11-16 00:46:49.526420652 +0100
+@@ -2,7 +2,8 @@
+ from MS_system import MS_constraint
+ import numpy as np
+ from ReducedFunctionalSafe import ReducedFunctionalSafe
+-from firedrake_adjoint import *
++from firedrake.adjoint import *
++continue_annotation()
+ 
+ def parameter_optimization(target):
+         
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Ginzburg_Landau/MS_system.py HopfControl.port/Ginzburg_Landau/MS_system.py
+--- HopfControl/Ginzburg_Landau/MS_system.py	2026-11-15 15:21:02.852607908 +0100
++++ HopfControl.port/Ginzburg_Landau/MS_system.py	2026-11-16 00:48:12.781599565 +0100
+@@ -164,15 +164,17 @@
+         # Save the eigenvector and eigenvalue
+         index_eig = 0
+         mu_sol = eps.getEigenvalue(index_eig).imag
+-        ev_re, ev_im = A.M.handle.getVecs()
++        ev_re, ev_im = A.M.handle.createVecs()
+         eps.getEigenpair(index_eig, ev_re, ev_im)
+         # Save the real part
+         eig_R = Function(self.W, name="Eigenfunction")
+-        eig_R.vector().set_local(ev_re)
++        with eig_R.dat.vec_wo as _w:
++            ev_re.copy(_w)
+ 
+         # Save the imaginary part
+         eig_I = Function(self.W, name="Eigenfunction")
+-        eig_I.vector().set_local(ev_im)
++        with eig_I.dat.vec_wo as _w:
++            ev_im.copy(_w)
+         
+         # Compute the two inner product
+         inner_v = assemble(inner(eig_R, self.c)*dx)
+@@ -195,15 +197,15 @@
+         
+         ### Assign the initial guess
+         # x, y
+-        self.u.split()[0].assign(usol)
++        self.u.subfunctions[0].assign(usol)
+         # b
+-        self.u.split()[1].assign(params_MS)
++        self.u.subfunctions[1].assign(params_MS)
+         # mu
+-        self.u.split()[2].assign(mu_sol)
++        self.u.subfunctions[2].assign(mu_sol)
+         # v
+-        self.u.split()[3].assign(eig_R)
++        self.u.subfunctions[3].assign(eig_R)
+         # w
+-        self.u.split()[4].assign(eig_I)
++        self.u.subfunctions[4].assign(eig_I)
+     
+     # Print the system's parameters
+     @no_annotations
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Ginzburg_Landau/ReducedFunctionalSafe.py HopfControl.port/Ginzburg_Landau/ReducedFunctionalSafe.py
+--- HopfControl/Ginzburg_Landau/ReducedFunctionalSafe.py	2026-11-15 15:21:02.853172759 +0100
++++ HopfControl.port/Ginzburg_Landau/ReducedFunctionalSafe.py	2026-11-16 00:47:54.201440542 +0100
+@@ -1,4 +1,5 @@
+-from firedrake_adjoint import *
++from firedrake.adjoint import *
++continue_annotation()
+ from pyadjoint.tape import no_annotations
+ import numpy as np
+ from firedrake import *
+@@ -11,10 +12,10 @@
+             func_value = ReducedFunctional.__call__(self, values)
+             blocks = self.tape.get_blocks()
+             u = blocks[1].get_outputs()[0].checkpoint
+-            x = u.split()[0].dat.data[0,0]
+-            y = u.split()[0].dat.data[0,1]
+-            params_MS = u.split()[1].dat.data[0]
+-            mu = u.split()[2].dat.data[0]
++            x = u.subfunctions[0].dat.data[0,0]
++            y = u.subfunctions[0].dat.data[0,1]
++            params_MS = u.subfunctions[1].dat.data[0]
++            mu = u.subfunctions[2].dat.data[0]
+             a = values[0].dat.data[0]
+             print("a = %f: x = %f, y = %f, params_MS = %f, mu = %f" % (a, x, y, params_MS, mu))
+         except:
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Navier_Stokes/L2tracking_objective.py HopfControl.port/Navier_Stokes/L2tracking_objective.py
+--- HopfControl/Navier_Stokes/L2tracking_objective.py	2026-11-15 15:21:02.853685180 +0100
++++ HopfControl.port/Navier_Stokes/L2tracking_objective.py	2026-11-16 00:48:12.781191189 +0100
+@@ -39,9 +39,9 @@
+             param = x.norm()
+         
+         # Write the solution at each step
+-        u = self.pde_solver.sol_opt.split()[0]
++        u = self.pde_solver.sol_opt.subfunctions[0]
+         u.rename("u", "u")
+-        p = self.pde_solver.sol_opt.split()[1]
++        p = self.pde_solver.sol_opt.subfunctions[1]
+         p.rename("p", "p")
+         self.pvd_file.write(u, p)
+         
+@@ -69,7 +69,7 @@
+         with self.pde_solver.solution.sub(2).dat.vec_ro as x:
+             param = x.norm()
+         RelatDiff = norm(u-u_opt) / norm(u)
+-        print("\nlambda = %e, functional = %e, diff = %e, det = %e" % (param, (param-self.target)**2 / self.target**2, RelatDiff, min(self.detDT.vector())))
++        print("\nlambda = %e, functional = %e, diff = %e, det = %e" % (param, (param-self.target)**2 / self.target**2, RelatDiff, self.detDT.dat.data_ro.min()))
+         
+         value_assemble = assemble(value)
+         value_shrink = 10*self.minVal*(1/area)*dx(self.pde_solver.mesh)
+@@ -88,7 +88,7 @@
+             value_assemble = float("inf")
+             
+         # Ensure not self intersection
+-        if min(self.detDT.vector()) <= 0.0:
++        if self.detDT.dat.data_ro.min() <= 0.0:
+             #value = np.nan * dx(self.pde_solver.mesh)
+             value = value_shrink
+             value_assemble = float("inf")
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Navier_Stokes/L2tracking_PDEconstraint.py HopfControl.port/Navier_Stokes/L2tracking_PDEconstraint.py
+--- HopfControl/Navier_Stokes/L2tracking_PDEconstraint.py	2026-11-15 15:21:02.853172759 +0100
++++ HopfControl.port/Navier_Stokes/L2tracking_PDEconstraint.py	2026-11-16 00:48:12.781370751 +0100
+@@ -156,8 +156,8 @@
+         
+         # Save the solution
+         pvd = File("result/sol.pvd")
+-        u = z.split()[0]
+-        p = z.split()[1]
++        u = z.subfunctions[0]
++        p = z.subfunctions[1]
+         u.rename("u", "u")
+         p.rename("p", "p")
+         pvd.write(u,p)
+@@ -212,18 +212,20 @@
+         eigenvalues = []
+         eigenfunctions_R = []
+         eigenfunctions_I = []
+-        ev_re, ev_im = A.M.handle.getVecs()
++        ev_re, ev_im = A.M.handle.createVecs()
+         
+         for i in range(eps.getConverged()):
+             eigenvalues.append(eps.getEigenvalue(i))
+             eps.getEigenpair(i, ev_re, ev_im)
+             # Save the real part
+             eigenfunction = Function(self.V, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_re)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_re.copy(_w)
+             eigenfunctions_R.append(eigenfunction)
+             # Save the imaginary part
+             eigenfunction = Function(self.V, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_im)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_im.copy(_w)
+             eigenfunctions_I.append(eigenfunction)
+         
+         # Select the eigenvalue and eigenvector
+@@ -248,10 +250,10 @@
+         eig_I.assign(Constant(r*sin(theta))*phi_r+Constant(r*cos(theta))*phi_i)
+ 
+         # Save the two eigenfunctions
+-        eig_R_u = eig_R.split()[0]
+-        eig_R_p = eig_R.split()[1]
+-        eig_I_u = eig_I.split()[0]
+-        eig_I_p = eig_I.split()[1]
++        eig_R_u = eig_R.subfunctions[0]
++        eig_R_p = eig_R.subfunctions[1]
++        eig_I_u = eig_I.subfunctions[0]
++        eig_I_p = eig_I.subfunctions[1]
+         eig_R_u.rename("u","u")
+         eig_R_p.rename("p","p")
+         eig_I_u.rename("u","u")
+@@ -261,20 +263,20 @@
+         
+         ### Assign the initial guess
+         # Solution
+-        self.solution.split()[0].assign(z.split()[0])
+-        self.solution.split()[1].assign(z.split()[1])
++        self.solution.subfunctions[0].assign(z.subfunctions[0])
++        self.solution.subfunctions[1].assign(z.subfunctions[1])
+         
+         # Parameter
+-        self.solution.split()[2].assign(Re)
++        self.solution.subfunctions[2].assign(Re)
+         
+         # Eigenvalue
+-        self.solution.split()[3].assign(mu_sol)
++        self.solution.subfunctions[3].assign(mu_sol)
+         
+         # Eigenvector
+-        self.solution.split()[4].assign(eig_R_u)
+-        self.solution.split()[5].assign(eig_R_p)
+-        self.solution.split()[6].assign(eig_I_u)
+-        self.solution.split()[7].assign(eig_I_p)
++        self.solution.subfunctions[4].assign(eig_R_u)
++        self.solution.subfunctions[5].assign(eig_R_p)
++        self.solution.subfunctions[6].assign(eig_I_u)
++        self.solution.subfunctions[7].assign(eig_I_p)
+     
+     @no_annotations
+     def print_update(self):
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Navier_Stokes/navier_stokes.py HopfControl.port/Navier_Stokes/navier_stokes.py
+--- HopfControl/Navier_Stokes/navier_stokes.py	2026-11-15 15:21:02.869287565 +0100
++++ HopfControl.port/Navier_Stokes/navier_stokes.py	2026-11-16 00:48:12.781102047 +0100
+@@ -59,8 +59,8 @@
+         solve(F == 0, self.sol, bcs=self.bcs, solver_parameters=self.solver_params)
+     
+     def save_solution(self):
+-        u = self.sol.split()[0]
+-        p = self.sol.split()[1]
++        u = self.sol.subfunctions[0]
++        p = self.sol.subfunctions[1]
+         u.rename("u", "u")
+         p.rename("p", "p")
+         self.pvd.write(u,p)
+@@ -87,8 +87,8 @@
+         #self.solve(Constant(20))
+         self.stability()
+         sol_pert = self.eigenfunctions_R[1]
+-        norm_pert = norm(sol_pert.split()[0])
+-        norm_sol = norm(self.sol.split()[0])
++        norm_pert = norm(sol_pert.subfunctions[0])
++        norm_sol = norm(self.sol.subfunctions[0])
+         #self.sol_n.assign(self.sol + 0.1*sol_pert*(norm_sol/norm_pert)) # 46.25
+         self.sol_n.assign(self.sol + 0.05*sol_pert*(norm_sol/norm_pert))
+         self.sol.assign(self.sol_n)
+@@ -158,23 +158,25 @@
+         eigenvalues = []
+         self.eigenfunctions_R = []
+         self.eigenfunctions_I = []
+-        ev_re, ev_im = A.M.handle.getVecs()
++        ev_re, ev_im = A.M.handle.createVecs()
+         
+         for i in range(eps.getConverged()):
+             eigenvalues.append(eps.getEigenvalue(i))
+             eps.getEigenpair(i, ev_re, ev_im)
+             # Save the real part
+             eigenfunction = Function(self.V, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_re)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_re.copy(_w)
+             self.eigenfunctions_R.append(eigenfunction)
+             # Save the imaginary part
+             eigenfunction = Function(self.V, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_im)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_im.copy(_w)
+             self.eigenfunctions_I.append(eigenfunction)
+         
+         
+-        print(norm(self.eigenfunctions_R[1].split()[0]))
+-        print(norm(self.eigenfunctions_I[1].split()[0]))
++        print(norm(self.eigenfunctions_R[1].subfunctions[0]))
++        print(norm(self.eigenfunctions_I[1].subfunctions[0]))
+             
+         return eigenvalues
+     
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Rayleigh_Benard/L2tracking_objective.py HopfControl.port/Rayleigh_Benard/L2tracking_objective.py
+--- HopfControl/Rayleigh_Benard/L2tracking_objective.py	2026-11-15 15:21:02.876287538 +0100
++++ HopfControl.port/Rayleigh_Benard/L2tracking_objective.py	2026-11-16 00:48:12.780904823 +0100
+@@ -39,11 +39,11 @@
+             param = x.norm()
+         
+         # Write the solution at each step
+-        u = self.pde_solver.sol_opt.split()[0]
++        u = self.pde_solver.sol_opt.subfunctions[0]
+         u.rename("u", "u")
+-        p = self.pde_solver.sol_opt.split()[1]
++        p = self.pde_solver.sol_opt.subfunctions[1]
+         p.rename("p", "p")
+-        T = self.pde_solver.sol_opt.split()[2]
++        T = self.pde_solver.sol_opt.subfunctions[2]
+         T.rename("T", "T")
+         self.pvd_file.write(u, p, T)
+         
+@@ -70,7 +70,7 @@
+         with self.pde_solver.solution.sub(3).dat.vec_ro as x:
+             param = x.norm()
+         RelatDiff = norm(u-u_opt) / norm(u)
+-        print("\nlambda = %e, functional = %e, diff = %e, det = %e" % (param, (param-self.target)**2 / self.target**2, RelatDiff, min(self.detDT.vector())))
++        print("\nlambda = %e, functional = %e, diff = %e, det = %e" % (param, (param-self.target)**2 / self.target**2, RelatDiff, self.detDT.dat.data_ro.min()))
+         
+         value_assemble = assemble(value)
+         
+@@ -86,7 +86,7 @@
+             value_assemble = float("inf")
+             
+         # Ensure not self intersection
+-        if min(self.detDT.vector()) <= 0.0:
++        if self.detDT.dat.data_ro.min() <= 0.0:
+             value = np.nan * dx(self.pde_solver.mesh)
+             value_assemble = float("inf")
+         
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Rayleigh_Benard/L2tracking_PDEconstraint.py HopfControl.port/Rayleigh_Benard/L2tracking_PDEconstraint.py
+--- HopfControl/Rayleigh_Benard/L2tracking_PDEconstraint.py	2026-11-15 15:21:02.876287538 +0100
++++ HopfControl.port/Rayleigh_Benard/L2tracking_PDEconstraint.py	2026-11-16 00:47:54.201059082 +0100
+@@ -175,14 +175,14 @@
+         
+         # Load velocity
+         W_guess = VectorFunctionSpace(self.mesh, "CG", 2, dim=2)
+-        X_guess = interpolate(SpatialCoordinate(self.mesh), W_guess)
++        X_guess = Function(W_guess).interpolate(SpatialCoordinate(self.mesh))
+         reader_guess = lambda X: vtu_class.ProbeData(np.c_[X, np.zeros(X.shape[0])], "u")[:,0:2]
+         u_vtk = Function(self.Vu)
+         u_vtk.dat.data[:] = reader_guess(X_guess.dat.data_ro)
+         
+         # Load pressure
+         W_guess = VectorFunctionSpace(self.mesh, "CG", 1, dim=2)
+-        X_guess = interpolate(SpatialCoordinate(self.mesh), W_guess)
++        X_guess = Function(W_guess).interpolate(SpatialCoordinate(self.mesh))
+         reader_guess = lambda X: vtu_class.ProbeData(np.c_[X, np.zeros(X.shape[0])], "p")[:,0]
+         p_vtk = Function(self.Vp)
+         p_vtk.dat.data[:] = reader_guess(X_guess.dat.data_ro)
+@@ -193,9 +193,9 @@
+         t_vtk.dat.data[:] = reader_guess(X_guess.dat.data_ro)
+ 
+         # Assign initial guess        
+-        z.split()[0].assign(u_vtk)
+-        z.split()[1].assign(p_vtk)
+-        z.split()[2].assign(t_vtk)
++        z.subfunctions[0].assign(u_vtk)
++        z.subfunctions[1].assign(p_vtk)
++        z.subfunctions[2].assign(t_vtk)
+         
+         # Solve the RB equation
+         solve(Fsol == 0, z, bcs=bcs, solver_parameters=solver_params)
+@@ -234,23 +234,23 @@
+         
+         ### Assign the initial guess
+         # Solution
+-        self.solution.split()[0].assign(z.split()[0])
+-        self.solution.split()[1].assign(z.split()[1])
+-        self.solution.split()[2].assign(z.split()[2])
++        self.solution.subfunctions[0].assign(z.subfunctions[0])
++        self.solution.subfunctions[1].assign(z.subfunctions[1])
++        self.solution.subfunctions[2].assign(z.subfunctions[2])
+         
+         # Parameter
+-        self.solution.split()[3].assign(Ra)
++        self.solution.subfunctions[3].assign(Ra)
+         
+         # Eigenvalue
+-        self.solution.split()[4].assign(mu_sol)
++        self.solution.subfunctions[4].assign(mu_sol)
+         
+         # Eigenvector
+-        self.solution.split()[5].assign(eig_R.split()[0])
+-        self.solution.split()[6].assign(eig_R.split()[1])
+-        self.solution.split()[7].assign(eig_R.split()[2])
+-        self.solution.split()[8].assign(eig_I.split()[0])
+-        self.solution.split()[9].assign(eig_I.split()[1])
+-        self.solution.split()[10].assign(eig_I.split()[2])
++        self.solution.subfunctions[5].assign(eig_R.subfunctions[0])
++        self.solution.subfunctions[6].assign(eig_R.subfunctions[1])
++        self.solution.subfunctions[7].assign(eig_R.subfunctions[2])
++        self.solution.subfunctions[8].assign(eig_I.subfunctions[0])
++        self.solution.subfunctions[9].assign(eig_I.subfunctions[1])
++        self.solution.subfunctions[10].assign(eig_I.subfunctions[2])
+         
+     # Solve the generalized Moore-Spence system
+     def solve(self):
+diff -ru '--exclude=.git' '--exclude=__pycache__' HopfControl/Rayleigh_Benard/rayleigh-benard.py HopfControl.port/Rayleigh_Benard/rayleigh-benard.py
+--- HopfControl/Rayleigh_Benard/rayleigh-benard.py	2026-11-15 15:21:02.877287534 +0100
++++ HopfControl.port/Rayleigh_Benard/rayleigh-benard.py	2026-11-16 00:48:12.780823000 +0100
+@@ -65,7 +65,7 @@
+         return bcs
+ 
+     def save_pvd(self, z, pvd):
+-        (u, p, T) = z.split()
++        (u, p, T) = z.subfunctions
+         u.rename("Velocity", "Velocity")
+         p.rename("Pressure", "Pressure")
+         T.rename("Temperature", "Temperature")
+@@ -140,18 +140,20 @@
+         eigenvalues = []
+         eigenfunctions_R = []
+         eigenfunctions_I = []
+-        ev_re, ev_im = A.M.handle.getVecs()
++        ev_re, ev_im = A.M.handle.createVecs()
+         
+         for i in range(eps.getConverged()):
+             eigenvalues.append(eps.getEigenvalue(i))
+             eps.getEigenpair(i, ev_re, ev_im)
+             # Save the real part
+             eigenfunction = Function(self.Z, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_re)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_re.copy(_w)
+             eigenfunctions_R.append(eigenfunction)
+             # Save the imaginary part
+             eigenfunction = Function(self.Z, name="Eigenfunction")
+-            eigenfunction.vector().set_local(ev_im)
++            with eigenfunction.dat.vec_wo as _w:
++                ev_im.copy(_w)
+             eigenfunctions_I.append(eigenfunction)
+         
+         d = {"eigenvalues": eigenvalues,

@@ -1,0 +1,10 @@
+--- a/Rayleigh_Benard/L2tracking_PDEconstraint.py
++++ b/Rayleigh_Benard/L2tracking_PDEconstraint.py
+@@ -164,6 +164,7 @@
+         # Get the residual
+         z = Function(self.V)
+         w = TestFunction(self.V)
++        param = 7.35e4  # (patch) undefined in the published code; the paper's Ra at the Hopf point on the square (Sec. 4.3)
+         Ra = Constant(param)
+         
+         (u,p,T) = split(z)

@@ -1,0 +1,42 @@
+--- a/Navier_Stokes/navier_stokes.py
++++ b/Navier_Stokes/navier_stokes.py
+@@ -3,13 +3,19 @@
+ from firedrake.petsc import PETSc
+ import numpy as np
+ import matplotlib.pyplot as plt
++import sys
++
++# Fig. 8 runs from the command line: shape ("circle" or a solution folder,
++# e.g. Re_20), Reynolds number, output folder
++SHAPE, RE, OUT = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+ 
+ class NS_simulation():
+     def __init__(self):
+         
+         self.mesh = Mesh("Mesh/symmetric_mesh.msh")
+-        coordinates = np.loadtxt("solution/Re_200/mesh_final.txt", delimiter=',')
+-        self.mesh.coordinates.dat.data[:,:] = coordinates
++        if SHAPE != "circle":
++            coordinates = np.loadtxt("solution/%s/mesh_final.txt" % SHAPE, delimiter=',')
++            self.mesh.coordinates.dat.data[:,:] = coordinates
+         
+         Vu = VectorFunctionSpace(self.mesh, "CG", 2)
+         Vp = FunctionSpace(self.mesh, "CG", 1)
+@@ -18,7 +24,7 @@
+         self.Re = Constant(0.0)
+         self.sol = Function(self.V)
+         self.sol_test = TestFunction(self.V)
+-        self.pvd = File("NS_200/sol.pvd")
++        self.pvd = File(OUT + "/sol.pvd")
+         
+         self.solver_params = {
+                                 "mat_type": "aij",
+@@ -83,7 +89,7 @@
+         
+         # Solve state equation and compute stability
+         #self.solve(Constant(46.228486))
+-        self.solve(Constant(196.933))
++        self.solve(Constant(RE))
+         #self.solve(Constant(20))
+         self.stability()
+         sol_pert = self.eigenfunctions_R[1]
