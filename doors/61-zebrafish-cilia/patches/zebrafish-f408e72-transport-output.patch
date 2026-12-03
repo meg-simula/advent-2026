@@ -1,0 +1,22 @@
+--- a/src/simulate_transport.py	2026-11-16 00:58:15.470213459 +0100
++++ b/src/simulate_transport.py	2026-11-16 00:58:15.516170551 +0100
+@@ -550,7 +550,7 @@
+                 total_c = self.comm.allreduce(total_c, op=MPI.SUM)
+                 print(f"Total concentration: {total_c:.2e}")
+ 
+-                if self.write_output_vtx: self.vtx_c.write(self.t) # Write to file
++                if self.write_output_vtx and read_time == period_partition and (period_counter + 1) % 10 == 0: self.vtx_c.write(self.t) # Write to file  (xmas-calendar: at the end of every 10th cardiac cycle only)
+ 
+                 if self.write_output_xdmf and (period_counter % 5)==0:
+                     self.c_out.interpolate(self.c_h)
+@@ -602,8 +602,8 @@
+     # C = cilia+cardiac (baseline)
+ 
+     model_version = "C" 
+-    write_data = False # Write ROI mean concentrations as numpy data
+-    write_output_vtx = False # Write VTX output file
++    write_data = True # Write ROI mean concentrations as numpy data  (xmas-calendar: enabled, the mean concentrations per ROI)
++    write_output_vtx = True # Write VTX output file  (xmas-calendar: enabled for visualisation, every 10th cycle)
+     write_output_xdmf = False # Write XDMF output file
+     write_checkpoint  = False # Write DOLFINx fem function concentration checkpoints
+     write_snapshot_checkpoint = False # Write checkpoints at specific periods defined in class

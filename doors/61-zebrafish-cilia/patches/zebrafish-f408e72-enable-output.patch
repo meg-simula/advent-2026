@@ -1,0 +1,29 @@
+diff --git a/src/simulate_flow.py b/src/simulate_flow.py
+index 71adaf8..169e0c1 100644
+--- a/src/simulate_flow.py
++++ b/src/simulate_flow.py
+@@ -1,4 +1,5 @@
+ import ufl
++import os
+ import time
+ 
+ import numpy         as np
+@@ -606,15 +607,15 @@ class FlowSolver:
+ if __name__ == "__main__":
+ 
+     # Input parameters
+-    direct = True # Use direct solver if True, else use iterative solver
++    direct = os.environ.get("ZFISH_SOLVER", "direct") == "direct" # Use direct solver if True, else use iterative solver  (xmas-calendar: ZFISH_SOLVER=iterative selects the authors' iterative option)
+     model = "C" # Model version A (only cilia), B (only cardiac) or C (cilia+cardiac)
+     f = 2.22 # Cardiac frequency [Hz]
+     period = 1 / f # The cardiac period [s]
+     T  = 1*period # Simulation end time [s]
+     period_partition = 20
+     dt = period / period_partition # Timestep size [s]
+-    write_output = False # Write velocity field to VTX file if True
+-    write_checkpoint = False # Write velocity field checkpoints to adios4dolfinx file if True
++    write_output = True # Write velocity field to VTX file if True  (xmas-calendar: enabled for visualisation)
++    write_checkpoint = True # Write velocity field checkpoints to adios4dolfinx file if True  (xmas-calendar: enabled; transport reads it)
+     post_process = False # Check divergence error and calculate forces
+ 
+     # Set mesh version from input

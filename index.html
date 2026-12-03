@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>2</b> of 24 doors open · the next one opens on <b>3 December</b>.</p>
+    <p class="status"><b>3</b> of 24 doors open · the next one opens on <b>4 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -89,8 +89,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/01.jpg" alt=""><span class="num">1</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-2" aria-label="2 December, open">
         <img src="media/02.jpg" alt=""><span class="num">2</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="3 December, not open yet">
-        <span class="num">3</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-3" aria-label="3 December, open">
+        <img src="media/03.jpg" alt=""><span class="num">3</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="4 December, not open yet">
         <span class="num">4</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="5 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-3">
+        <video src="media/03.mp4?v=dbbc8edd" poster="media/03.jpg?v=ae1f0e1a" controls muted playsinline
+               preload="metadata" aria-label="an illustration of beating cilia on a wall, the brain ventricles of an embryonic zebrafish turning with the ciliated walls marked, the flow question, the computed flow over one heartbeat with and without the dorsal cilia (streamlines coloured by speed), the release question, the computed concentration spreading from the release site over 14 minutes in 3D for both cases, the mean concentration in the middle, anterior and posterior ventricles over time, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">3</span><span class="mon">December</span></div>
+          <p class="question">In a zebrafish brain, the dorsal cilia stop beating. What happens to the flow?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3: the flow in 6.5 min on 8 cores; the transport over 1,900 heartbeats (1.4 M unknowns) in 6.9 h on 32 cores per case. Peak flow 27.9 and 7.9 µm/s; final mean concentrations within 0.01 of the paper&#39;s.</p>
+          <a class="carousel" href="media/03.pdf?v=a4dbcf1e"><img src="media/03-slides.jpg?v=10c29a2e" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Herlyng et al., Fluids and Barriers of the CNS, 2025 · <a href="https://doi.org/10.1186/s12987-025-00692-3">doi.org/10.1186/s12987-025-00692-3</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/61-zebrafish-cilia">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-2">
         <video src="media/02.mp4?v=dcd24423" poster="media/02.jpg?v=631c00c1" controls muted playsinline
                preload="metadata" aria-label="the paper&#39;s four examples oscillating: FitzHugh–Nagumo (excitable cell), Ginzburg–Landau (pattern formation), Rayleigh–Bénard (convection) and Navier–Stokes (flow past an obstacle), the flow past a circle shedding vortices at Re 46 (vorticity), the question, the shape optimisation close up with the mesh as the critical Reynolds number falls from 46 to 20, the circle at Re 46 and the new shape at Re 20 shedding side by side, the tools and the paper"></video>

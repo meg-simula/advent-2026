@@ -1,0 +1,93 @@
+# Door spec for render/compose_door.py: Herlyng et al., Fluids Barriers CNS 2025.
+# Science first. The paper's ventricle mesh with the cilia regions
+# marked by the solver's own tests, then the computed flow over one heartbeat
+# as streamlines (as the paper's Fig. 1 e, h-j), all cilia vs without the
+# dorsal cilia, the same moment in both (flow_frames.py). Card text from the
+# paper (sources noted per card).
+reference: "Herlyng et al., Fluids and Barriers of the CNS, 2025"
+link: "doi.org/10.1186/s12987-025-00692-3"
+paper_pdf: ../../papers/61-herlyng2025-fbcns.pdf  # published version (open access)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.5]  # top of the first page, title and abstract
+panel:
+  frames: results/frames  # flow_frames.py: open, regions, flow
+colorbar:  # the flow card: speed of the computed flow, one scale for both runs
+  colors: ["#3e4d93", "#366fa0", "#348ea7", "#39acac", "#57cbad", "#a4e0bb", "#def5e5"]  # mako from 0.35 (the calendar's flow colours)
+  clim: [0, 28]
+  label: "flow speed (µm/s)"
+  lo: "0"
+  mid: "14"
+  hi: "28"
+  outline: true
+tools:
+  - [FEniCSx, fenicsproject.org]
+  - [PETSc, petsc.org]
+  - [MUMPS, mumps-solver.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code on its mesh. Post-processing and visualisation are new."
+links:
+  - [Code, doi.org/10.5281/zenodo.15194757]  # code and data (the paper's archive)
+thumbnail_t: 21.5  # the concentration card, late
+cards:
+  # cilia_illustration.py: an illustration (labelled so in the frame) of
+  # beating cilia, for viewers who do not know them; Background:
+  # motile cilia beat and move the CSF in the ventricles
+  - {type: visual, dur: 3.0, frames: results/frames_cilia, phase: cilia, headline: "Cilia are tiny hairs on the surface of cells. They beat in waves and induce flow."}
+  # flow_frames.py (phase ventricles): the paper's mesh turning, then the cilia
+  # regions marked with the solver's own tests; Results: cilia forces as
+  # "tangential traction acting on parts of the ventricular wall"; "a
+  # pulsatile pressure difference" for the heartbeat
+  - {type: visual, dur: 5.0, phase: ventricles, headline: "In the model, the cilia along the brain ventricle walls induce force and the heartbeat adds a pulsating pressure."}  # says it is a model
+  - {type: text, dur: 2.0, bold: true, text: "The dorsal cilia stop beating. What happens to the flow?"}
+  # flow_frames.py: one cardiac cycle (450 ms at 2.22 Hz) over 4.5 s
+  - {type: visual, dur: 4.5, phase: flow, stamp: true, colorbar: true, slowdown: "simulated flow over one heartbeat, slowed down 10×"}
+  # Results: Dendra2 "injected within a region of interest (ROI 1) in the
+  # dorsal region of the middle ventricle"
+  - {type: text, dur: 2.0, bold: true, text: "Molecules are released in the middle ventricle. Where do they go?"}
+  # conc_frames.py (view "cloud"): the transport runs over 1900 heartbeats
+  # (856 s) in 6 s; the region above 0.25 (the paper's threshold) solid, above
+  # 0.10 faint, coloured by concentration
+  - type: visual
+    dur: 6.0
+    phase: conc
+    stamp: true
+    colorbar: true
+    cb:
+      colors: ["#440154", "#414487", "#2a788e", "#22a884", "#7ad151", "#fde725"]  # viridis
+      clim: [0, 1]
+      label: "relative concentration"
+      lo: "0"
+      mid: "0.5"
+      hi: "1"
+      outline: true
+  # Results: "less solute distribution in the middle and anterior ventricles
+  # (ROIs 2-5), and more rapid transport to the posterior ventricle (ROI 6)";
+  # roi_means.py: the mean concentration in ROIs 4, 5, 6 (as Fig. 5c)
+  - type: visual
+    dur: 3.4
+    headline: "Without them, less reaches the middle and anterior ventricles; more reaches the posterior one, sooner."
+    traces:
+      file: results/roi_means.json
+      x: t_min
+      xlabel: "minutes after release"
+      shared_y: true
+      legend: [["all cilia", "#e8e8e8"], ["no dorsal cilia", "#e8d7ab"]]
+      digits: {middle_all_cilia: 2, anterior_all_cilia: 2, posterior_all_cilia: 2}
+      series:
+        - [[middle_all_cilia, middle_rm_dorsal], "middle ventricle", "", ["#e8e8e8", "#e8d7ab"], 1.0, 0.0]
+        - [[anterior_all_cilia, anterior_rm_dorsal], "anterior ventricle", "", ["#e8e8e8", "#e8d7ab"], 1.0, 0.0]
+        - [[posterior_all_cilia, posterior_rm_dorsal], "posterior ventricle", "", ["#e8e8e8", "#e8d7ab"], 1.0, 0.0]
+  - {type: tools, dur: 1.4}
+  - type: check  # our runs (max_and_mean.txt) vs the paper's text
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Peak flow speed, all cilia", "27.9 µm/s", "27.9 µm/s"]
+      - ["Peak flow speed, no dorsal cilia", "7.9 µm/s", "7.9 µm/s"]
+      - ["Mean concentration at 14 min, middle ventricle (ROI 4)", "0.87", "0.86"]  # all ROIs 2-6: 0.81 0.77 0.87 0.61 0.39 vs 0.80 0.76 0.86 0.60 0.38
+      - ["Mean concentration at 14 min, posterior ventricle (ROI 6)", "0.39", "0.38"]
+    note: "The published flow and transport runs (all cilia, no dorsal cilia; Dendra2, 1900 heartbeats) on the paper's mesh, re-run on eX3."
+  - type: paper
+    dur: 1.8
+    funding: "Supported by Sigma2 (NN8049K), Stiftelsen Kristian Gerhard Jebsen (K. G. Jebsen Centre for Brain Fluid Research), the Research Council of Norway (EMIx, 324239; 314189; 353348; DataSim, 303362) and the European Research Council (aCleanBrain, 101141807)."
