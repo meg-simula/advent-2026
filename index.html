@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>3</b> of 24 doors open · the next one opens on <b>4 December</b>.</p>
+    <p class="status"><b>4</b> of 24 doors open · the next one opens on <b>5 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -91,8 +91,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/02.jpg" alt=""><span class="num">2</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-3" aria-label="3 December, open">
         <img src="media/03.jpg" alt=""><span class="num">3</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="4 December, not open yet">
-        <span class="num">4</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-4" aria-label="4 December, open">
+        <img src="media/04.jpg" alt=""><span class="num">4</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="5 December, not open yet">
         <span class="num">5</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="6 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-4">
+        <video src="media/04.mp4?v=5205e252" poster="media/04.jpg?v=328622d7" controls muted playsinline
+               preload="metadata" aria-label="the head in 3D with the cerebrospinal fluid around the brain, the brain and the ventricles, opening to a midline cut that labels them, the question, one heartbeat on a midline cut with the brain tissue dark where still and gold where it moves, and light arrows for its motion, one heartbeat with the ventricles in 3D standing out of the midline cut, arrows for the flow inside them coloured by speed, the tissue coloured by how much the pressure differs from its mean, dark where it equals the mean, the mean pressure rising above, the model&#39;s equations for the brain tissue and the fluid, traces of the net blood inflow, the pressure in the ventricles and the fluid flow to the spinal canal over the beat, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">4</span><span class="mon">December</span></div>
+          <p class="question">As blood flows into the brain, where do the brain tissue and cerebrospinal fluid go?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3 on the paper&#39;s fine mesh (4.5 M cells, 21.3 M unknowns): 3 heartbeats in 3 h on 64 cores, 1.65 TB for the factorisation. Pressure 4.53 → 8.40 mmHg (at 133.32 Pa per mmHg; the authors&#39; scripts use 132.32), largest displacement 0.235 mm, 0.82 ml to the spinal canal and 12.8 µl through the aqueduct per beat vs the paper&#39;s 4.5 → 8.4 mmHg, 0.22 mm, 0.8 ml and 13 µl.</p>
+          <a class="carousel" href="media/04.pdf?v=efe218ec"><img src="media/04-slides.jpg?v=34337541" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Causemann et al., Fluids and Barriers of the CNS, 2022 · <a href="https://doi.org/10.1186/s12987-022-00376-2">doi.org/10.1186/s12987-022-00376-2</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/43-intracranial-pulsatility">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-3">
         <video src="media/03.mp4?v=dbbc8edd" poster="media/03.jpg?v=ae1f0e1a" controls muted playsinline
                preload="metadata" aria-label="an illustration of beating cilia on a wall, the brain ventricles of an embryonic zebrafish turning with the ciliated walls marked, the flow question, the computed flow over one heartbeat with and without the dorsal cilia (streamlines coloured by speed), the release question, the computed concentration spreading from the release site over 14 minutes in 3D for both cases, the mean concentration in the middle, anterior and posterior ventricles over time, the tools and the paper"></video>

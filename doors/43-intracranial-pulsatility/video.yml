@@ -1,0 +1,102 @@
+# Door spec for render/compose_door.py: Causemann et al., Fluids Barriers
+# CNS 2022. Science. The whole-head model (CSF as Stokes flow,
+# brain tissue poroelastic) over one heartbeat; frames from views.npz
+# (extract_views.py) by cranial_frames.py, so a finer mesh drops in. Card
+# text from the paper (sources noted per card).
+reference: "Causemann et al., Fluids and Barriers of the CNS, 2022"
+link: "doi.org/10.1186/s12987-022-00376-2"
+paper_pdf: ../../papers/43-causemann2022-fbcns.pdf  # published version (open access)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.5]  # title, authors and abstract
+panel:
+  frames: results/frames  # cranial_frames.py: head, brain, vent
+colorbar:  # the brain card: how far the tissue has moved
+  colors: ["#15110a", "#56401a", "#b4872c", "#e6c35c", "#fcf1cb"]  # MOTION_GOLD: dark at zero, still tissue recedes
+  clim: [0, 0.22]
+  label: "displacement (mm)"
+  lo: "0"
+  mid: "0.11"
+  hi: "0.22"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [multiphenics, github.com/multiphenics/multiphenics]
+  - [PETSc, petsc.org]
+  - [MUMPS, mumps-solver.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code on the paper's mesh (4.5 million cells). Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.6553790]
+thumbnail_t: 7.8  # the brain card, early in the beat
+cards:
+  # the opening; Background: during systole arterial inflow exceeds venous
+  # outflow, the brain expands and CSF is displaced (Baledent); the mesh's own
+  # labels (cranial_frames.py, head)
+  # then the near half fades: the midline cut with brain tissue, ventricles and
+  # the subarachnoid space (as the paper's Fig. 1d), labelled
+  - {type: visual, dur: 4.5, phase: head, headline: "The living brain is never still."}
+  # the door question
+  - {type: text, dur: 2.0, bold: true, text: "As blood flows into the brain, where do the brain tissue and cerebrospinal fluid go?"}
+  # Results, "Brain parenchyma displacements": peak 0.22 mm in the brain stem
+  # 12 % into the cycle, "funnel-shaped"; then "a rotational movement of the
+  # brain around its center": posterior down, frontal up and backwards (our
+  # run at 35 %: front +48 um, back -57 um); cranial_frames.py (brain): the
+  # computed displacement as colour and arrows x60 on a 3.5 mm grid (dark x60), tissue not moved
+  - {type: visual, dur: 6.2, phase: brain, slide_at: 0.2, stamp: true, colorbar: true, cb_at: [600, 880], slowdown: "one heartbeat, slowed down 6.2×; arrows ×60", headline: "The brain shifts, downwards and backwards."}  # the size and the caudal funnel match MRI, the tilt is the model's (no in vivo data)
+  # Results, "Intracranial pressure": the ICP "rises nearly uniformly in
+  # space" (4.5 -> 8.4 mmHg); "the spatial differences are several orders of
+  # magnitude smaller"; in phase I a pressure drop from the cranium to the
+  # spinal compartment; Fig. 3 (white = the mean; here berlin,
+  # dark at the mean). cranial_frames.py (press):
+  # the half head's cut face with the tissue's ICP minus its mean; the
+  # ventricles in 3D with arrows for the computed flow inside them
+  - type: visual
+    dur: 6.2
+    phase: press
+    slide_at: 0.2
+    stamp: true
+    slowdown: "one heartbeat, slowed down 6.2×"
+    headline: "The intracranial pressure rises. Even small differences induce flow."
+  # after the simulation cards, before the traces: the model behind them.
+  # Methods, eqs (1a)-(1c) (Biot, three-field), (2a)-(2b) (Stokes), (3a)
+  # (normal flux across the interface); typeset by LaTeX in a sans font
+  # (arev) that matches the house DejaVu Sans
+  - type: visual
+    dur: 4.5
+    eq_size: 30
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_anchor: top  # from the panel top, even gaps
+    headline: "The poroelastic brain and viscous fluid are coupled."
+    equations:
+      - ['\begin{gathered} -\operatorname{div}\bigl(2\mu_s\,\varepsilon(\mathbf{d}) - \phi\,\mathbf{I}\bigr) = 0\\[2pt] \phi - \alpha\, p_p + \lambda \operatorname{div}\mathbf{d} = 0\\[2pt] \Bigl(c + \frac{\alpha^2}{\lambda}\Bigr)\,\partial_t\, p_p - \frac{\alpha}{\lambda}\,\partial_t\, \phi - \operatorname{div}\Bigl(\frac{\kappa}{\mu_f}\nabla p_p\Bigr) = g \end{gathered}', 'tissue displacement $\mathbf{d}$, pore pressure $p_p$, total pressure $\phi$,\\ net blood inflow $g$']
+      - ['\begin{gathered} \rho_f\,\partial_t\,\mathbf{u} - \operatorname{div}\bigl(2\mu_f\,\varepsilon(\mathbf{u}) - p_f\,\mathbf{I}\bigr) = 0\\[2pt] \operatorname{div}\mathbf{u} = 0 \end{gathered}', 'cerebrospinal fluid velocity $\mathbf{u}$ and pressure $p_f$']
+      - ['\mathbf{u}\cdot\mathbf{n} = \Bigl(\partial_t\mathbf{d} - \frac{\kappa}{\mu_f}\nabla p_p\Bigr)\cdot\mathbf{n}', '$\mathbf{n}$: the normal where tissue and cerebrospinal fluid meet']
+  # Results: ICP "from its initial value of 4.5 mmHg to reach a peak of 8.4
+  # mmHg"; "up to 6 ml/s leave the cranium into the spinal compartment"
+  - type: visual
+    dur: 3.3
+    headline: "Blood in, cerebrospinal fluid out."  # without the 6 ml/s (~2x the measured peak)
+    traces:
+      file: results/traces.json
+      x: t_ms
+      xlabel: "time in the heartbeat (ms)"
+      smooth: true
+      digits: {blood_in: 1, pressure: 1, csf_out: 1}
+      series:
+        - [blood_in, "net blood inflow into the skull", "ml/s", "#e05a5a", 1.0, 0.0]  # arterial inflow minus venous outflow (the paper's g, Fig. 1b)
+        - [pressure, "pressure in the ventricles", "mmHg", "#e8e8e8", 1.0, 0.0]
+        - [csf_out, "cerebrospinal fluid flowing out to the spinal canal", "ml/s", "#7fd3ff", 1.0, 0.0]
+  - {type: tools, dur: 1.2}
+  - type: check  # our fine-mesh run on eX3 (README.md) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Pressure in the lateral ventricles", "4.53 → 8.40 mmHg", "4.5 → 8.4 mmHg"]  # 133.32 Pa per mmHg; the authors' scripts (pressure_key_quantities.yml) use 132.32: 4.56 → 8.46
+      - ["Largest tissue displacement", "0.235 mm", "0.22 mm"]
+      - ["Fluid out to the spinal canal per beat", "0.82 ml", "0.8 ml"]
+      - ["Peak flow through the aqueduct", "0.060 ml/s", "0.07 ml/s"]
+    note: "The published code on the paper's fine mesh (4.5 million cells, 21.3 million unknowns), re-run on eX3 in 3 h on 64 cores, with 80 time steps per heartbeat (the paper: 320). Pressures at 133.32 Pa per mmHg (the authors' scripts: 132.32)."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the Research Council of Norway (EMIx, 324239; eX3, 270053), the European Research Council (Waterscales, 714892) and Sigma2."
