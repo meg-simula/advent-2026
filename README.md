@@ -21,7 +21,7 @@ short video shows what the simulations compute.
 
 A new door appears here every morning until 24 December.
 
-The papers' own code
+Apart from the few modified copies listed under Licence, the papers' own code
 is not copied here. Each door's README says where to get it (its repository or
 archive, at the version used).
 
@@ -29,3 +29,10 @@ archive, at the version used).
 
 The scripts in this repository are under the MIT licence (`LICENSE`). The
 papers' own code and data keep their own licences.
+
+The modified copies of the papers' own code listed below keep their original
+headers and the terms of their sources.
+
+- `doors/09-sphere/torus_lsw.py`: ported from the supplement of Rognes et al.,
+  Geoscientific Model Development 2013 (doi:10.5194/gmd-6-2099-2013, CC BY 3.0);
+  Copyright (C) 2013 Andrew McRae and Imperial College London

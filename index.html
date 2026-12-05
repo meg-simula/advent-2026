@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>4</b> of 24 doors open · the next one opens on <b>5 December</b>.</p>
+    <p class="status"><b>5</b> of 24 doors open · the next one opens on <b>6 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -93,8 +93,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/03.jpg" alt=""><span class="num">3</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-4" aria-label="4 December, open">
         <img src="media/04.jpg" alt=""><span class="num">4</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="5 December, not open yet">
-        <span class="num">5</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-5" aria-label="5 December, open">
+        <img src="media/05.jpg" alt=""><span class="num">5</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="6 December, not open yet">
         <span class="num">6</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="7 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-5">
+        <video src="media/05.mp4?v=023fbf61" poster="media/05.jpg?v=b5eb2082" controls muted playsinline
+               preload="metadata" aria-label="the green meshed sphere cut open, slow waves on a cut-open torus with the cut-away part as a faint wireframe, a zoom onto one triangle, the UFL code, the reference cell carried onto the triangle with the map, the Jacobian and its pseudo-determinant, then Williamson test case 5 over 15 days with the change in surface height glowing blue and orange around the mountain, the tools with a note to use FEniCSx today, and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">5</span><span class="mon">December</span></div>
+          <p class="question">Ocean and atmosphere models solve equations over the sphere. How to implement them with the same high-level code as flat domains?</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation in the legacy FEniCS container, one core: Williamson test case 5 (15 days, 7,200 steps) in 86 min, mass conserved to 5·10⁻¹⁵ (our own check; the paper reports none for this test); the torus example in 21 s, energy conserved to 5·10⁻¹⁴.</p>
+          <a class="carousel" href="media/05.pdf?v=730ac69b"><img src="media/05-slides.jpg?v=57c2f50b" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Rognes et al., Geoscientific Model Development, 2013 · <a href="https://doi.org/10.5194/gmd-6-2099-2013">doi.org/10.5194/gmd-6-2099-2013</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/09-sphere">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-4">
         <video src="media/04.mp4?v=5205e252" poster="media/04.jpg?v=328622d7" controls muted playsinline
                preload="metadata" aria-label="the head in 3D with the cerebrospinal fluid around the brain, the brain and the ventricles, opening to a midline cut that labels them, the question, one heartbeat on a midline cut with the brain tissue dark where still and gold where it moves, and light arrows for its motion, one heartbeat with the ventricles in 3D standing out of the midline cut, arrows for the flow inside them coloured by speed, the tissue coloured by how much the pressure differs from its mean, dark where it equals the mean, the mean pressure rising above, the model&#39;s equations for the brain tissue and the fluid, traces of the net blood inflow, the pressure in the ventricles and the fluid flow to the spinal canal over the beat, the tools and the paper"></video>

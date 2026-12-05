@@ -1,0 +1,95 @@
+# Door spec for render/compose_door.py: Rognes et al., Geosci Model Dev 2013.
+# Methods first (GMD): opens cold on the meshed sphere; "more
+# generally, over manifolds" with the supplement's torus example (re-run,
+# torus_lsw.py); the high-level code; one method card (the map to the
+# reference cell, the Jacobian and its pseudo-determinant; Sect. 2.1.1,
+# Eqs. 10-12); the payoff is Williamson test case 5 (Sect. 5.5) re-run with the
+# spaces of the paper's Fig. 15 (BDFM2 and DG1) on the supplement's ico5 mesh,
+# over two joined cards. Card text from the paper (sources noted per card).
+reference: "Rognes et al., Geoscientific Model Development, 2013"
+link: "doi.org/10.5194/gmd-6-2099-2013"
+paper_pdf: ../../papers/9-rognes2013-gmd.pdf  # published version (open access, CC BY 3.0)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.70]  # top of the page with its margins, down to the end of the abstract
+paper_mask: [[0.29, 0.360, 0.488, 0.377]]  # the corresponding author's e-mail
+panel:
+  frames: results/frames  # clip_sphere.py: open, torus, zoom, map, flow
+colorbar:  # the flow cards: change in surface height (D + b) since day 0, the "change-glow" scale of clip_sphere.py
+  colors: ["#7fe3ff", "#1f8fd6", "#16324f", "#1c2229", "#5a2a14", "#e0561c", "#ffc06a"]
+  clim: [-450, 450]  # symmetric, from frames.json (no clipping)
+  label: "height change since day 0"
+  lo: "−450 m"
+  mid: "0"
+  hi: "+450 m"
+  outline: true  # the scale's dark middle against the black page
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [UFL, github.com/FEniCS/ufl]
+  - [FFC, github.com/FEniCS/ffc]
+  - [PETSc, petsc.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulation re-runs the paper's published code, ported from FEniCS 1.2 to FEniCS 2019 (API changes only). Post-processing and visualisation are new."
+links:
+  - [Code, "GMD supplement · doi.org/10.5194/gmd-6-2099-2013"]  # code and meshes
+thumbnail_t: 23.0  # the second flow card, about day 10
+cards:
+  # from the Abstract's "ocean and atmosphere
+  # simulations crucially rely on the capability to solve equations over the
+  # sphere" and the title's "on the sphere and other manifolds"
+  - {type: visual, dur: 2.6, phase: open, headline: "Ocean and atmosphere models rely on numerically solving partial differential equations over the sphere"}  # no full stop: the next card ends the sentence
+  # Sect. 5.3: the supplement's torus example (linear waves, f = 0), re-run
+  # with torus_lsw.py; cut open so that the shell shows
+  # `fit: top` crops the torus to one box over its frames, enlarges it and
+  # places it under the headline (framing only).
+  - {type: visual, dur: 3.0, phase: torus, fit: top, caption: "linear waves on a torus", headline: "… and other manifolds more generally."}
+  - {type: visual, dur: 3.0, phase: zoom, headline: "How to implement these models with the same high-level code as flat domains?"}
+  # Sect. 2.3 (supplement snippets/laplacian.ufl): "UFL code defining the weak
+  # Laplacian operator ... for piecewise linear elements over a triangle
+  # embedded in R3"; Fig. 3: "# Define triangle cell embedded in R^3"
+  - type: code
+    dur: 3.0
+    headline: "In the code, the cell is a triangle embedded in 3D space. The rest is geometry-agnostic."
+    code: |
+      cell = Cell("triangle", 3)
+      V = FiniteElement("Lagrange", cell, 1)
+      u = TrialFunction(V)
+      v = TestFunction(V)
+
+      a = inner(grad(u), grad(v))*dx
+    mark: ["3"]
+    caption: "UFL in FEniCS 1.2: the weak Laplacian for piecewise linear elements over a triangle embedded in R³."
+  # Sect. 2.1.1: "A change of coordinates to a reference cell T0 offers a
+  # standard and efficient evaluation procedure".
+  # Only the map, the Jacobian and its pseudo-determinant:
+  # x = G(X), J_ij = dx_i/dX_j, n x m = 3 x 2 (Eqs. 10-11, indices
+  # i, j for the paper's gamma, tau), |J| = |J1 x J2| (Eq. 12, m = 2). The
+  # visual carries T0's legs onto T's edges, the columns J1, J2 of J for an
+  # affine map ("For affine transformations G_T, the Jacobian J_T will be
+  # constant over each cell T").
+  - type: visual
+    dur: 4.0
+    phase: map
+    headline: "Under the hood: integrals over each cell T are computed on a reference cell T₀ by a change of coordinates."
+    eq_size: 32
+    overlay:
+      - ['x = G(X)', "the map from the reference cell T₀ to the cell T"]
+      - ['\mathbf{J}_{ij} = \partial x_i / \partial X_j', "the Jacobian, here 3 × 2, with columns J₁, J₂"]
+      - ['|\mathbf{J}| = |\mathbf{J}_1 \times \mathbf{J}_2|', "|J| is the Jacobian pseudo-determinant"]
+  # Sect. 5.5: "They are often used as a test bed for horizontal discretisations
+  # for use in numerical weather prediction and ocean modelling."
+  - {type: visual, dur: 3.0, phase: flow, span: [0.0, 0.357], stamp: true, colorbar: true, headline: "The shallow water equations on the sphere: a test bed for weather prediction and ocean models."}
+  # Sect. 5.5: "the standard NCAR test set for shallow water equations on the
+  # sphere (Williamson et al., 1992)", "mountain (test case 5)", "a large
+  # conical mountain in the topography at mid-latitudes"
+  - {type: visual, dur: 5.4, phase: flow, span: [0.357, 1.0], join: true, stamp: true, colorbar: true, headline: "Williamson test case 5, from the standard test set: a layer of fluid flows over a mountain on a rotating sphere."}
+  - {type: tools, dur: 2.6, note: "Legacy code: use FEniCSx instead now."}
+  - type: check  # from run_BDFM2_ico5.log; the paper reports no mass check for Williamson 5 (its "machine precision" is the energy of Sects. 5.2-5.3 and the mass of Sect. 5.4)
+    dur: 2.8
+    video: false  # carousel only
+    title: "Our own check"
+    rows:
+      - ["Mass over 15 days (largest relative change)", "5·10⁻¹⁵", "not reported"]
+    note: "Mesh ico5 from the paper's supplement; BDFM2 and DG1 as in the paper's Fig. 15; Δt = 180 s, 15 days."
+  - type: paper  # last: the paper itself, with the funding from its acknowledgements
+    dur: 2.8
+    funding: "Supported by the Research Council of Norway (Center of Excellence grant to the Center for Biomedical Computing), the NERC Next Generation Weather and Climate Programme (NE/I02013X/1, NE/I021098/1), EPSRC (EP/I006079/1) and the Grantham Institute for Climate Change. Developed during the Isaac Newton Institute programme Multiscale Numerics for the Atmosphere and Ocean."
