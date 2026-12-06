@@ -1,0 +1,70 @@
+# Door spec for render/compose_door.py: Benedusi et al., SIAM J Sci Comput
+# 2024. Methods. The re-run of Model D (three neurons and four
+# astrocytes, the paper's EMIx code as published, eX3) with the computed
+# membrane potential, then the solver's iterations per time step against the
+# problem size for every model we re-ran (emix_frames.py). Card text from the
+# paper (sources noted per card).
+reference: "Benedusi et al., SIAM Journal on Scientific Computing, 2024"
+link: "doi.org/10.1137/24M1644717"  # from the published PDF
+paper_pdf: ../../papers/57-benedusi2024-sisc-arxiv.pdf  # arXiv version; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.05, 0.84, 0.447]  # title, authors, abstract, key words and MSC codes, the text block centred; the e-mails are in the footer, outside the crop
+paper_mask: [[0.0, 0.2, 0.09, 0.8]]  # whites out the arXiv identifier in the left margin
+panel:
+  frames: results/frames  # emix_frames.py: cells, fire, chart
+colorbar:  # the neurons' membrane potential
+  colors: ["#3a3f73", "#5b3f8f", "#a23b8f", "#e0607e", "#f6a05a", "#fde08b"]  # purple -> orange (the calendar's V_m map)
+  clim: [-80, 40]
+  label: "membrane potential (mV)"
+  lo: "−80"
+  mid: "−20"
+  hi: "40"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [multiphenics, github.com/multiphenics/multiphenics]
+  - [PETSc, petsc.org]
+  - [hypre, github.com/hypre-space/hypre]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code (EMIx) on its geometries; Model B with the fixes its script needs. Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.10790439]
+  # the geometry, as the paper cites it for Model D (Sec. 5.4, refs [2], [17])
+  - [Data, doi.org/10.1016/j.pneurobio.2019.101696]  # Calì et al. (named in the opening caption)
+  - [Meshes, doi.org/10.5281/zenodo.7105941]  # Abdellah et al., Ultraliser
+thumbnail_t: 9.0  # the neurons firing
+cards:
+  # Sec. 5.4: "From a 100 x 100 x 80-um portion of a rat somatosensory cortex,
+  # we select three neurons and four astrocytes and embed these in a cuboid
+  # extracellular space"; the membranes from the run's own mesh
+  - {type: visual, dur: 3.5, phase: cells, slide_at: 0.5, headline: "Brain tissue cell by cell: three neurons, four astrocytes and the extracellular space around them, from a rat cortex.", caption: "Data: Calì et al., Progress in Neurobiology, 2019; Abdellah et al., Ultraliser, 2022"}  # the data credited at the start and the end
+  # Sec. 1: the condition number "can exceed 10^10, resulting in stagnation of
+  # GMRES if no preconditioning is adopted"; door question
+  - {type: text, dur: 2.0, bold: true, text: "Each time step involves solving for millions of unknowns, up to a hundred million"}  # no full stop; the paper's largest: 1.0e8 (Table 4)
+  # emix_frames.py (fire): the run's membrane potential, 100 steps of 0.05 ms;
+  # the counter from its log (GMRES + hypre AMG, 2-9 per step, mean 4.2;
+  # Sec. 6: "the number of iterations remains low (1--6 iterations)")
+  - {type: visual, dur: 6.0, phase: fire, slide_at: 0.35, stamp: true, colorbar: true, slowdown: "5 ms of simulated activity", headline: "Solver scalability is key: 6.7 million unknowns, about 4 iterations per time step."}
+  # emix_frames.py (fields): every computed field on the cut through the middle
+  # of the block (the extracellular and intracellular potentials and the
+  # ion concentrations); the potential outside relative to its mean (fixed
+  # only up to a constant with the run's Neumann conditions)
+  # emix_frames.py (plane): where the cut through the block lies
+  - {type: visual, dur: 4.6, phase: plane, headline: "A cut through the middle of the tissue."}
+  - {type: visual, dur: 7.6, phase: fields, slide_at: 0.5, headline: "Extracellular potential, potassium and sodium change too."}
+  # Sec. 6: "the number of iterations no longer increase with the problem size
+  # and remain low"; our runs (emix_frames.py, chart)
+  - {type: visual, dur: 3.3, phase: chart, fit: top, headline: "From thousands to millions of unknowns, the iterations per step stay low."}
+  - {type: tools, dur: 1.2}
+  - type: check  # our runs (README.md, logs) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Unknowns, Model D", "6.67 M", "6.7 M"]
+      - ["Iterations per time step, Model D", "4.2 (2-9)", "4.0"]  # Table 4 (128 cores; 3.9 on 256); "4-5" and "1-6" in Sec. 6 are for Models A-C
+      - ["Unknowns, Models C and B", "2.0 M, 5.3 M", "2.0 M, 5.3 M"]
+    note: "Models A, C and D re-run as published (A on a workstation; C and D on eX3); Model B with the fixes its script needs."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the Research Council of Norway (EMIx, 324239) and Sigma2 (NN8049K)."

@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>5</b> of 24 doors open · the next one opens on <b>6 December</b>.</p>
+    <p class="status"><b>6</b> of 24 doors open · the next one opens on <b>7 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -95,8 +95,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/04.jpg" alt=""><span class="num">4</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-5" aria-label="5 December, open">
         <img src="media/05.jpg" alt=""><span class="num">5</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="6 December, not open yet">
-        <span class="num">6</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-6" aria-label="6 December, open">
+        <img src="media/06.jpg" alt=""><span class="num">6</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="7 December, not open yet">
         <span class="num">7</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="8 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-6">
+        <video src="media/06.mp4?v=380fb6c9" poster="media/06.jpg?v=d049bbd4" controls muted playsinline
+               preload="metadata" aria-label="three neurons and four astrocytes from a rat cortex in 3D inside the outer mesh of the extracellular space, the statement, the neurons firing over 5 ms with their computed membrane potential and a counter of the unknowns and the solver iterations per time step, a cut through the middle of the tissue, the cut flat, then the extracellular potential on it, then with the extracellular K+ and the intracellular Na+ and K+ over 5 ms, a chart of iterations per step against the number of unknowns for every model we re-ran, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">6</span><span class="mon">December</span></div>
+          <p class="question">Brain tissue simulated cell by cell needs up to a hundred million unknowns per time step. Can the solver keep up?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3: Model D (3 neurons, 4 astrocytes, 6.7 M unknowns) in 43 min on 32 cores, 4.2 solver iterations per time step (the paper: 4.0). Models C (2.0 M) and B (5.3 M; its published script needed fixes) take 3.7 and 4.8; Model A, on a workstation, 2.3.</p>
+          <a class="carousel" href="media/06.pdf?v=161c7119"><img src="media/06-slides.jpg?v=8b5a3cc4" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Benedusi et al., SIAM Journal on Scientific Computing, 2024 · <a href="https://doi.org/10.1137/24M1644717">doi.org/10.1137/24M1644717</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/57-emix-solver">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-5">
         <video src="media/05.mp4?v=023fbf61" poster="media/05.jpg?v=b5eb2082" controls muted playsinline
                preload="metadata" aria-label="the green meshed sphere cut open, slow waves on a cut-open torus with the cut-away part as a faint wireframe, a zoom onto one triangle, the UFL code, the reference cell carried onto the triangle with the map, the Jacobian and its pseudo-determinant, then Williamson test case 5 over 15 days with the change in surface height glowing blue and orange around the mountain, the tools with a note to use FEniCSx today, and the paper"></video>
