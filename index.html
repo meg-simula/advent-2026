@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>6</b> of 24 doors open · the next one opens on <b>7 December</b>.</p>
+    <p class="status"><b>7</b> of 24 doors open · the next one opens on <b>8 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -97,8 +97,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/05.jpg" alt=""><span class="num">5</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-6" aria-label="6 December, open">
         <img src="media/06.jpg" alt=""><span class="num">6</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="7 December, not open yet">
-        <span class="num">7</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-7" aria-label="7 December, open">
+        <img src="media/07.jpg" alt=""><span class="num">7</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="8 December, not open yet">
         <span class="num">8</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="9 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-7">
+        <video src="media/07.mp4?v=6cf57964" poster="media/07.jpg?v=4e43ede4" controls muted playsinline
+               preload="metadata" aria-label="the perivascular space around a branching mouse-sized artery in 3D, translucent with its mesh, the parent vessel at the top and the daughters pointing down, the question, the methods over two computed heartbeats slowed down 45 times, in 3D as streamlines coloured by speed, the first in the whole space and the second zoomed in on the bifurcation, particle tracers around the bifurcation over 45 heartbeats in real time, the last computed one repeated, staying in place with pulsation only and carried down the daughter vessels with 1.5 mmHg per metre, the net displacement for pulsation only and then with the pressure difference added, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">7</span><span class="mon">December</span></div>
+          <p class="question">A brain artery expands and contracts with each heartbeat. How does that affect the fluid around it?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3 with the published code and mesh (DOLFIN 2019.1.0), 32 cores and about 5 h per case; the net displacement curves match the authors&#39; published outputs step by step. Mean velocity at the inlet −43 to +222 µm/s over a heartbeat (paper −45 to ~220); net flow at the inlet 0.009 µm/s with pulsation alone and 30.7 µm/s with the published script&#39;s gradient of 1.50 mmHg/m (paper: &lt; 0.5 µm/s, and 28 µm/s at the inlet with the 1.46 mmHg/m of its text). Tracer particles over 45 heartbeats (beats 6–45 repeat the fifth), added for the video: median net displacement 0.13 µm (near the inlet) and 0.03 µm (at the bifurcation) with pulsation alone, 139 and 91 µm with the gradient.</p>
+          <a class="carousel" href="media/07.pdf?v=c46a2666"><img src="media/07-slides.jpg?v=fd9ee7a9" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Daversin-Catty et al., PLOS ONE, 2020 · <a href="https://doi.org/10.1371/journal.pone.0244442">doi.org/10.1371/journal.pone.0244442</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/33-pvs-mechanisms">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-6">
         <video src="media/06.mp4?v=380fb6c9" poster="media/06.jpg?v=d049bbd4" controls muted playsinline
                preload="metadata" aria-label="three neurons and four astrocytes from a rat cortex in 3D inside the outer mesh of the extracellular space, the statement, the neurons firing over 5 ms with their computed membrane potential and a counter of the unknowns and the solver iterations per time step, a cut through the middle of the tissue, the cut flat, then the extracellular potential on it, then with the extracellular K+ and the intracellular Na+ and K+ over 5 ms, a chart of iterations per step against the number of unknowns for every model we re-ran, the tools and the paper"></video>

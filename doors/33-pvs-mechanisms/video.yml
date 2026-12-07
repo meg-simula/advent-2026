@@ -1,0 +1,75 @@
+# Door spec for render/compose_door.py: Daversin-Catty et al., PLOS ONE
+# 2020. Science. The authors' 3D model re-run on
+# eX3 with the published code and mesh: Stokes flow in the moving
+# perivascular space around a pulsating artery (five heartbeats at 10 Hz),
+# pulsation only and with a static pressure gradient of 1.5 mmHg/m;
+# ex3/extract.py and ex3/extract_full.py -> results/extract/; particles.py
+# (tracers); pvs_frames.py (artery, flow3d, particles, net).
+# Every 3D card top to bottom (parent up, daughters down), static; two beats
+# of 3D flow in the full view under the methods title; no clock (a mouse
+# heartbeat is 0.1 s), static span labels. Streamlines in viridis,
+# 0-150 µm/s: the one flow door that isn't mako, on purpose (the speed
+# variation is the card's point). The cross-sections are in the door on
+# 10 Dec, where they motivate the line model.
+reference: "Daversin-Catty et al., PLOS ONE, 2020"
+link: "doi.org/10.1371/journal.pone.0244442"
+paper_pdf: ../../papers/33-daversincatty2020-plosone.pdf  # published version (open access)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.47]  # title, authors and abstract
+paper_mask: [[0.325, 0.2805, 0.433, 0.2935]]  # the corresponding author's e-mail address (pdftotext -bbox: x 200-263, y 223-231 of 612 x 792 pt)
+panel:
+  frames: results/frames  # pvs_frames.py: artery, flow3d, sections, particles, net
+colorbar:  # the flow3d card: the computed speed (viridis, as the streamlines)
+  colors: ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
+  clim: [0, 1]
+  label: "fluid speed (µm/s)"
+  lo: "0"
+  mid: "75"
+  hi: "150+"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [MUMPS, mumps-solver.org]
+  - [VMTK, vmtk.org]
+  - [SciPy, scipy.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code and mesh, on eX3. Visualisation and tracers are new."
+links:
+  - [Code, doi.org/10.5281/zenodo.3890133]
+  - [Geometry, ecm2.mathcs.emory.edu/aneuriskweb]
+thumbnail_t: 13.3  # the flow card, zoomed in, 48 ms into the second beat: the artery swelling
+cards:
+  # the model's geometry (pvs_frames.py: artery), top to bottom, static
+  - {type: visual, dur: 3.6, phase: artery, headline: "Brain arteries are surrounded by a thin, fluid-filled space: the perivascular space.", caption: "Geometry: AneuriskWeb C0075, scaled to a mouse"}
+  - {type: text, dur: 3.0, bold: true, text: "The artery expands and contracts with each heartbeat. How does that affect the surrounding fluid?"}
+  # the last computed heartbeat (pulsation only), twice, 45x slower: the
+  # first in the whole geometry, then the camera moves in to the bifurcation
+  # (0-30 ms of the second, before the artery swells) and the second plays
+  # there (stokes_ale_artery_pvs.py: Taylor-Hood P2-P1, ALE, the mesh moved by
+  # a vector Laplace problem); the wall-motion inset's dot shows the phase
+  - {type: visual, dur: 9.0, phase: flow3d, slide_at: 0.743, stamp: true, colorbar: true, slowdown: "0.2 s, slowed down 45×", headline: "Time-dependent Stokes flow in the moving space (ALE), P2–P1 finite elements"}  # slide: 48 ms of the zoomed beat
+  # particle tracers (particles.py), one row: the bolus at the bifurcation,
+  # pulsation only vs with the gradient; no trails, 45 heartbeats in real
+  # time, beats 6-45 repeating
+  # the fifth (the last computed; not exactly periodic pointwise, see the
+  # README); the slide (carousel) at the end
+  - {type: visual, dur: 4.6, phase: particles1, slide_at: 1.0, headline: "With pulsation alone, the particles end where they started; a tiny steady pressure difference carries them along."}
+  # position.dat of both runs (the net displacement Q/A at the inlet), + along
+  # the artery towards the outlets; abstract: "<0.5 μm/s" without a static
+  # gradient, "20-30 μm/s" with one (a sensitivity, not a cause); two steps:
+  # pulsation alone first, then the gradient run added
+  - {type: visual, dur: 2.8, phase: net, span: [0.0, 0.44], headline: "Pulsation alone: back and forth, almost no net flow (< 0.5 µm/s)."}  # two steps; no-break spaces keep number and unit together
+  - {type: visual, dur: 3.6, phase: net, span: [0.44, 1.0], join: true, headline: "A tiny steady pressure difference, 1.5 mmHg per metre, would add a steady 20–30 µm/s."}
+  - {type: tools, dur: 1.5}
+  - type: check  # our runs (results/<case>/) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Mean velocity at the inlet, one heartbeat", "−43 to +222 µm/s", "−45 to ~220 µm/s"]
+      - ["Net flow at the inlet, pulsation only", "0.009 µm/s", "< 0.5 µm/s"]  # upstream (position.dat, last two peaks)
+      - ["Net flow at the inlet, with 1.5 mmHg/m", "30.7 µm/s", "28 µm/s"]  # downstream; the paper's inlet value (Results, Fig. 3H), 20-30 µm/s elsewhere
+    note: "The published code and mesh on eX3 (DOLFIN 2019.1.0, 32 cores per case, about 5 h each), with the script's 1.50 mmHg/m (the paper's text: 1.46). The net displacement matches the authors' published outputs at every step (after five heartbeats 0.12 µm upstream and 15.15 µm downstream)."
+  - type: paper
+    dur: 1.7
+    funding: "Supported by the European Research Council (Waterscales, 714892), NOTUR (NN9316K) and the Research Council of Norway (301013)."
