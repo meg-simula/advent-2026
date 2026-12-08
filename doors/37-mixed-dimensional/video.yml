@@ -1,0 +1,94 @@
+# Door spec for render/compose_door.py: Daversin-Catty, Richardson,
+# Ellingsrud & Rognes, ACM Trans Math Softw 2021. Methods: how mixed-domain
+# assembly works, step by step, on the paper's Example 1 (Fig. 1) and the mesh
+# of its Figs. 2 and 4. The opening shows lines meeting at points, surfaces
+# along lines and volumes at surfaces, each meeting place coloured by its
+# dimension (a point champagne, a line Christmas red, a surface pine green);
+# the closing examples mark volume and surface. Every number, index and map
+# shown comes from FEniCS's mixed-dimensional branch in the image the paper
+# cites (md_data.py -> results/assembly/data_n2.json); arrows, highlights and
+# pacing are schematic. New drawings (md_assembly_frames.py); the paper's
+# figures (arXiv non-exclusive licence, no reuse rights) only inspired them.
+reference: "Daversin-Catty et al., ACM Transactions on Mathematical Software, 2021"
+link: "doi.org/10.1145/3471138"
+paper_pdf: ../../papers/37-daversin2021-toms-arxiv.pdf  # arXiv v1; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.465]  # title, authors and abstract; the addresses (e-mails) are in the footer, outside the crop
+paper_mask: [[0.0, 0.18, 0.082, 0.68]]  # the arXiv identifier in the left margin (too close to the text for paper_stamps' gap detection)
+panel:
+  frames: results/frames4  # merge_frames.py: codim_* (md_codim_frames.py), meshes/poisson/stokes (md_frames.py), mesh, maps, local, insert (md_assembly_frames.py)
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [mixed-dimensional FEniCS image, hub.docker.com/r/ceciledc/fenics_mixed_dimensional]
+  - [Matplotlib, matplotlib.org]
+  - [PyVista, pyvista.org]
+rerun: "Every mesh entity, map, dof and tensor shown is computed by the mixed-dimensional FEniCS the paper cites, on its Example 1; the paper's published examples re-run unchanged (for the higher orders, copies that only raise the polynomial order). Illustrations are new."
+links:
+  - [Code, doi.org/10.5281/zenodo.3525001]
+thumbnail_t: 3.8  # the two volume meshes sharing a face (card 3, 2.5-3.9 s)
+cards:
+  # Opening (md_codim_frames.py, new drawings): small meshes, every vertex
+  # and edge shown, the place where they meet in champagne, fading in
+  - {type: visual, dur: 1.1, phase: codim_lines, fit: top, headline: "Lines meet at points."}
+  - {type: visual, dur: 1.4, phase: codim_surfaces, fit: top, headline: "Surfaces meet along lines."}
+  - {type: visual, dur: 1.4, phase: codim_volumes, fit: top, headline: "Volumes meet at surfaces."}
+  # Each meeting place is one dimension lower than the meshes (the paper:
+  # "codimension one", Sect. 6.2.2); the three side by side
+  - {type: visual, dur: 1.8, phase: codim_name, fit: top, fit_top: 110, headline: "Mixed-dimensional problems couple two meshes, one lower-dimensional (codimension-1)."}
+  - {type: text, dur: 1.6, bold: true, text: "How to simulate systems coupled across both?"}
+  # The paper's published Poisson example (Poisson/poisson_lm_3D.py, the
+  # cube and its midplane; re-run in the cited image, rates in the check
+  # card): the mixed-dimensional moves only, exact identifiers, trimmed with "…"
+  - type: code
+    dur: 2.6
+    headline: "In code, the lower-dimensional mesh is a view of the parent's facets."
+    code: |
+      submesh = MeshView.create(marker, 1)
+      V = FunctionSpace(mesh, …)
+      LM = FunctionSpace(submesh, …)
+      W = MixedFunctionSpace(V,LM)
+      …
+      a = … + v*l*dL + u*e*dL
+      solve(a == L, sol, bc, …)
+    # champagne, as in the assembly cards
+    mark: ["MeshView.create(marker, 1)", "MixedFunctionSpace(V,LM)", "v*l*dL + u*e*dL"]
+  # (md_frames.py's computed cube, phase poisson, is in the merged frames,
+  # results/frames, but on no card)
+  # Sect. 2.2 / 3.1, Fig. 2: the parent mesh (UnitSquareMesh(2, 2)) and the
+  # submesh of the line x = 0.5 built from two of its facets (MeshView), with
+  # DOLFIN's vertex and cell maps (the paper's Example 1)
+  - {type: visual, dur: 2.6, phase: mesh, fit: top, headline: "A mesh and a submesh of its facets"}
+  # Sect. 3.1 eq. (27), Sect. 6.2.2 and Fig. 5: a submesh cell, its parent
+  # facet M(k), and the facet's two cells, its star S_K
+  # the slide: submesh cell 0 -> facet 4 -> cells 0 and 3, all shown (the
+  # phase's last frame starts the next cell, with nothing highlighted yet)
+  - {type: visual, dur: 2.0, phase: maps, fit: top, slide_at: 0.45, headline: "Each submesh cell knows its parent facet"}
+  # Sect. 6.2, eqs. (33)-(36), Fig. 6: the element tensor of a cell, and the
+  # local tensor of a submesh cell through its star
+  - {type: visual, dur: 2.0, phase: local, fit: top, headline: "Local tensors for a cell and the line"}
+  # Algorithm 1 and Sect. 6.2.2: the local tensors added at their dofs, cell
+  # by cell, into [A B; B^T 0], ending in the matrix FEniCS assembles
+  # (before boundary conditions)
+  - {type: visual, dur: 3.4, phase: insert, fit: top, headline: "Added, cell by cell, into one block matrix"}
+  # Closing (md_builton_frames.py): three examples from later doors whose code
+  # runs on this paper's mixed-dimensional FEniCS (MeshView,
+  # MixedFunctionSpace), each with its membrane (a surface) outlined in pine
+  # green as on card 3 and a two-word legend, volume and surface, dated:
+  # 17 Dec (KNP-EMI, in the cited image), 9 Dec (SMART: a dendritic spine, a
+  # mitochondrion), 2.0 s each
+  - {type: visual, dur: 6.0, phase: built_on, headline: "The same framework runs cells and their membranes."}
+  - {type: tools, dur: 2.4, note: "Legacy code: use FEniCSx instead now."}  # as in the door on 5 Dec
+  - type: check  # md_data.py (results/assembly/data_n2.json) and the re-runs (README.md)
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Submesh cell map, vertex map (Fig. 2)", "4, 11 · 1, 4, 7", "4, 11 · 1, 4, 7"]
+      - ["Local tensors summed vs assembled blocks", "difference 0.0", "—"]
+      - ["Poisson, cube and midplane, rates L² / H¹ (Fig. 8b)", "2.00 / 1.00", "2 / 1"]
+      - ["Stokes–Brinkman, P₃–P₂–P₂, velocity (Fig. 9c)", "3.97 / 2.99", "3.98 / 2.99"]
+      - ["KNP-EMI, 8 L² rates (Fig. 13)", "1.94 … 2.99", "all 8 the same"]  # the 8 H¹ rates (0.97 … 1.99) also match; README
+    note: "The matrix shown is assembled before boundary conditions. The published examples run in the cited image on a workstation, each under 90 s, unchanged or in copies that only raise the polynomial order."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (Waterscales, 714892)."
