@@ -17,7 +17,7 @@ methods.* [doi:10.1145/3471138](https://doi.org/10.1145/3471138) · arXiv 1911.0
 8. **"Each submesh cell knows its parent facet"** · submesh cell → facet → the two cells on it
 9. **"Local tensors for a cell and the line"** · one cell's element tensor and one submesh cell's tensor, rows and columns labelled by dof
 10. **"Added, cell by cell, into one block matrix"** · the 8 cell and 2 submesh-cell tensors added at their dofs, ending in [A B; Bᵀ 0] (test functions v and η, as in the paper; the code calls η `e`)
-11. **"The same framework runs cells and their membranes."** · examples from later doors that run on this mixed-dimensional FEniCS, each membrane outlined: nine axons (KNP-EMI, the door on 17 Dec), a dendritic spine and a mitochondrion (SMART, the door on 9 Dec)
+11. **"The same framework runs cells and their membranes."** · examples that run on this mixed-dimensional FEniCS, each membrane outlined: nine axons (KNP-EMI), a dendritic spine and a mitochondrion (SMART)
 12. **Tools** and 13. **Paper**
 
 The opening meshes are new drawings; the code is the published script, trimmed
