@@ -25,7 +25,7 @@ tools:
 rerun: "Every mesh entity, map, dof and tensor shown is computed by the mixed-dimensional FEniCS the paper cites, on its Example 1; the paper's published examples re-run unchanged (for the higher orders, copies that only raise the polynomial order). Illustrations are new."
 links:
   - [Code, doi.org/10.5281/zenodo.3525001]
-thumbnail_t: 3.8  # the two volume meshes sharing a face (card 3, 2.5-3.9 s)
+thumbnail_t: 19.6  # the assembled block matrix, coupling blocks in gold (16.5-19.9 s; brighter than the volumes card at 3.8 s)
 cards:
   # Opening (md_codim_frames.py, new drawings): small meshes, every vertex
   # and edge shown, the place where they meet in champagne, fading in
