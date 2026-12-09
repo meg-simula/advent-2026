@@ -1,0 +1,15 @@
+Upstream SMART fix 0a3a1df (2024-07-19, "Fix type for sym_expr in parameter
+(allow Any for now)"), released in SMART 2.2.3. In 2.2.0-2.2.2 the type check
+converts sympy expressions of time-dependent parameters to str, and the first
+time step fails with "AttributeError: 'str' object has no attribute 'subs'".
+--- a/smart/model_assembly.py
++++ b/smart/model_assembly.py
+@@ -573,7 +573,7 @@ class Parameter(ObjectInstance):
+     group: str = ""
+     notes: str = ""
+     use_preintegration: bool = False
+-    sym_expr: str = ""
++    sym_expr: Any = ""
+ 
+     def to_dict(self):
+         """Convert to a dict that can be used to recreate the object."""

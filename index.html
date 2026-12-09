@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>8</b> of 24 doors open · the next one opens on <b>9 December</b>.</p>
+    <p class="status"><b>9</b> of 24 doors open · the next one opens on <b>10 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -101,8 +101,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/07.jpg" alt=""><span class="num">7</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-8" aria-label="8 December, open">
         <img src="media/08.jpg" alt=""><span class="num">8</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="9 December, not open yet">
-        <span class="num">9</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-9" aria-label="9 December, open">
+        <img src="media/09.jpg" alt=""><span class="num">9</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="10 December, not open yet">
         <span class="num">10</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="11 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-9">
+        <video src="media/09.mp4?v=9de72ebe" poster="media/09.jpg?v=e56b3baa" controls muted playsinline
+               preload="metadata" aria-label="a dendritic spine from electron microscopy with its mesh, spine apparatus and post-synaptic density, the question, the model in Python, the equations, a voltage pulse letting calcium in with the calcium rendered green in 3D through the spine head and the spine apparatus in magenta, the same code on a mitochondrion cut open with its matrix, intermembrane space and cristae, then the same mitochondrion twice, with ATP synthase and its transporters spread over the inner membrane or only in the cristae, the ATP in the matrix and the intermembrane space side by side and above both the ATP outside the mitochondrion, which dips less when the proteins sit in the cristae, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">9</span><span class="mon">December</span></div>
+          <p class="question">How to simulate a reaction network inside a real cell?</p>
+          <p class="run"><b>Run again:</b> The published dendritic spine and mitochondrion examples re-run on their published meshes, on a workstation and on the eX3 cluster. Peak calcium in the spine head, 4.72 µM, and the dip in ATP outside the mitochondrion in the paper&#39;s two arrangements, 13.1 and 12.0 µM, agree with the paper (about 5, 13.5 and 12.3 µM).</p>
+          <a class="carousel" href="media/09.pdf?v=b1320c02"><img src="media/09-slides.jpg?v=c5fe0479" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Francis et al., Nature Computational Science, 2024 · <a href="https://doi.org/10.1038/s43588-024-00745-x">doi.org/10.1038/s43588-024-00745-x</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/60-smart-spine">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-8">
         <video src="media/08.mp4?v=182140ad" poster="media/08.jpg?v=68ba4b77" controls muted playsinline
                preload="metadata" aria-label="Lines meeting at a point, surfaces meeting along a line and volumes meeting at a face, each mesh drawn with its vertices and edges and the meeting place coloured by its dimension, a point in champagne, a line in red and a surface in pine green; the three side by side as codimension-1; the question; the mixed-dimensional lines of the published Poisson example as code; the paper&#39;s Example 1, a square mesh and the submesh of its facets with the vertex and cell maps; a submesh cell and its parent facet; the local tensors; the local tensors added cell by cell into one block matrix; three examples built on the same framework, each membrane outlined in pine green with the words volume and surface: nine axons in cross-section, a dendritic spine and a mitochondrion; tools and paper"></video>

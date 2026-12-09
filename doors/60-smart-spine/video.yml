@@ -1,0 +1,128 @@
+# Door spec for render/compose_door.py: Francis et al., Nat Comput Sci 2024.
+# Methods. SMART on two of the paper's examples, re-run with
+# the published example code (smart-comp-sci v1.0.0): the dendritic spine
+# (Fig. 4b-d; the published coarser mesh at the script's default time step,
+# 0.2 ms, results/dt0.0002_coarser) and the mitochondrion (Fig. 5b-e; the
+# published mesh, ATP synthase and ANTs uniform or in the cristae only, to
+# 100 ms on eX3, results/mito_uniform and results/mito_cristae,
+# ex3/mito.sbatch); smart_frames.py. Card text from the paper (sources noted per
+# card), trimmed to a few words.
+reference: "Francis et al., Nature Computational Science, 2024"
+link: "doi.org/10.1038/s43588-024-00745-x"
+paper_pdf: ../../papers/60-francis2024-natcomputsci.pdf  # published version (open access; no download line on its first page)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.64]  # title, authors and abstract
+panel:
+  frames: results/frames  # smart_frames.py: spine, ca, mito, atp
+tools:
+  - [SMART, github.com/RangamaniLabUCSD/smart]
+  - [FEniCS, fenicsproject.org]
+  - [PETSc, petsc.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published example code on its published meshes, with one upstream SMART fix. Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.11268945]
+  - [Meshes, doi.org/10.5281/zenodo.10480304]
+thumbnail_t: 11.6  # the spine, calcium near its peak
+cards:
+  # a fact first; the geometry from electron micrographs
+  # (ref. 27, Wu et al. 2017; Reporting Summary); Fig. 4b: spine apparatus,
+  # post-synaptic density, dendritic shaft; the mesh's edges, a 1 um bar
+  - {type: visual, dur: 3.0, phase: spine, headline: "Subcellular signaling, as in this dendritic spine, relies on molecular reactions and transport.", caption: "Data: Wu et al., Proceedings of the National Academy of Sciences, 2017"}
+  - {type: text, dur: 2.0, bold: true, text: "How to simulate a reaction network inside a real cell?"}
+  # Results ("Spatial modeling algorithms ..."): "SMART takes user input that
+  # specifies species, reactions, compartments and parameters"; the example's
+  # own code (dendritic_spine.py, abridged: lines 125-128, 147, 447-462)
+  - type: code
+    dur: 3.0
+    headline: "SMART: species, reactions and compartments, in Python …"
+    code: |
+      Cyto = Compartment("Cyto", 3, um, 1)
+      PM = Compartment("PM", 2, um, 10)
+      SA = Compartment("SA", 3, um, 2)
+      SAm = Compartment("SAm", 2, um, 12)
+
+      Ca = Species("Ca", 0.1, vol_unit, 220.0, D_unit, "Cyto")
+
+      # SERCA: calcium pumped into the spine apparatus
+      c1 = Reaction("c1", ["Ca"], ["CaSA"], ...,
+                    explicit_restriction_to_domain="SAm")
+    mark: ["Compartment", "Species", "Reaction"]
+    caption: "The paper's spine example, abridged"
+  # Abstract: "... and then assembles and solves the associated mathematical
+  # systems"; Fig. 2c: the mixed-dimensional PDEs (volume, boundary, surface)
+  - type: visual
+    dur: 2.6
+    headline: "… assembled and solved"
+    eq_anchor: top  # from the panel top
+    eq_gap: 0.11
+    eq_size: 38
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'  # typeset by LaTeX
+    equations:
+      - ['\partial_t u_i^m = \nabla\cdot D_i^m\nabla(u_i^m) + f_i^m(u^m)\quad\mathrm{in}\ \Omega^m', "in the volumes"]
+      - ['D_i\nabla u_i^m\cdot\mathbf{n}^m - R_i^q(u^m, u^n, v^q) = 0\quad\mathrm{on}\ \Gamma^q', "across the membranes"]
+      # Fig. 2c prints \nabla_S v^q; v_j^q, as in the volume equation's u_i^m
+      - ['\partial_t v_j^q = \nabla_S\cdot(D_j^q\nabla_S v_j^q) + g_j^q(u^m, u^n, v^q)', "on the membranes"]
+  # Results: "Ca2+ influx occurs through voltage-sensitive Ca2+ channels
+  # located in the head and a section of the neck and through
+  # N-methyl-D-aspartate receptors localized to ... the post-synaptic
+  # density. Each of these fluxes is written as an analytical expression over
+  # time, and dependent on a specified change in the membrane potential";
+  # the input V_m(t) = V_rest + BPAP(t) + EPSP(t) (dendritic_spine.py) top
+  # left; the sites from the run's own VSCC and NMDAR markers.
+  # smart_frames.py (ca): the computed Ca2+ volume-rendered (colour and
+  # opacity from one scale, transparent where low), the spine apparatus by its
+  # own Ca2+; 25 ms over both cards, slower early on (the stamp shows the
+  # simulated time)
+  - {type: visual, dur: 3.0, phase: ca, span: [0.0, 0.4], stamp: true, slowdown: "25 ms of simulated time", headline: "A voltage pulse lets calcium in"}
+  # Results: "Ca2+ elevation is higher within the spine head than in the
+  # dendritic shaft, also leading to a more substantial increase in Ca2+
+  # concentration in the spine apparatus located in this region"; Discussion:
+  # "despite the fast diffusion of small molecular species such as Ca2+ ..."
+  - {type: visual, dur: 4.0, phase: ca, span: [0.4, 1.0], join: true, stamp: true, slowdown: "25 ms of simulated time", headline: "Calcium rises mostly in the spine head"}
+  # Results ("ATP synthesis in realistic mitochondrial geometries"): "a
+  # realistic mitochondrial geometry previously reconstructed from serial
+  # electron tomograms" (Reporting Summary: Mendelsohn et al. 2022); Fig. 5b:
+  # matrix (yellow), IMS (blue), cristae (brown); the cut, the mesh's edges
+  - {type: visual, dur: 3.0, phase: mito, headline: "The same framework, in a mitochondrion making ATP", caption: "Data: Mendelsohn et al., The Journal of Comparative Neurology, 2022"}
+  # Results: "we considered two different arrangements of ATP synthase and
+  # ANTs while keeping the total number of molecules unchanged ... uniformly
+  # throughout the inner membrane ... [or] in invaginations of the inner
+  # membrane known as cristae"; "concentrating ANTs and ATP synthase in the
+  # cristae results in a less pronounced initial reduction of ATP in the
+  # cytosol" ("energy buffering"); Fig. 5d,e. The eX3 runs of both, to 100
+  # ms; smart_frames.py (atp, compare_frame): the same cut twice, matrix and
+  # IMS ATP, white lines where the cut crosses the membranes carrying the
+  # proteins; top, the cytosolic ATP of both runs and how far each dips
+  - {type: visual, dur: 2.8, phase: atp, span: [0.0, 0.35], slide_at: 0.3, stamp: true, slowdown: "the first 100 ms", headline: "The same proteins, placed two ways"}
+  - {type: visual, dur: 3.7, phase: atp, span: [0.35, 1.0], join: true, slide_at: 0.1, stamp: true, slowdown: "the first 100 ms", headline: "In the cristae, the ATP around it dips less"}  # the model's cytosol: the volume around the mitochondrion (Methods, eq. (1))
+  - {type: tools, dur: 1.2}
+  # Results: "The peak Ca2+ approaches 5 µM"; Fig. 4d: head vs shaft, in the
+  # cytosol and in the spine apparatus (the authors' head and shaft boxes)
+  - type: visual
+    dur: 3.5
+    video: false  # carousel only
+    headline: "Calcium in the spine head and the shaft"
+    traces:
+      file: results/traces.json
+      x: t_ms
+      xlabel: "time (ms)"
+      legend: [["spine head", "#e8e8e8"], ["dendritic shaft", "#e8d7ab"]]
+      digits: {ca_head: 2, sa_head: 1}
+      series:
+        - [[ca_head, ca_shaft], "calcium in the cytosol", "µM", ["#e8e8e8", "#e8d7ab"], 1.0, 0.0]
+        - [[sa_head, sa_shaft], "calcium in the spine apparatus", "µM", ["#e8e8e8", "#e8d7ab"], 1.0, 0.0]
+  - type: check  # our runs (results/traces.json) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Spine: peak calcium in the head", "4.72 µM at 1.0 ms", "approaches 5 µM"]
+      - ["Spine apparatus calcium at 25 ms, head / shaft", "69.9 / 61.2 µM", "≈ 68.5 / 61 µM (Fig. 4d)"]
+      - ["Mitochondrion: lowest mean IMS ATP, at 2.2 ms", "0.219 mM", "≈ 0.219 mM at ≈ 2 ms (Fig. 5d)"]
+      - ["How far the cytosolic ATP dips, uniform / cristae", "13.1 / 12.0 µM", "≈ 13.5 / 12.3 µM (Fig. 5e)"]
+    note: "The published examples on their published meshes: the spine (the coarser mesh, at its default time step) on a workstation, the mitochondrion (both arrangements, to 100 ms) on eX3. The paper's values read from its plots."
+  # Acknowledgements
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the NSF, the AFOSR (MURI), the Wu Tsai Human Performance Alliance, the Hartwell and Kavli foundations, the European Research Council (Waterscales, 714892), the Research Council of Norway (EMIx, 324239; eX3, 270053), the K. G. Jebsen Foundation and the Fulbright Foundation."
