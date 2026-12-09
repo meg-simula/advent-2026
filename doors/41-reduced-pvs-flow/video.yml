@@ -1,0 +1,115 @@
+# Door spec for render/compose_door.py: Daversin-Catty et al., Front Phys
+# 2022 (10 December, after the door on 7 December). Methods. Model C12 (the
+# image-based bifurcating perivascular space around a middle cerebral artery
+# segment, Aneurisk C0075, the same artery as in the door on 7 Dec): the full
+# 3D Stokes-ALE model and the reduced 1D model on its centreline, both re-run
+# as published (run.sh script_C12.py), compared the way the authors' notebook
+# does (traces.py; Fig. 6B); pvs_frames.py. Card text from the paper (sources
+# noted per card). Every 3D card is seen top to bottom with a still camera;
+# the cross-sections motivate the line; streamlines and flux in viridis; the
+# network card shows the reduced model alone (door_1d.py, 4 cycles); two
+# heartbeats on the sections and network cards; 40x slower on every model
+# card; the stamp "two heartbeats" on cards 3 and 4.
+reference: "Daversin-Catty et al., Frontiers in Physics, 2022"
+link: "doi.org/10.3389/fphy.2022.882260"
+paper_pdf: ../../papers/41-daversincatty2022-frontphys.pdf  # published version (open access, no download stamp)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.5]  # title, authors and abstract
+panel:
+  frames: results/frames  # pvs_frames.py: flow, sections, line, profile, cost
+colorbar:  # the full model's flow card: the computed speed (viridis, as on 7 Dec)
+  colors: ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"]
+  clim: [0, 1]
+  label: "fluid speed (µm/s)"
+  lo: "0"
+  mid: "75"
+  hi: "150+"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [meshio, github.com/nschloe/meshio]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code on its published meshes. Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.5729484]
+  - [Geometry, ecm2.mathcs.emory.edu/aneuriskweb]
+thumbnail_t: 2.1  # card 1: the 3D flow near the heartbeat's peak
+cards:
+  # card 1: the full 3D model's computed flow itself (Sect. 3.5,
+  # model C12: the time-dependent Stokes equations over the moving domain,
+  # 401,156 unknowns; Sect. 2: geometry C, Aneurisk C0075, "scaled (to a
+  # mouse scale)"); pvs_frames.py (flow): streamlines in viridis, labelled
+  - {type: visual, dur: 4.0, phase: flow, slide_at: 0.5, stamp: true, colorbar: true, cb_at: [620, 800], slowdown: "0.1 s, slowed down 40×", headline: "Fluid flows in the space around brain arteries.", caption: "Geometry from AneuriskWeb C0075, scaled to a mouse"}
+  # the door question: not one line, a network of lines
+  - {type: text, dur: 2.5, bold: true, text: "Can a network of lines replace this 3D space?"}
+  # five cross-sections of the full 3D model (this run, model C12: pulsatile
+  # wall and a static pressure difference), the second heartbeat twice, 40x
+  # slower: the velocity along the vessel (+ towards the outlets) and its
+  # profile across the gap (pvs_frames.py: sections; the layout of the door on
+  # 7 Dec);
+  # peak |velocity| on the sections 243 um/s
+  - type: visual
+    dur: 8.0
+    phase: sections
+    slide_at: 0.25  # the slide: t = 0.15 s, the heartbeat's peak
+    stamp: true  # "two heartbeats" only (no seconds or slow-down)
+    colorbar: true
+    cb_at: [700, 880]  # the empty slot right of section 5, low
+    cb_width: 360
+    cb: {colors: ["#f0e4ff", "#ddc8f9", "#caadf2", "#b796e8", "#a482db", "#8d6cc7", "#664b98", "#3f2d60", "#151616", "#1a4444", "#1d6967", "#218c87", "#37a57d", "#50bc6c", "#7ccf56", "#bfdb3d", "#fde725"], clim: [0, 1], label: "along the artery (µm/s)", lo: "−250", mid: "0", hi: "+250", outline: true}
+    # section 3 sits at the branch point, where the profile is not parabolic
+    headline: "A characteristic, nearly parabolic velocity profile in each cross-section away from the branch point"
+  # Sect. 2.5: the reduced model solves for the flux through each
+  # cross-section and the average pressure along the centre lines; its
+  # velocity profile in each cross-section is prescribed (eq. (5)); 749
+  # unknowns (Table 3). door_1d.py: the reduced model alone, 4 cycles; the
+  # card shows heartbeats 2-3 (pvs_frames.py: line), 40x slower
+  - type: visual
+    dur: 8.0
+    phase: line
+    slide_at: 0.25  # t = 0.15 s, the peak
+    stamp: true
+    colorbar: true
+    cb_width: 560  # room for the label
+    cb: {colors: ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30", "#fde725"], clim: [0, 1], label: "|flux| through each cross-section (nL/s)", lo: "0", mid: "0.8", hi: "1.6", outline: true}  # the lines show |flux| (pvs_frames.py centrelines)
+    headline: "Given that profile, the flux and average pressure along each vessel describe the whole flow."
+  # carousel only: the assumed profile (eq. (5), scaled to the same flux)
+  # against the 3D model's, across the gap of section 1 at the peak
+  # (pvs_frames.py: profile)
+  - {type: visual, dur: 3.0, video: false, phase: profile, slide_at: 0.0, headline: "The profile built into the network of lines (dashed), against the full 3D model's"}
+  # Abstract: the reduced models "provide accurate pressure and flux
+  # predictions"; Fig. 6B: full vs reduced flux through the inlet and the
+  # outlets (traces.py, as the authors' notebook; the two computed cycles)
+  - type: visual
+    dur: 3.5
+    # inlet 12.5 %, outlets 12.7 and 4.5 % (traces.json); inside, near the
+    # branch point, the paper finds up to 33.5 % (Sect. 3.5)
+    headline: "Close at the inlet and outlets, within about 13 % at the peaks …"
+    traces:
+      file: results/traces.json
+      x: t_ms
+      xlabel: "time (ms)"
+      smooth: true
+      legend: [["full 3D", "#e8e8e8"], ["network of lines", "#79d6ae"]]
+      digits: {inlet_full: 2, outlet_1_full: 2, outlet_2_full: 2}
+      series:
+        - [[inlet_full, inlet_reduced], "flux through the inlet", "nL/s", ["#e8e8e8", "#79d6ae"], 1.0, 0.0]
+        - [[outlet_1_full, outlet_1_reduced], "flux through outlet 1", "nL/s", ["#e8e8e8", "#79d6ae"], 1.0, 0.0]
+        - [[outlet_2_full, outlet_2_reduced], "flux through outlet 2", "nL/s", ["#e8e8e8", "#79d6ae"], 1.0, 0.0]
+  # Abstract: "at a fraction of the computational cost"; Sect. 3.6, Table 3;
+  # pvs_frames.py (cost): seconds per time step on one linear scale
+  - {type: visual, dur: 2.1, phase: cost, fit: top, fit_max: 1.0, headline: "… at a fraction of the cost."}
+  - {type: tools, dur: 0.8}
+  - type: check  # the run (traces.py, costs.json) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Time per step, 3D / network", "181 s / 0.54 s", "130.6 s / 0.76 s (Table 3)"]
+      - ["Peak memory, 3D / network (Table 3)", "8828 MB / 140 MB", "8874 MB / 176 MB"]  # "(Table 3)" in the label: the paper value fits the slide
+      - ["Peak flux through the inlet, network", "1.56 nL/s", "1.5 nL/s (Sect. 3.5)"]
+      - ["Peak flux through the larger outlet, network vs 3D", "12.7 % lower", "12.7 % (Sect. 3.5)"]
+    note: "The published code and meshes on a workstation, serially, with other jobs sharing the processor; times and memory as the codes report them."
+  - type: paper
+    dur: 1.1
+    funding: "Supported by the European Research Council (Waterscales, 714892)."
