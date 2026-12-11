@@ -1,0 +1,98 @@
+# Door spec for render/compose_door.py: MRI2FEM I · Mardal, Rognes, Thompson &
+# Valnes, Mathematical Modeling of the Human Brain (Simula SpringerBriefs
+# 2022), chapter 3. Methods / teaching: image -> surface -> mesh -> an
+# example simulation, from re-runs of the chapter's
+# scripts (run.sh, work/; run_fine.sh, work_fine/: SVM-Tk resolution 64) and
+# the book's open data set (extract_image.py); frames by mri2fem_frames.py.
+# Card text from the book (sections noted per card).
+reference: "Mardal et al., Mathematical Modeling of the Human Brain, 2022"
+link: "doi.org/10.1007/978-3-030-95136-8"
+paper_pdf: ../../papers/mri2fem1-2022.pdf  # the open-access book
+paper_page: 1  # the cover
+panel:
+  frames: results/frames  # mri2fem_frames.py: image, surface, mesh, diffusion, sections
+colorbar:  # the tracer cards (3D and sections): the concentration, 1 = its value on the surface
+  colors: ["#d9c2b8", "#a9b9ad", "#5f9c98", "#1f7a7f", "#0b5560"]  # tissue -> teal stain, no white peak at the surface
+  clim: [0, 1]
+  label: "tracer concentration"  # the longer "(1 = level at the brain surface)" is cut at the bar's width
+  lo: "0"
+  hi: "1 = surface level (reached at 6 h)"  # the boundary value rises linearly over the first 6 h (diffusion.py), then holds
+  outline: true
+tools:
+  - [FreeSurfer, freesurfer.net]
+  - [SVM-Tk, github.com/SVMTK/SVMTK]
+  - [FEniCS, fenicsproject.org]
+  - [meshio, github.com/nschloe/meshio]
+  - [nibabel, nipy.org/nibabel]
+  - [PyVista, pyvista.org]
+rerun: "The pipeline re-runs the book's openly published code on its open data, with a finer mesh (SVM-Tk resolution 64); FreeSurfer's surface comes from the data set. Visualisation is new."
+links:
+  - [Code, github.com/kent-and/mri2fem]
+  - [Data, doi.org/10.5281/zenodo.4899120]
+thumbnail_t: 25.5  # the sections card, all four times shown
+cards:
+  # 3.1: "To generate a mesh from an MRI dataset including T1-weighted images";
+  # the data set's T1 series (freesurfer/ernie/mri/orig.mgz), three
+  # orthogonal slices, shown only within a few mm of the brain
+  # (extract_image.py)
+  - {type: visual, dur: 3.5, phase: image, fit: top, headline: "An MRI scan of the brain.", caption: "Data: Mardal et al., MRI2FEM data set, 2021 (CC BY 4.0)"}
+  - {type: text, dur: 2.0, bold: true, text: "How do we get from a brain scan to a brain simulation?"}
+  # 3.1.2: FreeSurfer creates surfaces from the T1 images, e.g. "the pial
+  # surface surrounding the left hemisphere" (lh.pial, from the data set;
+  # recon-all not re-run)
+  - {type: visual, dur: 3.5, phase: surface, fit: top, headline: "Take the brain surface"}
+  # 3.2: "surface preprocessing is often required" (remeshing, Taubin
+  # smoothing); 3.1.3: SVM-Tk "generates a volume mesh from the surface",
+  # "the higher the value, the higher the resolution" (Fig. 3.2: 16 and 64);
+  # work_fine/ernie.mesh at resolution 64: 1,107,066 tetrahedra (229,963
+  # vertices; the default 16 gives 79,056)
+  - {type: visual, dur: 4.5, phase: mesh, headline: "Fill the volume with 1.1M tetrahedra"}
+  # (1.1a-c) with f = 0 (3.4), u0 = 0 (3.1), D = 0.432 mm^2/h (3.3); the
+  # boundary value (3.2) as the script sets it: rising linearly over the
+  # first 6 h
+  - type: visual
+    dur: 3.0
+    eq_size: 46  # larger, from the panel top
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'  # typeset by LaTeX
+    eq_anchor: top
+    eq_gap: 0.11
+    headline: "Simulating diffusion alone"  # no full stop
+    equations:
+      - ['\partial_t u - \operatorname{div}(D\,\nabla u) = 0', 'in the hemisphere; $u$: tracer, $D = 0.43$ mm$^2$/h']  # labels name things only
+      - ['u = u_d', "on the brain's surface"]
+      - ['u = 0', "at the start"]
+  # 3.3.1: "assuming that solutes move in the brain parenchyma by diffusion
+  # alone ... what evolution and distribution patterns of gadobutrol in the
+  # brain would we see up to 24 hours after injection?" (T = 1440 min in the
+  # text; the script runs 72 h, as Fig. 3.6): the first 24 h of the fine-mesh
+  # run shown, where most of the change happens
+  - type: visual
+    dur: 6.5
+    phase: diffusion
+    slide_at: 0.3
+    stamp: true
+    colorbar: true
+    cb_width: 600  # room for the longer "1 = ..." label
+    slowdown: "24 hours in 6.5 s"
+    # no headline: the previous card names it ("show, don't tell")
+  # sections as in glymphatic MRI (gMRI); the times: the book's
+  # ref. [54] (Ringstad et al., JCI Insight 2018: T1 MRI "before and after
+  # intrathecal gadobutrol at defined time points, including at 24 hours, 48
+  # hours", abstract) and two on the day of injection (3 h, 6 h); the fine-mesh
+  # run sampled on the T1 sections through the hemisphere's centre
+  # (mri2fem_frames.py sections-data), over the T1 as gMRI shows enhancement
+  - {type: visual, dur: 4.0, phase: sections, colorbar: true, cb_width: 600, headline: "Simulations like this can be compared with contrast-enhanced MRI."}
+  - {type: tools, dur: 1.2}
+  - type: check  # the re-runs (README.md: work/ resolution 16, work_fine/ 64) vs the book's Fig. 3.6
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the book"
+    ref_word: book
+    rows:
+      - ["Total tracer after 72 h, resolution 16", "1,269.8", "≈ 1,270 (Fig. 3.6)"]
+      - ["Total tracer after 72 h, resolution 64", "1,211.6", "≈ 1,270 (resolution 16)"]
+      - ["Total tracer after 6 h, resolution 64", "380.6", "≈ 650 (resolution 16)"]
+    note: "At the book's mesh setting (resolution 16) our re-run matches Fig. 3.6. The finer mesh in the video takes in less tracer early on: it resolves the thin layer the tracer first enters. FreeSurfer's mris_convert replaced by an equivalent nibabel script."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (Waterscales, 714892) and the Research Council of Norway (300305, 301013)."

@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>10</b> of 24 doors open · the next one opens on <b>11 December</b>.</p>
+    <p class="status"><b>11</b> of 24 doors open · the next one opens on <b>12 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -105,8 +105,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/09.jpg" alt=""><span class="num">9</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-10" aria-label="10 December, open">
         <img src="media/10.jpg" alt=""><span class="num">10</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="11 December, not open yet">
-        <span class="num">11</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-11" aria-label="11 December, open">
+        <img src="media/11.jpg" alt=""><span class="num">11</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="12 December, not open yet">
         <span class="num">12</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="13 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-11">
+        <video src="media/11.mp4?v=e1d22a82" poster="media/11.jpg?v=282da4f2" controls muted playsinline
+               preload="metadata" aria-label="three axial MRI slices of the brain stacked in 3D, the question, the brain surface found in the images and shown in 3D, a mesh of 1.1 million tetrahedra filling the hemisphere with a close-up of single tetrahedra, the diffusion equation alone as an example, the computed tracer diffusing in from the brain surface over one day on the cut-open hemisphere with its average, the computed tracer (diffusion only) on coronal, axial and sagittal sections at 3, 6, 24 and 48 hours over the MRI, drawn as contrast-enhanced MRI shows it, the tools and the book"></video>
+        <div class="side">
+          <div class="date"><span class="big">11</span><span class="mon">December</span></div>
+          <p class="question">How do we get from a brain scan to a brain simulation?</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation on the book&#39;s open data set: a finer brain mesh of 1.1 M tetrahedra in 68 s, and 72 h of tracer diffusion in 26 min. At the book&#39;s own mesh setting, the total tracer after 6 and 72 h (666.5 and 1,269.8) matches Fig. 3.6 (about 650 and 1,270).</p>
+          <a class="carousel" href="media/11.pdf?v=37070d85"><img src="media/11-slides.jpg?v=7430c24f" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Mardal et al., Mathematical Modeling of the Human Brain, 2022 · <a href="https://doi.org/10.1007/978-3-030-95136-8">doi.org/10.1007/978-3-030-95136-8</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/mri2fem1-ch3-mesh">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-10">
         <video src="media/10.mp4?v=36fe49ab" poster="media/10.jpg?v=4b9511ab" controls muted playsinline
                preload="metadata" aria-label="the computed flow around a branching brain artery as streamlines over one heartbeat; the question; five cross-sections over two heartbeats with a nearly parabolic velocity profile in each away from the branch point; the network of lines model over two heartbeats, the size of its flux through each cross-section; inlet and outlet fluxes of both models; seconds per time step, 181 s against 0.54 s"></video>

@@ -1,0 +1,5 @@
+# working copy of the chapter scripts and all outputs, recreated by run.sh
+work/
+
+# fine-mesh working files (rebuilt by the scripts; ~170 MB)
+work_fine/
