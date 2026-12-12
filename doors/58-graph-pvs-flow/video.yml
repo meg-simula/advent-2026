@@ -1,0 +1,97 @@
+# Door spec for render/compose_door.py: Gjerde et al., J Math Biol 2024.
+# Hybrid: the network model on graphs (mixed finite elements) and what it
+# finds. The paper's Fig. 3 run (a five-generation arterial tree after
+# Murray's law, gamma = 1; uniform wall pulsation, eps = 0.1, 1 Hz; open ends
+# at p = 0), re-run as published with the flux on every branch written out
+# (run_flux.sh, flux_output.py -> results/flux/flux.npz); tree_frames.py: the
+# flow on the network of lines, seen from above, root at the top. Then three
+# mechanism cards from the paper's Table 3 experiment (table3_run.py, the
+# artery-capillary-vein network rebuilt from the paper's description;
+# table3_frames.py: b1, b2, b3) and the paper's Sect. 3.3 / Fig. 4 network of
+# 1 mm^3 of mouse cortex (Goirand et al. 2021 Dataverse network, the
+# dataset's own labels: arterioles pulsate; cortex_run.py ->
+# results/cortex/cortex_labels.npz; cortex_frames.py). Net flows over exact
+# forcing periods (cortex_net.py). Card text from the paper (sources noted
+# per card).
+reference: "Gjerde et al., Journal of Mathematical Biology, 2024"
+link: "doi.org/10.1007/s00285-024-02154-0"
+paper_pdf: ../../papers/58-gjerde2024-jmathbiol.pdf  # published version (open access, no download stamp)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.55]  # title, authors and abstract
+panel:
+  frames: results/frames  # tree_frames.py: lines, flow, net, cortex, b1-b3
+colorbar:  # the flow card: the computed cross-section mean speed q / A
+  colors: ["#440154", "#443983", "#31688e", "#21918c", "#35b779", "#90d743", "#fde725"]  # viridis, as in the doors on 7 and 10 Dec
+  clim: [0, 2.5]
+  label: "mean speed (mm/s)"  # the cross-section mean, q / A
+  lo: "0"
+  mid: "1.25"
+  hi: "2.5"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [graphnics, github.com/IngeborgGjerde/graphnics]
+  - [fenics_ii, github.com/MiroK/fenics_ii]
+  - [NetworkX, networkx.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code, with a two-line fix to the tree setup the public network library needs, and write out the flow on every vessel; the artery-capillary-vein network of Table 3 is rebuilt from the paper's description. Visualisation is new."
+links:
+  - [Code, github.com/IngeborgGjerde/mixed-fem-on-graphs]
+  - [Network data, doi.org/10.7910/DVN/QJDUUA (CC0)]
+thumbnail_t: 24.93  # the cortex card, mid-card at a speed peak (the 12 Dec tile)
+cards:
+  # the door on 10 Dec introduced the network of lines; Sect. 3.2: the
+  # synthetic Murray's-law tree, root radius 1 mm; tree_frames.py (lines): the
+  # model's network of lines with its mesh vertices, right under the headline
+  - {type: visual, dur: 3.0, phase: lines, at: 0.0, headline: "The return of the perivascular network", caption: "An idealized artery tree"}
+  # the door question
+  - {type: text, dur: 2.0, bold: true, text: "A branching artery tree pulses. How does the perivascular network respond?"}
+  # Sect. 3.2: "the flow exhibits both oscillatory and directional
+  # characteristics"; tree_frames.py (flow): the computed q / A at every
+  # cell, the last two heartbeats of the run; stamp "two heartbeats" (frames)
+  - {type: visual, dur: 4.0, phase: flow, stamp: true, colorbar: true, cb_at: [700, 40], cb_width: 340, slowdown: "slowed down 2×", headline: "Every heartbeat creates flow in and out"}
+  # Fig. 3 (red): net flow Q(t) through the root; Table 2 (*): <Q> = 0.81 uL
+  # per cycle; tree_frames.py (net): the code's own Q(t), from the re-run
+  - {type: visual, dur: 4.0, phase: net, headline: "But a little more goes in than comes back."}
+  # Sect. 3.3 and Table 3: an arterial tree joined to an identical venous
+  # tree through capillaries of 1, 0.1, 0.01 times the smallest arterial
+  # radius; "the capillary resistance increases and net flow is disrupted";
+  # table3_run.py (rebuilt network, N_gen 5, gamma 0.8, 50 x 50 steps);
+  # table3_frames.py: b1, b2 the net mean speed per heartbeat on every line
+  # and the net volume in through the inlet; b3 the peak speed in a heartbeat
+  - {type: visual, dur: 3.6, phase: b1, headline: "Wide capillaries let a small net flow through."}
+  - {type: visual, dur: 3.0, phase: b2, join: true, headline: "Ten times narrower, and the net flow vanishes."}
+  - {type: visual, dur: 3.4, phase: b3, join: true, headline: "Though the fluid still moves back and forth."}
+  # Sect. 3.3 (title: "Directional PVS flow due to arterial pumping is
+  # dependent on sufficient efflux routes"); Fig. 4: "Uniform arterial
+  # pulsations create purely pulsatile flow in an image-based perivascular
+  # network extending continuously from arteries, to capillaries, to veins";
+  # cortex_frames.py (cortex): |q| / A on every
+  # edge (log scale), the network alone filling the panel, the last computed
+  # heartbeat slowed down 4x (stated on the card; linear in time between the
+  # 25 computed steps)
+  - type: visual
+    dur: 4.0
+    phase: cortex
+    colorbar: true
+    cb_at: [580, 6]  # top right, clear of the time note and the credit
+    cb_width: 460
+    cb: {colors: ["#440154", "#443983", "#31688e", "#21918c", "#35b779", "#90d743", "#fde725"], clim: [-1, 2], label: "mean speed (µm/s, log scale)", lo: "0.1", mid: "3.2", hi: "100", outline: true}
+    # what the card shows (net below 1e-4 of the volume moved); the high
+    # resistance around the capillaries is the paper's explanation
+    headline: "In a cortical vessel network, the flow only goes back and forth."
+  - {type: tools, dur: 1.2}
+  - type: check  # the runs vs the paper (README)
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Tree, net flow at the root per heartbeat", "0.812 µL", "0.81 µL (Table 2)"]
+      - ["Tree, directionality", "4.3 %", "4.0 % (Table 2)"]
+      - ["Rebuilt network (Table 3), net flow in µL, three widths", "0.61 / 0.004 / 0.0002", "0.7 / 0.0 / 0.0"]
+      - ["Cortex network, net flow, share of volume moved", "< 10⁻⁴", "none (Fig. 4)"]
+      - ["Cortex network, venous-end flux, share of arterial", "2 %", "negligible (Fig. 4)"]
+    note: "The published code on a workstation, serially. The tree (Fig. 3 setup, 50 heartbeats of 50 steps, the flow written out on every vessel) in 83 s and 0.14 GB; the Table 3 network, rebuilt from the paper's description, about 2 min each; the cortex network (25 heartbeats of 25 steps) in 34 min and 1.3 GB. Net flows over exact heartbeats."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the Research Council of Norway (303362; EMIx, 324239), the European Research Council (Waterscales, 714892) and the DFG (SPP 2311)."

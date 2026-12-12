@@ -1,0 +1,6 @@
+# patched copy of the script folder, recreated by run.sh
+.src/
+.cache/
+results/flux/*.npz
+results/frames/
+results/video/

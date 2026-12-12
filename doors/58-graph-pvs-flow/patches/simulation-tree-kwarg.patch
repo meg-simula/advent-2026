@@ -1,0 +1,22 @@
+Two gaps between the script and the public graphnics generator
+(data/generate_arterial_tree.py, every public revision):
+1. make_arterial_tree() has no remove_overlapping_edges argument and never removes
+   overlapping edges, so remove_overlapping_edges=False is its behaviour: drop the
+   keyword.
+2. vasomotion.py reads an edge attribute 'type' (3 = artery; only arteries pulsate
+   when --ven_moves 0) that the public generator does not set. Every edge of an
+   arterial tree is an artery: set type 3 on all tree edges.
+The --connectome option calls make_arterial_venous_connectome(), which is not
+public anywhere, and is left unchanged (not runnable).
+--- a/simulation.py
++++ b/simulation.py
+@@ -114,7 +114,8 @@
+         for N in args.Ns:
+ 
+             if not args.connectome:
+-                G = make_arterial_tree(N=N, radius0=radius0, L0=10, directions=[1,1]*100, gam=args.gamma, remove_overlapping_edges=False)
++                G = make_arterial_tree(N=N, radius0=radius0, L0=10, directions=[1,1]*100, gam=args.gamma)
++                nx.set_edge_attributes(G, 3, 'type')  # arterial tree: every edge is an artery
+             else:
+                 G = make_arterial_venous_connectome(N=N, radius0=1, L0=10, directions=[1,1]*100, gam=args.gamma, remove_overlapping_edges=False, scaling=scal)
+ 

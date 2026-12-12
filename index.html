@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>11</b> of 24 doors open · the next one opens on <b>12 December</b>.</p>
+    <p class="status"><b>12</b> of 24 doors open · the next one opens on <b>13 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -107,8 +107,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/10.jpg" alt=""><span class="num">10</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-11" aria-label="11 December, open">
         <img src="media/11.jpg" alt=""><span class="num">11</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="12 December, not open yet">
-        <span class="num">12</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-12" aria-label="12 December, open">
+        <img src="media/12.jpg" alt=""><span class="num">12</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="13 December, not open yet">
         <span class="num">13</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="14 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-12">
+        <video src="media/12.mp4?v=dcc6d2dc" poster="media/12.jpg?v=8e3dbdb9" controls muted playsinline
+               preload="metadata" aria-label="The model&#39;s network of lines for an idealized branching artery tree, seen from above. The question. The computed flow on the lines going in and out over two heartbeats, slowed down 2 times, and the net volume in through the root over 15 heartbeats. Then an artery tree joined to a vein tree through capillaries, rebuilt from the paper&#39;s description: with wide capillaries a small net flow per heartbeat on every line, with capillaries ten times narrower none, and with capillaries a hundred times narrower the arteries lit by their peak speed, the fluid still moving back and forth. Then the paper&#39;s image-based network of 1 mm³ of mouse cortex filling the frame over one heartbeat, slowed down 4 times, its lines coloured by the computed mean speed on a log scale, the pulsating arterioles carrying the flow, which only goes back and forth. The tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">12</span><span class="mon">December</span></div>
+          <p class="question">A branching artery tree pulses. How does the perivascular network respond?</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation with a two-line fix to the public network library. On the paper&#39;s Fig. 3 tree, the net flow per heartbeat (0.812 µL) and its directionality (4.3 %) agree with the paper&#39;s (0.81 µL, 4.0 %); on the open-data network of 1 mm³ of mouse cortex, the flow only goes back and forth, as in the paper.</p>
+          <a class="carousel" href="media/12.pdf?v=a9ca94f0"><img src="media/12-slides.jpg?v=06a1bbc9" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Gjerde et al., Journal of Mathematical Biology, 2024 · <a href="https://doi.org/10.1007/s00285-024-02154-0">doi.org/10.1007/s00285-024-02154-0</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/58-graph-pvs-flow">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-11">
         <video src="media/11.mp4?v=e1d22a82" poster="media/11.jpg?v=282da4f2" controls muted playsinline
                preload="metadata" aria-label="three axial MRI slices of the brain stacked in 3D, the question, the brain surface found in the images and shown in 3D, a mesh of 1.1 million tetrahedra filling the hemisphere with a close-up of single tetrahedra, the diffusion equation alone as an example, the computed tracer diffusing in from the brain surface over one day on the cut-open hemisphere with its average, the computed tracer (diffusion only) on coronal, axial and sagittal sections at 3, 6, 24 and 48 hours over the MRI, drawn as contrast-enhanced MRI shows it, the tools and the book"></video>
