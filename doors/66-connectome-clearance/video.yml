@@ -1,0 +1,75 @@
+# Door spec for render/compose_door.py: Brennan et al., bioRxiv 2026
+# (v2, 14 Oct 2026). A preprint; model computations only, no patient data.
+# The published simulation code (Clearance_Dynamics v1.0.0, simulation_core.py:
+# protein spread on the graph Laplacian, growth, clearance that degrades) run
+# by door_run.py on the openly linked braingraph.org group-average connectome
+# (OASIS-3 healthy, Lausanne scale 5, 1058 nodes) with clearance the same at
+# every node (the paper's own "homogenised" construction), at a twofold range
+# around the paper's reference level (0.283 and 0.566 x lambda_crit; reference
+# 0.40), and with the clinical pattern: the paper's six published Braak-stage
+# averages scaled to the same mean. connectome_frames.py -> results/frames
+# (wiring, curves); braak_frames.py and decay_frames.py -> the pattern, decay
+# and shuffle cards. A plain card before the paper card states that the door
+# is not a reproduction: the paper used personal data.
+reference: "Brennan et al., bioRxiv, 2026"
+link: "doi.org/10.1101/2025.06.03.657596"
+paper_pdf: ../../papers/66-brennan2026-biorxiv.pdf  # v2 (CC BY 4.0), as posted
+paper_page: 1
+paper_crop: [0.0, 0.055, 1.0, 0.66]  # below bioRxiv's banner: title, authors, abstract
+paper_mask: [[0.262, 0.400, 0.388, 0.418]]  # the corresponding author's e-mail address (pdftotext -bbox: x 163-235, y 319-328 of 612 x 792 pt)
+panel:
+  frames: results/frames
+colorbar:  # the spread card: the computed protein (share of a region's capacity)
+  colors: ["#2b2f36", "#5b1a2e", "#b83a2b", "#f08a24", "#ffe08a"]
+  clim: [0, 1]
+  label: "relative protein concentration"
+  lo: "0"
+  mid: "0.5"
+  hi: "1"
+tools:
+  - [SciPy, scipy.org]
+  - [NumPy, numpy.org]
+  - [PyVista, pyvista.org]
+  - [Matplotlib, matplotlib.org]
+rerun: "The published simulation code, on a public group-average connectome, with synthetic clearance. No patient data."
+links:
+  - [Code, doi.org/10.5281/zenodo.22683987]
+  - [Connectome, braingraph.org]
+thumbnail_t: 13.0  # the decay card, about year 30: protein spreading, clearance dimming
+cards:
+  # the connectome (wiring): 1049 regions with positions, the 2500 strongest
+  # connections (fibres / mean length), from the left and behind, static
+  - {type: visual, dur: 3.0, phase: wiring, headline: "A connectome: bundles of nerve fibers that wire brain regions together", caption: "braingraph.org group average, 1,058 regions"}
+  # the spread along connections is the model's premise
+  - {type: text, dur: 4.0, bold: true, text: "Misfolded proteins are thought to spread along connections like these. Can brain clearance control the spread?"}  # 4.0 s: 21 words
+  # The pattern card: the clearance on the connectome, uniform at the mean
+  # (left) alone 0.8 s, the clinical pattern (the paper's six Braak-stage
+  # averages scaled to the same mean, right) fading in 0.4 s, held 1.3 s; one
+  # shared colour bar (braak_frames.py card)
+  - {type: visual, dur: 2.5, frames: results/frames_braak_card, phase: pattern, slide_at: 1.0, headline: "Clearance varies from region to region."}
+  # The decay card: the clinical pattern run, protein above and the computed
+  # clearance lambda_i(t) below (Eq. 1b, "a reduction in the local clearance
+  # rate in the presence of misfolded proteins"), 60 model years in 210
+  # frames; colour bars in the frames (decay_runs.py, decay_frames.py a1)
+  - {type: visual, dur: 7.0, frames: results/frames_decay_a1, phase: decay, slide_at: 0.42, stamp: true, slowdown: "60 model years", headline: "In the model, clearance decays as the protein arrives."}
+  # carousel only: mean clearance over time, entorhinal and last regions,
+  # uniform dashed vs clinical pattern solid (decay_frames.py b)
+  - {type: visual, dur: 3.0, video: false, frames: results/frames_decay_b, phase: decay_b, slide_at: 1.0, headline: "In simulations, clearance decays first where the spread starts."}
+  # The shuffle card: entorhinal means, uniform dashed, then 200 of the 1,000
+  # shuffles of braak_permutation.py re-run with curves
+  # (braak_shuffle_curves.py) accumulating as a grey cloud, then the clinical
+  # pattern (braak_frames.py shufflecard)
+  - {type: visual, dur: 4.2, frames: results/frames_shufflecard, phase: shuffles, slide_at: 1.0, headline: "In simulations, this pattern delays the entorhinal 15 % mark by 3 years."}  # 9.9 vs 7.1 model years (README); the 15 % mark is the paper's activation threshold
+  # the whole-brain mean at nine uniform levels; the 15 % threshold (the
+  # paper's activation threshold): 25.4 vs 38.8 model years for the twofold
+  # range, 13.4 years apart (labels with one decimal so they agree)
+  - {type: visual, dur: 3.8, phase: curves, slide_at: 1.0, headline: "Twice the clearance, 13 years later."}
+  - {type: tools, dur: 1.2}
+  # no check card: simulation scenarios with synthetic data are not
+  # compared with the paper's person-based numbers
+  # the paper used personal data, so the door is not a reproduction; plain,
+  # not bold, right before the paper card
+  - {type: text, dur: 3.2, text: "The paper used personal data. So this is not a reproduction of the paper, rather simulation scenarios with synthetic data informed by it."}
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the EPSRC (EP/L015803/1, EP/R020205/1), the European Research Council (Waterscales, 714892), the Research Council of Norway (324239, 360005), the K. G. Jebsen Centre for Brain Fluid Research and the NSF (2325276)."

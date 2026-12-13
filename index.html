@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>12</b> of 24 doors open · the next one opens on <b>13 December</b>.</p>
+    <p class="status"><b>13</b> of 24 doors open · the next one opens on <b>14 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -109,8 +109,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/11.jpg" alt=""><span class="num">11</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-12" aria-label="12 December, open">
         <img src="media/12.jpg" alt=""><span class="num">12</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="13 December, not open yet">
-        <span class="num">13</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-13" aria-label="13 December, open">
+        <img src="media/13.jpg" alt=""><span class="num">13</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="14 December, not open yet">
         <span class="num">14</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="15 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-13">
+        <video src="media/13.mp4?v=b0723791" poster="media/13.jpg?v=dd460a34" controls muted playsinline
+               preload="metadata" aria-label="A connectome as points and faint lines, the question, clearance on the connectome the same everywhere beside a clinical pattern at the same mean, the protein spreading from the entorhinal cortex over 60 model years with the clearance below decaying as it arrives, the entorhinal curves with 200 shuffled arrangements of the same values as a grey cloud and the clinical pattern later, the whole-brain curves for nine clearance levels, and a note that this is not a reproduction of the paper but simulation scenarios with synthetic data informed by it"></video>
+        <div class="side">
+          <div class="date"><span class="big">13</span><span class="mon">December</span></div>
+          <p class="question">Misfolded proteins are thought to spread along the brain&#39;s connections. Can brain clearance control the spread?</p>
+          <p class="run"><b>Run again:</b> Not a reproduction: the paper used personal data, so these are simulation scenarios with synthetic clearance informed by the paper, run with the published simulation code on a public group-average connectome (braingraph.org). In them, the clinical pattern delays the entorhinal 15 % mark by 2.8 model years against uniform clearance with the same mean, and twice the clearance delays the whole-brain 15 % mark by 13 model years.</p>
+          <a class="carousel" href="media/13.pdf?v=4d19520e"><img src="media/13-slides.jpg?v=f5a74f50" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Brennan et al., bioRxiv, 2026 · <a href="https://doi.org/10.1101/2025.06.03.657596">doi.org/10.1101/2025.06.03.657596</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/66-connectome-clearance">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-12">
         <video src="media/12.mp4?v=dcc6d2dc" poster="media/12.jpg?v=8e3dbdb9" controls muted playsinline
                preload="metadata" aria-label="The model&#39;s network of lines for an idealized branching artery tree, seen from above. The question. The computed flow on the lines going in and out over two heartbeats, slowed down 2 times, and the net volume in through the root over 15 heartbeats. Then an artery tree joined to a vein tree through capillaries, rebuilt from the paper&#39;s description: with wide capillaries a small net flow per heartbeat on every line, with capillaries ten times narrower none, and with capillaries a hundred times narrower the arteries lit by their peak speed, the fluid still moving back and forth. Then the paper&#39;s image-based network of 1 mm³ of mouse cortex filling the frame over one heartbeat, slowed down 4 times, its lines coloured by the computed mean speed on a log scale, the pulsating arterioles carrying the flow, which only goes back and forth. The tools and the paper"></video>

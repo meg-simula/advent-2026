@@ -1,0 +1,7 @@
+stage,k_out_per_h,cri95_lo,cri95_hi,source
+I,0.0681,0.0561,0.0821,"Fig. 3B (vector drawing); text: 0.068 h-1, 95% CrI 0.056-0.082"
+II,0.0629,0.0496,0.0793,Fig. 3B (vector drawing)
+III,0.0544,0.0458,0.0647,Fig. 3B (vector drawing)
+IV,0.0527,0.0432,0.0639,Fig. 3B (vector drawing)
+V,0.0459,0.0382,0.0549,Fig. 3B (vector drawing)
+VI,0.0458,0.0367,0.0564,Fig. 3B (vector drawing); text: 0.046 h-1
