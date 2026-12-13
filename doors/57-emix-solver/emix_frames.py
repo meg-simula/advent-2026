@@ -43,8 +43,8 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 RUN = HERE / "results/model_D_video"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-# the calendar's colours: membrane potential purple -> orange
-# (as the door on 20 Dec), extracellular K+ lime, intracellular K+ teal, Na+ amber
+# the calendar's colours: membrane potential purple -> orange,
+# extracellular K+ lime, intracellular K+ teal, Na+ amber
 VM_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list(
     "vm", ["#3a3f73", "#5b3f8f", "#a23b8f", "#e0607e", "#f6a05a", "#fde08b"]
 )

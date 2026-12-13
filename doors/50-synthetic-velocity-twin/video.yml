@@ -1,0 +1,98 @@
+# Door spec for render/compose_door.py: Vinje et al., Fluids Barriers CNS
+# 2023. One question at a time: diffusion alone? (no) - faster diffusion with
+# clearance? (the fit) - or a flow? (the fit) - two explanations fit the same
+# data. Methods, synthetic: the paper's results rest on personal MRI data,
+# which are not used. The paper explains its tracer data in two ways
+# (Abstract): an effective diffusion 3.5x extracellular with local clearance,
+# or extracellular diffusion with a flow. Here both of the paper's estimation
+# codes are run on the same synthetic data.
+# The data (twin.py --data-only --early): one run of the first explanation
+# from injection to 48 h on the paper's public example mesh with DTI (Zenodo
+# 8036492), the tracer at the brain surface rising and falling, calibrated
+# (calibrate.py) to the paper's measured amounts at 6 and 48 h relative to
+# 24 h. The first fit: the paper's estimation of the enhancement and the
+# clearance (optimal_ra.py, unchanged, via fit_ra.py --trim-tape) on the 6, 24
+# and 48 h data. The second: the paper's velocity identification
+# (compute_ocd_reduced, unchanged) from the 6 h to the 24 h data, with
+# extracellular diffusion in mm^2/h, stopped at iteration 1,231. Both on eX3.
+# Frames: frames_d3.py (scans, diffusion, ra_iters, flow_iters) ->
+# results/frames_d2 (a horizontal cut at z = 25 mm, seen from above at a slight
+# tilt, the mesh faintly on it).
+reference: "Vinje et al., Fluids and Barriers of the CNS, 2023"
+link: "doi.org/10.1186/s12987-023-00459-8"
+paper_pdf: ../../papers/50-vinje2023-fbcns.pdf  # open access (CC BY 4.0)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.53]  # title, authors, abstract and keywords (the e-mail lines lie below)
+panel:
+  frames: results/frames_d2
+colorbar:  # the tracer in the brain, relative to the surface peak: frames_d2.TRACER_D2 (turbo) on a square-root scale, 0.25 in the middle
+  colors: ["#30123b", "#466be3", "#28bceb", "#32f298", "#a4fc3c", "#eecf3a", "#fb7e21", "#d02f05", "#7a0403"]
+  clim: [0, 1]
+  label: "tracer (relative)"
+  lo: "0"
+  mid: "0.25"
+  hi: "1"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [dolfin-adjoint, dolfin-adjoint.org]
+  - [SciPy, scipy.org]
+  - [PyVista, pyvista.org]
+rerun: "Both of the paper's estimation codes, unchanged, on the paper's public example mesh with synthetic tracer data, on eX3. No patient images."
+links:
+  - [Code, github.com/bzapf/braintransport]
+  - [Mesh, doi.org/10.5281/zenodo.8036492]
+thumbnail_t: 3.0  # the opening, both scans
+cards:
+  # the two scans the flow estimate uses, the synthetic data at 6 and 24 h
+  # after injection (the paper's scans, about 18 h apart)
+  - {type: visual, dur: 4.0, phase: scans, colorbar: true, cb_at: [628, 12], cb_width: 410, headline: "Two MR scans, 18 hours apart."}
+  - {type: text, dur: 2.2, bold: true, text: "Can we identify what happens in between?"}
+  # forward_d2.py diffusion: alpha 1, no clearance, from the 6 h scan to 24 h,
+  # the surface interpolated linearly between the scans; mean over the brain
+  # 0.456 against the scan's 0.332 (24 -> 48 h: 0.347 against 0.175)
+  - {type: visual, dur: 5.0, phase: diffusion, headline: "Does the tracer move by diffusion alone?"}
+  # the paper's eq. (1) with phi = 0 and its eq. (4) (squared, as optimal_ra.py
+  # assembles it)
+  - type: visual
+    dur: 3.6
+    eq_size: 32
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_anchor: top
+    eq_top: 0.10
+    headline: "Or does it diffuse faster, and is it cleared on the way?"
+    equations:
+      - ['\partial_t c - \nabla\cdot(\alpha D\nabla c) + r\,c = 0', 'diffusion $D$, $\alpha\times$ faster in grey matter; clearance $r$']
+      - ['\min_{\alpha,\,r}\ \sum_k \bigl\| c(t_k) - c_{\mathrm{MRI}}(t_k) \bigr\|^2', 'the prediction $c$ against the scans at 6, 24 and 48 h']
+  # fit_ra.py (optimal_ra.py, unchanged) from alpha 1, r ~ 0; the prediction
+  # at each iterate by forward_d2.py ra (the script's final state to 1e-15);
+  # alpha 4.66, r 0.00369/min at iteration 42; the data were made with 3.5 and
+  # 0.0031/min (the surface between the scans is interpolated linearly, while
+  # the data's surface tracer rose and fell)
+  # every iteration the same time (0.1 s), the values found held at the end
+  - {type: visual, dur: 6.5, phase: ra_iters, headline: "Optimising α and r to match the data."}
+  # the paper's eq. (1) with alpha = 1, r = 0 and its eq. (3)
+  - type: visual
+    dur: 3.6
+    eq_size: 32
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_anchor: top
+    eq_top: 0.10
+    headline: "Or could there be convective flow?"
+    equations:
+      - ['\partial_t c - \nabla\cdot(D\nabla c) + \nabla\cdot(c\,\phi) = 0', 'diffusion $D$ and a flow $\phi$']
+      - ['\min_{\phi}\ \bigl\| c(t_2) - c_{\mathrm{MRI}}(t_2) \bigr\|^2 + \beta\,\|\phi\|^2_{H^1}', 'from the scan at 6 h to the scan at 24 h; $\beta$ keeps $\phi$ smooth']
+  # twin.py (compute_ocd_reduced, unchanged) from zero; the saved iterates
+  # (flow_cal_iterates/evals.txt), slowly at first: the flow magnitude
+  # (speed) beside the prediction minus the 24 h scan (forward_d2.py flow) on
+  # one fixed scale, the mismatch below; the colour bars are drawn in the
+  # frames; mean speed at the end
+  - {type: visual, dur: 9.0, phase: flow_iters, headline: "Optimising the flow to match the data."}
+  - {type: text, dur: 2.8, bold: true, text: "Two explanations fit the same data."}
+  # the paper used personal data, so the door is not a reproduction; plain,
+  # not bold, before the tools card
+  - {type: text, dur: 3.0, text: "The paper used personal data. So this is not a reproduction of the paper, rather simulation scenarios with synthetic data informed by it."}
+  - {type: tools, dur: 1.6}
+  - type: paper
+    dur: 2.0
+    funding: "Supported by the European Research Council (714892), the Research Council of Norway (324239, 300305, 301013) and Sigma2 (NN9279K)."

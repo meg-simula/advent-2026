@@ -97,7 +97,7 @@ C_BOLUS = ("#e3b955", "#c9a3f2")  # bolus A (parent: gold), B (bifurcation: lave
 WHITE = (235, 235, 235)
 LIGHT = (175, 175, 175)
 ARTERY = "#b04a44"
-SLEEVE = "#4fc0e6"  # CSF blue, as in the doors on 16 and 23 Dec
+SLEEVE = "#4fc0e6"  # CSF blue
 
 
 def _flow_maps():
@@ -113,7 +113,7 @@ def _flow_maps():
         "viridis": matplotlib.colormaps["viridis"],
         "cividis": matplotlib.colormaps["cividis"],
         "teal": matplotlib.colors.LinearSegmentedColormap.from_list(
-            "flow",  # the calendar's flow colours (mako from 0.55, as the door on 12 Dec)
+            "flow",  # the calendar's flow colours (mako from 0.55)
             [
                 "#3488a6",
                 "#359fab",
@@ -375,8 +375,8 @@ def artery_frame(i):
     x0, y0 = P - 70 - bar_px, 110  # top right: clear of the caption below
     dr.line([(x0, y0), (x0 + bar_px, y0)], fill=WHITE, width=4)  # horizontal: crisp
     # the labels and their leader lines drawn here, supersampled, 3 px,
-    # straight from the label to its point, in the labels' light grey (as the
-    # callouts of the door on 9 Dec), rather than the composer's labels with
+    # straight from the label to its point, in the labels' light grey,
+    # rather than the composer's labels with
     # 1-2 px lines drawn separately
     sz = 34  # the composer's label size
     callouts(
@@ -410,7 +410,7 @@ def artery_frame(i):
 
 def callouts(img, items, size=34, width=3, ss=3):
     """Labels with leader lines drawn supersampled (ss x) and composited, so
-    lines are smooth and straight (as the callouts of the door on 9 Dec).
+    lines are smooth and straight.
     items: (text, line start, line end, text top-left, rgb,
     alpha), in pixels of img."""
     w, h = img.size
@@ -904,7 +904,7 @@ def particles1_frame(i):
 MAKE = {
     "artery": artery_frame,
     "flow3d": flow3d_frame,
-    # "sections": sections_frame,  # unused: in the door on 10 Dec
+    # "sections": sections_frame,  # unused
     # "particles": particles_frame,  # unused: particles1 instead
     "particles1": particles1_frame,
     "net": net_frame,

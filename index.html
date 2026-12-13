@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>13</b> of 24 doors open · the next one opens on <b>14 December</b>.</p>
+    <p class="status"><b>14</b> of 24 doors open · the next one opens on <b>15 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -111,8 +111,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/12.jpg" alt=""><span class="num">12</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-13" aria-label="13 December, open">
         <img src="media/13.jpg" alt=""><span class="num">13</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="14 December, not open yet">
-        <span class="num">14</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-14" aria-label="14 December, open">
+        <img src="media/14.jpg" alt=""><span class="num">14</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="15 December, not open yet">
         <span class="num">15</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="16 December, not open yet">
@@ -140,13 +140,28 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-14">
+        <video src="media/14.mp4?v=e1e20c8f" poster="media/14.jpg?v=aedd412b" controls muted playsinline
+               preload="metadata" aria-label="A horizontal cut through the brain with a synthetic tracer in a jet-like colour scale, dark blue where there is little, through green and yellow, to red where there is most. Two MR scans 18 hours apart, at 6 and 24 hours, the tracer reaching deeper at 24 hours, and the question. Diffusion alone, simulated from the 6 hour scan, beside the 24 hour scan: no, it leaves 37 percent more tracer than the scan shows. Faster diffusion with clearance, its equation, and the optimiser matching the prediction to the scans iteration by iteration, the mismatch, the diffusion factor and the clearance below, ending at 4.7 times faster diffusion in grey matter and a clearance of 0.0037 per minute, the data having been made with 3.5 times and 0.0031 per minute. Convective flow, its equation, and the optimiser from zero flow: the flow magnitude beside the prediction minus the 24 hour scan on one fixed scale, fading from too much tracer everywhere to nearly nothing as the mismatch falls from 24 percent to 0.17 percent, ending at 1.6 micrometres per minute on average. Two explanations fit the same data. A note that this is not a reproduction of the paper but simulation scenarios with synthetic data informed by it, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">14</span><span class="mon">December</span></div>
+          <p class="question">Two MR scans, 18 hours apart. Can we identify what happens in between?</p>
+          <p class="run"><b>Run again:</b> Not a reproduction: the paper used personal data, so these are scenarios with synthetic tracer data, fitted on eX3 with the paper&#39;s two estimation codes, unchanged. Diffusion 4.7× faster in grey matter with clearance 0.0037/min (the data: 3.5× and 0.0031/min) matches the scans to within 5.4 %; an average flow of 1.6 µm/min (the data have none) matches the 24 h scan to within 0.2 %.</p>
+          <a class="carousel" href="media/14.pdf?v=e0540914"><img src="media/14-slides.jpg?v=2a0cad1a" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Vinje et al., Fluids and Barriers of the CNS, 2023 · <a href="https://doi.org/10.1186/s12987-023-00459-8">doi.org/10.1186/s12987-023-00459-8</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/50-synthetic-velocity-twin">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-13">
         <video src="media/13.mp4?v=b0723791" poster="media/13.jpg?v=dd460a34" controls muted playsinline
                preload="metadata" aria-label="A connectome as points and faint lines, the question, clearance on the connectome the same everywhere beside a clinical pattern at the same mean, the protein spreading from the entorhinal cortex over 60 model years with the clearance below decaying as it arrives, the entorhinal curves with 200 shuffled arrangements of the same values as a grey cloud and the clinical pattern later, the whole-brain curves for nine clearance levels, and a note that this is not a reproduction of the paper but simulation scenarios with synthetic data informed by it"></video>
         <div class="side">
           <div class="date"><span class="big">13</span><span class="mon">December</span></div>
           <p class="question">Misfolded proteins are thought to spread along the brain&#39;s connections. Can brain clearance control the spread?</p>
-          <p class="run"><b>Run again:</b> Not a reproduction: the paper used personal data, so these are simulation scenarios with synthetic clearance informed by the paper, run with the published simulation code on a public group-average connectome (braingraph.org). In them, the clinical pattern delays the entorhinal 15 % mark by 2.8 model years against uniform clearance with the same mean, and twice the clearance delays the whole-brain 15 % mark by 13 model years.</p>
+          <p class="run"><b>Run again:</b> Not a reproduction: the paper used personal data, so these are simulation scenarios with synthetic clearance, run with the published code on a public group-average connectome (braingraph.org). In them, the clinical pattern delays the entorhinal 15 % mark by 2.8 model years against uniform clearance with the same mean, and twice the clearance delays the whole-brain mark by 13 model years.</p>
           <a class="carousel" href="media/13.pdf?v=4d19520e"><img src="media/13-slides.jpg?v=f5a74f50" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Brennan et al., bioRxiv, 2026 · <a href="https://doi.org/10.1101/2025.06.03.657596">doi.org/10.1101/2025.06.03.657596</a></p>
@@ -236,7 +251,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <div class="side">
           <div class="date"><span class="big">7</span><span class="mon">December</span></div>
           <p class="question">A brain artery expands and contracts with each heartbeat. How does that affect the fluid around it?</p>
-          <p class="run"><b>Run again:</b> Re-run on eX3 with the published code and mesh (DOLFIN 2019.1.0), 32 cores and about 5 h per case; the net displacement curves match the authors&#39; published outputs step by step. Mean velocity at the inlet −43 to +222 µm/s over a heartbeat (paper −45 to ~220); net flow at the inlet 0.009 µm/s with pulsation alone and 30.7 µm/s with the published script&#39;s gradient of 1.50 mmHg/m (paper: &lt; 0.5 µm/s, and 28 µm/s at the inlet with the 1.46 mmHg/m of its text). Tracer particles over 45 heartbeats (beats 6–45 repeat the fifth), added for the video: median net displacement 0.13 µm (near the inlet) and 0.03 µm (at the bifurcation) with pulsation alone, 139 and 91 µm with the gradient.</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3 with the published code and mesh, about 5 h per case on 32 cores: the net displacement curves match the authors&#39; published outputs step by step. Net flow at the inlet 0.009 µm/s with pulsation alone and 30.7 µm/s with the published script&#39;s pressure gradient (the paper: below 0.5, and 28 µm/s with the slightly smaller gradient in its text).</p>
           <a class="carousel" href="media/07.pdf?v=c46a2666"><img src="media/07-slides.jpg?v=fd9ee7a9" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Daversin-Catty et al., PLOS ONE, 2020 · <a href="https://doi.org/10.1371/journal.pone.0244442">doi.org/10.1371/journal.pone.0244442</a></p>
@@ -251,7 +266,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <div class="side">
           <div class="date"><span class="big">6</span><span class="mon">December</span></div>
           <p class="question">Brain tissue simulated cell by cell needs up to a hundred million unknowns per time step. Can the solver keep up?</p>
-          <p class="run"><b>Run again:</b> Re-run on eX3: Model D (3 neurons, 4 astrocytes, 6.7 M unknowns) in 43 min on 32 cores, 4.2 solver iterations per time step (the paper: 4.0). Models C (2.0 M) and B (5.3 M; its published script needed fixes) take 3.7 and 4.8; Model A, on a workstation, 2.3.</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3: Model D (3 neurons, 4 astrocytes, 6.7 M unknowns) in 43 min on 32 cores, with 4.2 solver iterations per time step (the paper: 4.0). Model B (5.3 M unknowns) takes 4.8 (the paper: 5.0–5.1).</p>
           <a class="carousel" href="media/06.pdf?v=161c7119"><img src="media/06-slides.jpg?v=8b5a3cc4" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Benedusi et al., SIAM Journal on Scientific Computing, 2024 · <a href="https://doi.org/10.1137/24M1644717">doi.org/10.1137/24M1644717</a></p>
@@ -266,7 +281,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <div class="side">
           <div class="date"><span class="big">5</span><span class="mon">December</span></div>
           <p class="question">Ocean and atmosphere models solve equations over the sphere. How to implement them with the same high-level code as flat domains?</p>
-          <p class="run"><b>Run again:</b> Re-run on a workstation in the legacy FEniCS container, one core: Williamson test case 5 (15 days, 7,200 steps) in 86 min, mass conserved to 5·10⁻¹⁵ (our own check; the paper reports none for this test); the torus example in 21 s, energy conserved to 5·10⁻¹⁴.</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation in the legacy FEniCS container, one core: Williamson test case 5 (15 days, 7,200 steps) in 86 min and the torus example in 21 s. Mass is conserved to 5·10⁻¹⁵ and energy to 5·10⁻¹⁴.</p>
           <a class="carousel" href="media/05.pdf?v=730ac69b"><img src="media/05-slides.jpg?v=57c2f50b" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Rognes et al., Geoscientific Model Development, 2013 · <a href="https://doi.org/10.5194/gmd-6-2099-2013">doi.org/10.5194/gmd-6-2099-2013</a></p>
@@ -281,7 +296,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <div class="side">
           <div class="date"><span class="big">4</span><span class="mon">December</span></div>
           <p class="question">As blood flows into the brain, where do the brain tissue and cerebrospinal fluid go?</p>
-          <p class="run"><b>Run again:</b> Re-run on eX3 on the paper&#39;s fine mesh (4.5 M cells, 21.3 M unknowns): 3 heartbeats in 3 h on 64 cores, 1.65 TB for the factorisation. Pressure 4.53 → 8.40 mmHg (at 133.32 Pa per mmHg; the authors&#39; scripts use 132.32), largest displacement 0.235 mm, 0.82 ml to the spinal canal and 12.8 µl through the aqueduct per beat vs the paper&#39;s 4.5 → 8.4 mmHg, 0.22 mm, 0.8 ml and 13 µl.</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3 on the paper&#39;s fine mesh (21.3 M unknowns): 3 heartbeats in 3 h on 64 cores. Pressure 4.53 → 8.40 mmHg, largest displacement 0.235 mm, 0.82 ml to the spinal canal and 12.8 µl through the aqueduct per beat vs the paper&#39;s 4.5 → 8.4 mmHg, 0.22 mm, 0.8 ml and 13 µl.</p>
           <a class="carousel" href="media/04.pdf?v=efe218ec"><img src="media/04-slides.jpg?v=34337541" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Causemann et al., Fluids and Barriers of the CNS, 2022 · <a href="https://doi.org/10.1186/s12987-022-00376-2">doi.org/10.1186/s12987-022-00376-2</a></p>
@@ -311,7 +326,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <div class="side">
           <div class="date"><span class="big">2</span><span class="mon">December</span></div>
           <p class="question">Can a new obstacle shape make its wake start to swing at a lower flow speed?</p>
-          <p class="run"><b>Run again:</b> Re-run on a workstation with the paper&#39;s 2023 software, numerics unchanged (small patches: the Fig. 8 runs take their settings as arguments, and one undefined variable is set for Rayleigh–Bénard): shape optimisation in 86 min, each vortex street in 40 min. Critical Reynolds number 46.23 → 20.0000 vs the paper&#39;s 46.23 → 19.9995; Strouhal number 0.138, as in the paper.</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation with the paper&#39;s 2023 software, numerics unchanged: shape optimisation in 86 min, each vortex street in 40 min. Critical Reynolds number 46.23 → 20.0000 vs the paper&#39;s 46.23 → 19.9995; Strouhal number 0.138, as in the paper.</p>
           <a class="carousel" href="media/02.pdf?v=b5c340d5"><img src="media/02-slides.jpg?v=79a64586" alt="The door as carousel slides (PDF)"></a>
           <p class="caption">The slides (tap for the PDF)</p>
           <p class="paper">Boullé et al., SIAM Journal on Scientific Computing, 2023 · <a href="https://doi.org/10.1137/22M1474448">doi.org/10.1137/22M1474448</a></p>

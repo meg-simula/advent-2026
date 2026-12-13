@@ -9,8 +9,7 @@
 # of 3D flow in the full view under the methods title; no clock (a mouse
 # heartbeat is 0.1 s), static span labels. Streamlines in viridis,
 # 0-150 µm/s: the one flow door that isn't mako, on purpose (the speed
-# variation is the card's point). The cross-sections are in the door on
-# 10 Dec, where they motivate the line model.
+# variation is the card's point).
 reference: "Daversin-Catty et al., PLOS ONE, 2020"
 link: "doi.org/10.1371/journal.pone.0244442"
 paper_pdf: ../../papers/33-daversincatty2020-plosone.pdf  # published version (open access)
