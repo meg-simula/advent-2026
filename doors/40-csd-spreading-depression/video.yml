@@ -1,0 +1,89 @@
+# Door spec for render/compose_door.py: Ellingsrud et al., eNeuro 2022, the
+# door on 15 Dec. Science lead. The paper's Model A (WT; CSD triggered by
+# excitatory fluxes) re-run with the published code on eX3 (0-201 s). The
+# cards show model time 0-32 s, read from the run's per-field XDMF series
+# (extract_xdmf.py -> results/ex3_partial_fields.npz; 0-2 s identical to the
+# authors' Plotter reader). csd3d_frames.py frames4 -> results/frames: the
+# model's 1D solution drawn as a plane wave in a 1.6 mm square seen from
+# above, entering at a corner (I(x, y, t) = u(s, t), s = 0.15 mm +
+# (x + y)/sqrt(2)); a cube cut into three slices as wide as the volume
+# fractions; the shrinkage as the relative change of the extracellular volume;
+# a probe at s = 0.5 mm and the quantities there as stacked traces, revealed
+# one row at a time; one bar per quantity for the experiments, with a compact
+# citation list; water entering the cells as one step per saved second.
+reference: "Ellingsrud et al., eNeuro, 2022"
+link: "doi.org/10.1523/ENEURO.0408-21.2022"
+paper_pdf: ../../papers/40-ellingsrud2022-eneuro.pdf  # published version (CC BY 4.0)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.57]  # title, authors, abstract, key words
+panel:
+  frames: results/frames
+colorbar:  # the top view: the computed extracellular K+
+  colors: ["#1a2606", "#3f6a10", "#7fb81f", "#c6ec5a", "#f4ffd0"]  # the calendar's potassium lime (door 1)
+  clim: [0, 80]
+  label: "extracellular K⁺ (mM)"
+  lo: "0"
+  mid: "40"
+  hi: "80"
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [Paper code, "bitbucket.org/adaje/supplementary-code-validating-…"]  # the full repository name runs off the card
+  - [NumPy, numpy.org]
+  - [Matplotlib, matplotlib.org]
+rerun: "The simulation re-runs the openly published code, unchanged, in the FEniCS 2019.1.0 environment the paper names, on the eX3 cluster (one core, 38 h). Visualisation is new."
+thumbnail_t: 11.0
+cards:
+  # card 1: the resting tissue in the calendar's K+ colours, the computed wave's first moment entering at the corner (10 s)
+  - {type: visual, dur: 2.2, phase: top0, fit: top, fit_group: top, fit_top: 140, headline: "A simulated view of the cortex, seen from above and zoomed out."}
+  # problems.py: volume fractions 0.5, 0.3, 0.2 at rest
+  - {type: visual, dur: 2.6, phase: cube0, fit: top, fit_group: cube, fit_top: 140, headline: "Each point in space holds neurons, glial cells and extracellular space."}
+  - {type: text, dur: 2.4, bold: true, text: "A spreading depression wave crosses the cortex. How fast, and how much does the extracellular space shrink?"}
+  # the Plotter's wave front (phi_N highest, above -20 mV), fit after
+  # initiation: 5.78 mm/min (paper: 5.84, range 5.78-5.85)
+  - {type: visual, dur: 4.0, phase: topK, fit: top, fit_group: top, fit_top: 140, stamp: true, colorbar: true, cb_at: [640, 28], cb_width: 340, slowdown: "32 s, sped up 8×", headline: "In the model, the wave crosses at about 6 mm per minute."}  # experiments 3.6-4.4 mm/min (the paper's interval); a no-break space keeps 6 mm together
+  # the extracellular volume relative to rest, (alpha_E / 0.2 - 1) x 100 %:
+  # -39.75 % at its largest at 0.5 mm (the paper's x = 2.0 mm: -39.79 %)
+  - type: visual
+    dur: 3.4
+    phase: shrinkrel
+    fit: top
+    fit_group: top
+    fit_top: 140
+    stamp: true
+    colorbar: true
+    cb_at: [640, 28]
+    cb_width: 340
+    cb: {colors: ["#14181d", "#3e4b58", "#7f95ab", "#c3d2de", "#f2f7fb"], clim: [0, 1], label: "extracellular space", lo: "0 %", mid: "−20 %", hi: "−40 %", outline: true}
+    slowdown: "32 s, sped up 9.4×"
+    slide_at: 0.96  # the slide at 31 s, the probe at its largest (−39.7 %, read −40 %); at 32 s it reads −39 %
+    headline: "In the model, the extracellular space behind it shrinks by up to 40 %."  # experiments in mice ~70 % (Yao et al. 2015, the paper's Table 3)
+  # Fig. 2E-H, Table 2: at one point as the wave passes; rows revealed one at a time
+  - {type: visual, dur: 5.2, phase: traces, headline: "At one point, as the wave passes."}
+  # one bar per quantity: the total experimental range, the part only from
+  # measurements since 2016 hatched (references on the card); the run as a dot
+  - {type: visual, dur: 3.5, phase: vsexp, headline: "The model next to experiments."}
+  # water entering the cells: the 1-s change of each cell type's volume
+  # fraction over its resting fraction (= membrane water flux x membrane area
+  # per volume / resting fraction), one step per saved second
+  # the glial membrane potential was recorded in vivo during SD, in cats
+  # (Sugaya et al. 1975) and rabbits (Higashida et al. 1971, 1974): rarely,
+  # not never
+  - {type: visual, dur: 3.5, phase: hidden, headline: "Still hard to measure in experiments."}
+  - {type: tools, dur: 1.2}
+  - {type: visual, dur: 3.2, phase: speed, video: false, headline: "In the model, the wave moves about 6 mm per minute."}  # carousel only
+  - {type: visual, dur: 4.0, phase: shrink, video: false, fit: top, fit_group: cube, fit_top: 140, stamp: true, slowdown: "31 s, sped up 7.8×", headline: "In the model, the extracellular space shrinks by 40 %."}  # carousel only
+  - type: check  # the full run (0-201 s) vs the paper's Table 2 (Model A), read with the authors' Plotter (table2.py, the run log; durations in the README)
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Mean wave speed (mm/min)", "5.84", "5.84"]
+      - ["ECS K⁺ elevation (mM)", "76.39", "76.39"]
+      - ["ECS shrinkage (%)", "39.79", "39.79"]
+      - ["Neuronal / glial swelling (%)", "11.70 / 7.13", "11.69 / 7.13"]
+      - ["Neuronal / glial depolarization (mV)", "63.36 / 55.14", "63.36 / 55.14"]
+      - ["DC shift (mV)", "11.02", "11.02"]
+    note: "The full run, 0–201 s, read with the authors' own Plotter as in the paper: amplitudes at 60 s, durations at x = 1.0 mm."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (714892), the EU Horizon 2020 HBP SGA3 (945539), the Research Council of Norway (249988, 202326), the Olav Thon Foundation and the Letten Foundation."

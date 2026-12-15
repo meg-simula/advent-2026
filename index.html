@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>14</b> of 24 doors open · the next one opens on <b>15 December</b>.</p>
+    <p class="status"><b>15</b> of 24 doors open · the next one opens on <b>16 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -113,8 +113,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/13.jpg" alt=""><span class="num">13</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-14" aria-label="14 December, open">
         <img src="media/14.jpg" alt=""><span class="num">14</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="15 December, not open yet">
-        <span class="num">15</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-15" aria-label="15 December, open">
+        <img src="media/15.jpg" alt=""><span class="num">15</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="16 December, not open yet">
         <span class="num">16</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="17 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-15">
+        <video src="media/15.mp4?v=6aa0f3de" poster="media/15.jpg?v=80c1180e" controls muted playsinline
+               preload="metadata" aria-label="a simulated view of the cortex seen from above, a 1.6 millimetre square of resting tissue with the computed wave just entering at a corner; the tissue at one point as a cube cut into three vertical slices, neurons 50, glial cells 30 and extracellular space 20 percent; the question; the computed extracellular potassium as the wave crosses on the diagonal, 0 to 32 seconds; the change in extracellular space relative to rest, brightening to minus 40 percent, with a probe reading its value; at the probe, traces revealed one at a time; the model next to experiments, one bar per quantity with the measurements since 2016 hatched; what is still hard to measure in experiments; tools and paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">15</span><span class="mon">December</span></div>
+          <p class="question">A spreading depression wave crosses the cortex. How fast, and how much does the extracellular space shrink?</p>
+          <p class="run"><b>Run again:</b> Re-run on the eX3 cluster with the published code, unchanged, in the FEniCS version the paper names: 201 s of model time in 37 h 39 min on one core. Every value in Table 2 is reproduced, the wave speed of 5.84 mm/min among them. The model is one-dimensional; its wave is drawn as a plane front seen from above.</p>
+          <a class="carousel" href="media/15.pdf?v=4480b147"><img src="media/15-slides.jpg?v=c6a0d9aa" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Ellingsrud et al., eNeuro, 2022 · <a href="https://doi.org/10.1523/ENEURO.0408-21.2022">doi.org/10.1523/ENEURO.0408-21.2022</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/40-csd-spreading-depression">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-14">
         <video src="media/14.mp4?v=e1e20c8f" poster="media/14.jpg?v=aedd412b" controls muted playsinline
                preload="metadata" aria-label="A horizontal cut through the brain with a synthetic tracer in a jet-like colour scale, dark blue where there is little, through green and yellow, to red where there is most. Two MR scans 18 hours apart, at 6 and 24 hours, the tracer reaching deeper at 24 hours, and the question. Diffusion alone, simulated from the 6 hour scan, beside the 24 hour scan: no, it leaves 37 percent more tracer than the scan shows. Faster diffusion with clearance, its equation, and the optimiser matching the prediction to the scans iteration by iteration, the mismatch, the diffusion factor and the clearance below, ending at 4.7 times faster diffusion in grey matter and a clearance of 0.0037 per minute, the data having been made with 3.5 times and 0.0031 per minute. Convective flow, its equation, and the optimiser from zero flow: the flow magnitude beside the prediction minus the 24 hour scan on one fixed scale, fading from too much tracer everywhere to nearly nothing as the mismatch falls from 24 percent to 0.17 percent, ending at 1.6 micrometres per minute on average. Two explanations fit the same data. A note that this is not a reproduction of the paper but simulation scenarios with synthetic data informed by it, the tools and the paper"></video>
