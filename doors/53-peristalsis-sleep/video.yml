@@ -1,0 +1,89 @@
+# Door spec for render/compose_door.py: Gjerde et al., J Appl Phys 2023.
+# Heartbeat and vasomotion on the paper's arterial tree, the one-vessel
+# estimate, the question "can we estimate the net flow in a branching
+# network?", the analytical network estimate against the network simulations
+# (vasomotion), the awake single-vessel estimate, then sleep. The paper's
+# arterial-tree run (Sect. IV.C, Figs 6-7: cardiac and vasomotion waves in a
+# six-generation pial tree), re-run with the tree script's artery radius
+# fixed (results/tree_20cycles_fixed), and the paper's sleep estimate
+# (Sect. IV.B, Eq. 61; analytics/estimate_delta.py re-run for REM sleep and
+# baseline). Frames by d12_frames.py (with d11_frames.py, net_compare.py and
+# tree_frames.py). Card text from the paper (sources noted per card).
+reference: "Gjerde et al., Journal of Applied Physics, 2023"
+link: "doi.org/10.1063/5.0160334"
+paper_pdf: ../../papers/53-gjerde2023-jap-arxiv.pdf  # arXiv version; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.486]  # running head, title, authors, affiliations and abstract
+paper_mask: [[0.0, 0.2, 0.075, 0.8], [0.13, 0.178, 0.93, 0.237]]  # the arXiv identifier in the left margin; the three e-mail lines under the affiliations
+panel:
+  frames: results/frames12  # d12_frames.py: motions, single, netest, awake (+ the sleep frames of tree_frames.py)
+colorbar:  # the heartbeat card: speed of the computed flow (the vasomotion card has its own)
+  colors: ["#440154", "#443983", "#31688e", "#21918c", "#35b779", "#90d743", "#fde725"]  # viridis, the series' flow colours
+  clim: [0, 300]
+  label: "mean speed (µm/s)"
+  lo: "0"
+  mid: "150"
+  hi: "300"
+  outline: true
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [graphnics, github.com/IngeborgGjerde/graphnics]
+  - [fenics_ii, github.com/MiroK/fenics_ii]
+  - [NetworkX, networkx.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code, with a two-line fix to its network library and the artery radius corrected in the tree script. Visualisation is new."
+links:
+  - [Code, github.com/scientificcomputing/perivascular-peristalsis]  # the paper's data availability (Ref. 44)
+thumbnail_t: 13.5  # the network estimate card
+cards:
+  # Sect. I and Table II: the cardiac pulse (10 Hz in mice, eps 1 %, lambda
+  # 100 mm) and vasomotion (0.1 Hz, eps 10 %, lambda 4 mm); Sect. IV C, Eq. 63:
+  # the six-generation pial tree (Murray's law) with the prescribed wall
+  # motion, one wave per panel (d11_frames.py motions)
+  - {type: visual, dur: 4.2, phase: motions, fit: top, headline: "Heartbeats and vasomotion move the artery walls."}
+  # Eqs. 57-58: one element, <Q'> = 2 pi eps^2 omega r_o0^2 L Delta F(l);
+  # Table I(a) re-run (dt = T/100) on the curve
+  - type: visual
+    dur: 4.3
+    phase: single
+    eq_size: 30
+    row_h: 150
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    overlay:
+      - ['\langle Q\rangle = 2\pi\,\varepsilon^2\,\omega\,r_0^2\,L\,\Delta\,F\!\left(\tfrac{2\pi L}{\lambda}\right)', '$\varepsilon$: wall amplitude, $\omega$: angular frequency, $\lambda$: wavelength']  # math keys may have colons
+    headline: "Travelling waves drive a net perivascular flow. In a single segment, an asymptotic estimate predicts it."
+  # Abstract: "a computable theoretical estimate of the net flow induced by
+  # peristaltic motion in perivascular networks"
+  - {type: text, dur: 2.2, bold: true, text: "Can we estimate the net flow in a branching network?"}
+  # Eqs. 34-41 on the tree (net_compare.py: the paper's gamma weights; the
+  # published solver for equal radii reproduced) vs the network simulation
+  # with vasomotion (tree_vaso), every vessel
+  - {type: visual, dur: 4.3, phase: netest, fit: top, headline: "Vessel by vessel, the estimate matches the simulations."}
+  # Sect. IV B, Eq. 61 (estimate_delta.py with the baseline cross-section,
+  # r_o 6 / r_e 13 um, Bojarskaite et al.): eps 0.1, f 0.1 Hz, lambda 4 mm,
+  # the element length that pumps most (L_opt 2550 um): 1.96 um/s; the net
+  # flow goes with the travelling wave (positive <Q> for sin(kx - wt)). The
+  # awake cross-section sits where the sleep card has it (d12_frames.py awake,
+  # variant A)
+  - {type: visual, dur: 4.5, phase: awake, fit: top, fit_group: crosssections, fit_max: 1.0, headline: "Awake, the estimate gives about 2 µm/s."}
+  # Sect. IV B: Bojarskaite et al. -- the low-frequency vascular dynamics
+  # change with sleep; vessel diameter and PVS width differ in REM sleep
+  - {type: text, dur: 1.6, text: "Vasomotion and vessel sizes change in sleep."}
+  # Sect. IV B, Eq. 61 with the REM-sleep and baseline cross-sections
+  # (r_o 7 vs 6 um, r_e 12 vs 13 um): 6.31 vs 1.96 um/s, "a factor of 3.2";
+  # Abstract: "may drive a threefold flow increase" (estimate_delta.py re-run)
+  - {type: visual, dur: 4.8, phase: sleep, fit: top, fit_group: crosssections, fit_max: 1.0, headline: "With REM-sleep vessel sizes, the estimated flow triples."}
+  - {type: tools, dur: 1.2}
+  - type: check  # our runs (README.md) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["One vessel, formula vs simulation (Table I a)", "0.03-0.80 % apart", "the same"]
+      - ["Tree of 63 vessels, estimate vs simulation (root 0.3 %)", "at most 10 % apart", "not reported"]
+      - ["Net speed, baseline (awake) → REM sleep (Eq. 61)", "1.96 → 6.31 µm/s", "1.96 → 6.31 µm/s"]
+    note: "One vessel: 4 wavelengths, Δt = T/100. The published code, with a two-line fix to its network library and the tree script's artery radius corrected, on a workstation. The tree estimate uses the paper's radius weights (Eqs. 38-41)."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the Research Council of Norway (EMIx, 324239), the U.S.-Norway Fulbright Foundation and the US National Institutes of Health (NINDS, 1R01NS120343-01)."

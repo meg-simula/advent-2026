@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>15</b> of 24 doors open · the next one opens on <b>16 December</b>.</p>
+    <p class="status"><b>16</b> of 24 doors open · the next one opens on <b>17 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -115,8 +115,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/14.jpg" alt=""><span class="num">14</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-15" aria-label="15 December, open">
         <img src="media/15.jpg" alt=""><span class="num">15</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="16 December, not open yet">
-        <span class="num">16</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-16" aria-label="16 December, open">
+        <img src="media/16.jpg" alt=""><span class="num">16</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="17 December, not open yet">
         <span class="num">17</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="18 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-16">
+        <video src="media/16.mp4?v=035108cb" poster="media/16.jpg?v=1d3ccb47" controls muted playsinline
+               preload="metadata" aria-label="the paper&#39;s arterial tree as lines with its two wall motions side by side, heartbeat and vasomotion; one vessel&#39;s asymptotic estimate of the net perivascular flow with the simulations on it; the question; the tree with vasomotion coloured by the estimated net speed, beside the network simulation against the asymptotic estimate, one dot per vessel; the awake estimate, 2.0 micrometres per second, with the wave&#39;s frequency, wavelength and amplitude and the vessel length that pumps most; vasomotion and vessel sizes change in sleep; the estimate with REM-sleep vessel sizes, three times the flow"></video>
+        <div class="side">
+          <div class="date"><span class="big">16</span><span class="mon">December</span></div>
+          <p class="question">Can we estimate the net perivascular flow in a branching artery network?</p>
+          <p class="run"><b>Run again:</b> Re-run on a workstation in the published graphnics image, with a two-line patch to the library and one radius in the tree script corrected. The paper&#39;s network estimate matches the simulation to 0.3 % at the root, Table I is reproduced, and the single-vessel estimate gives 1.96 µm/s awake and 6.31 µm/s with REM-sleep vessel sizes, as in the paper.</p>
+          <a class="carousel" href="media/16.pdf?v=b3556e98"><img src="media/16-slides.jpg?v=f58bce24" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Gjerde et al., Journal of Applied Physics, 2023 · <a href="https://doi.org/10.1063/5.0160334">doi.org/10.1063/5.0160334</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/53-peristalsis-sleep">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-15">
         <video src="media/15.mp4?v=6aa0f3de" poster="media/15.jpg?v=80c1180e" controls muted playsinline
                preload="metadata" aria-label="a simulated view of the cortex seen from above, a 1.6 millimetre square of resting tissue with the computed wave just entering at a corner; the tissue at one point as a cube cut into three vertical slices, neurons 50, glial cells 30 and extracellular space 20 percent; the question; the computed extracellular potassium as the wave crosses on the diagonal, 0 to 32 seconds; the change in extracellular space relative to rest, brightening to minus 40 percent, with a probe reading its value; at the probe, traces revealed one at a time; the model next to experiments, one bar per quantity with the measurements since 2016 hatched; what is still hard to measure in experiments; tools and paper"></video>

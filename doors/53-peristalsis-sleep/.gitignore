@@ -1,0 +1,4 @@
+# patched copy of graphnics, recreated by run.sh
+.graphnics/
+# patched copy of the code's simulation/, recreated by run.sh
+.simulation/

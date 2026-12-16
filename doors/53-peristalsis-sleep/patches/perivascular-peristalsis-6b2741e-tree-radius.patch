@@ -1,0 +1,20 @@
+perivascular-peristalsis 6b2741e, simulation/run_interaction_simulation.py:
+the inner (arterial) radius of the tree run. As published it adds two full
+copies of the resting radius, R1 = R1_0 (1 + eps1 sin) + R1_0 (1 + eps2 sin),
+about 2 R1_0 at rest: with the outer radius R2 = beta R1_0 = 3 R1_0 the
+perivascular space is then effectively beta = 1.5, and the wall source
+2 pi R1 dR1/dt doubles. The paper's Eq. (63) and Sect. IV.C intend one
+resting radius with both waves on it: R1 = R1_0 (1 + eps1 sin + eps2 sin).
+One line; nothing else changes. Applied by run.sh to a copy of simulation/.
+(co-author: "Fix the tree-script error".)
+--- a/run_interaction_simulation.py	2026-11-16 21:52:45.617072468 +0100
++++ b/run_interaction_simulation.py	2026-11-16 21:52:45.635708155 +0100
+@@ -63,7 +63,7 @@
+     beta = nxgraph_attribute_to_dolfin(G, 'beta') 
+     
+     # Vasomotion R_0 = R_0(1+epsilon1*sin(k1*s-w1*t)) + R_0(1+epsilon2*sin(k2*s-w2*t))
+-    R1 = R1_0*(1+eps1_*sin(k1_*s_-w1_*t_)) + R1_0*(1+eps2_*sin(k2_*s_-w2_*t_))
++    R1 = R1_0*(1 + eps1_*sin(k1_*s_-w1_*t_) + eps2_*sin(k2_*s_-w2_*t_))
+ 
+     # Source term due to arterial wall motion
+     f = 2.0*np.pi*R1*ufl.diff(R1, t_) # source term
