@@ -1,0 +1,99 @@
+# Door spec for render/compose_door.py: Ellingsrud et al., Front
+# Neuroinform 2020. Hybrid: the KNP-EMI framework (ion
+# concentrations and potentials in every axon and gap), and the paper's
+# ephaptic-coupling result in its 9-axon bundle (Sect. 3.4.1, Figs. 7D and 8):
+# "the strongest ephaptic coupling is due to changes in the Nernst potentials
+# (ionic ephaptic coupling), and not via extracellular potentials (electric
+# ephaptic coupling)" (Discussion). From the eX3 runs of the authors'
+# run_3D_axonbundle.py (door_run.py): (1b) KNP-EMI and (2b) EMI, axons B and
+# C stimulated, 0-50 ms; bundle_data.py -> results/bundle.npz ->
+# bundle_frames.py -> results/frames; traces in results/traces.json.
+reference: "Ellingsrud et al., Frontiers in Neuroinformatics, 2020"
+link: "doi.org/10.3389/fninf.2020.00011"
+paper_pdf: ../../papers/30-ellingsrud2020-frontneuroinform.pdf
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.69]  # title, authors, abstract
+paper_mask: [[0.186, 0.716, 0.272, 0.731]]  # the corresponding author's e-mail address (pdftotext -bbox: x 112-160, y 560-568 of 595 x 780 pt)
+panel:
+  frames: results/frames  # bundle_frames.py: bundle, cut, pot, sec (block as an option)
+tools:
+  - [FEniCS (mixed-dimensional), fenicsproject.org]
+  - [Apptainer on eX3, ex3.simula.no]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code in the image its README names, unchanged, on the eX3 cluster (KNP-EMI 20 h, EMI 4 h, one core each). Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.3492075]
+thumbnail_t: 19.0  # the third volley (43 ms), outer axons firing, K+ high
+cards:
+  # Sect. 2 and 3.4: KNP-EMI tracks the ion concentrations and potentials in
+  # every axon and the extracellular space; Model D: nine axons, 0.2 um wide,
+  # 0.1 um apart. bundle_frames.py (bundle): the computed membrane potential
+  # along each axon (mean per x position), the first 10 ms, length shortened
+  - type: visual
+    dur: 4.0
+    phase: bundle
+    slide_at: 0.3  # the carousel: the first volley halfway along
+    stamp: true
+    slowdown: "length shortened 80×; 10 ms, slowed down 360×"
+    headline: "Neurons fire, sending electrical signals along their axons."  # plain words for a general audience
+  - {type: text, dur: 3.0, bold: true, text: "Eight axons fire around a ninth. What lifts its membrane potential more, the electric field or the potassium?"}
+  # a cut through the bundle at x = 200 um (the plane sweeps there, the far
+  # part fades, the camera turns to face the cut), joined to the potentials
+  # card that follows; all at rest
+  - type: visual
+    dur: 2.5
+    phase: cut
+    slide_at: 0.62  # the carousel: the far part faded, the cut face showing
+    headline: "Potentials inside, across the membranes and outside."
+  # the three potentials on the section during the first
+  # volley, 0.1-8 ms: the intracellular potential inside the axons (grey), the
+  # membrane potential on their membranes, the extracellular potential in the
+  # gaps (uV; both relative to the mean outside potential on the section: the
+  # code fixes the constant by int phi_i = 0); the mesh fades out
+  - type: visual
+    dur: 3.0
+    phase: pot
+    join: true  # straight on from the cut, same headline
+    slide_at: 0.34  # the carousel: 2.8 ms, the outer axons' peak
+    stamp: true
+    slowdown: "8 ms, slowed down 375×"
+    headline: "Potentials inside, across the membranes and outside."
+  # Figs. 7D, 8: three volleys of the eight outer axons (every 20 ms); the
+  # cross-section at x = 200 um: ECS K+ (KNP-EMI) and the membrane potential
+  # on each axon's membrane there (a line, not the whole axon)
+  - type: visual
+    dur: 7.6
+    phase: sec
+    slide_at: 0.86  # the carousel: the third volley (43 ms)
+    stamp: true
+    slowdown: "50 ms, slowed down 150×"
+    headline: "Repeated firing leaves potassium in the extracellular space."
+  # Fig. 7D (axon A, KNP-EMI vs EMI) and Fig. 8B (ECS K+ 0.05 um from A)
+  - type: visual
+    dur: 6.0
+    headline: "The ninth axon doesn't fire, but the potassium lifts it 7 mV."  # the ions add about 7 mV, sustained (−60.9 vs −68.0 mV at 50 ms, the end labels; −67.7 mV at rest); the −58.9 mV peak at 43 ms is field and ions together
+    traces:
+      file: results/traces.json
+      x: t_ms
+      xlabel: "time (ms)"
+      legend: [["with the ions (KNP-EMI)", "#c6ec5a"], ["potentials only (EMI)", "#e8e8e8"]]
+      digits: {VA: 1, VA_emi: 1, Ke_A: 2}
+      series:
+        - [[VA, VA_emi], "membrane potential of the ninth axon", "mV", ["#c6ec5a", "#e8e8e8"], 1.0, 0.0]
+        - [Ke_A, "potassium in the gap beside it", "mM", "#c6ec5a", 1.0, 0.0]
+  - {type: tools, dur: 1.2}
+  - type: check
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    # bundle_data.py on our two eX3 runs; the paper's values read off Figs. 7D
+    # (400 dpi, on its ticks) and 8 (130 dpi)
+    rows:
+      - ["Ninth axon with the ions, highest, at 43 ms (Fig. 7D)", "−58.9 mV", "≈ −58.8 mV"]
+      - ["Ninth axon, potentials only, between volleys (Fig. 7D)", "−67.9 mV", "≈ −67.9 mV"]
+      - ["K⁺ beside it at 15 / 35 / 50 ms, mM (Fig. 8B)", "4.77 / 5.49 / 6.11", "≈ 4.8 / 5.5 / 6.1"]
+      - ["K⁺ reversal potential at its membrane, mV (Fig. 8F)", "−89.0 → −77.7", "≈ −89 → −77.6"]
+    note: "Our re-runs of the published code on the eX3 cluster: KNP-EMI (with the ions) and EMI (potentials only), the eight outer axons stimulated, 0–50 ms."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (Waterscales, 714892) and the Research Council of Norway (DigiBrain, 248828)."

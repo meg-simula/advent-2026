@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>16</b> of 24 doors open · the next one opens on <b>17 December</b>.</p>
+    <p class="status"><b>17</b> of 24 doors open · the next one opens on <b>18 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -117,8 +117,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/15.jpg" alt=""><span class="num">15</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-16" aria-label="16 December, open">
         <img src="media/16.jpg" alt=""><span class="num">16</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="17 December, not open yet">
-        <span class="num">17</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-17" aria-label="17 December, open">
+        <img src="media/17.jpg" alt=""><span class="num">17</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="18 December, not open yet">
         <span class="num">18</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="19 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-17">
+        <video src="media/17.mp4?v=fa4a4f44" poster="media/17.jpg?v=471df2bf" controls muted playsinline
+               preload="metadata" aria-label="the nine-axon bundle along its whole length with the first volley of the eight outer axons travelling (length shortened 80 times), the question, a cut through the bundle at 200 micrometres turning to face the section, the potentials on the section during the first volley (inside the axons, on their membranes, and in the gaps, in microvolts) with its mesh fading out, the section over 50 ms with the computed extracellular potassium rising in three steps and the membrane potential on each axon&#39;s membrane, and the ninth axon&#39;s membrane potential with the ions (KNP-EMI) and with potentials only (EMI), with the potassium beside it; tools and paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">17</span><span class="mon">December</span></div>
+          <p class="question">Eight axons fire around a ninth. What lifts its membrane potential more, the electric field or the potassium?</p>
+          <p class="run"><b>Run again:</b> Re-run on the eX3 cluster with the published code, unchanged: 50 ms of eight axons firing around a ninth, in 20 h 18 min on one core with the ions (KNP-EMI) and 3 h 59 min with potentials only (EMI). At the ninth axon, the membrane potential, the potassium beside it (4 to 6.11 mM) and its reversal potential match Figs. 7D and 8.</p>
+          <a class="carousel" href="media/17.pdf?v=04a2a0c7"><img src="media/17-slides.jpg?v=29eb6695" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Ellingsrud et al., Frontiers in Neuroinformatics, 2020 · <a href="https://doi.org/10.3389/fninf.2020.00011">doi.org/10.3389/fninf.2020.00011</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/30-knp-emi-axons">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-16">
         <video src="media/16.mp4?v=035108cb" poster="media/16.jpg?v=1d3ccb47" controls muted playsinline
                preload="metadata" aria-label="the paper&#39;s arterial tree as lines with its two wall motions side by side, heartbeat and vasomotion; one vessel&#39;s asymptotic estimate of the net perivascular flow with the simulations on it; the question; the tree with vasomotion coloured by the estimated net speed, beside the network simulation against the asymptotic estimate, one dot per vessel; the awake estimate, 2.0 micrometres per second, with the wave&#39;s frequency, wavelength and amplitude and the vessel length that pumps most; vasomotion and vessel sizes change in sleep; the estimate with REM-sleep vessel sizes, three times the flow"></video>
