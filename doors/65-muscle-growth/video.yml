@@ -1,0 +1,116 @@
+# Door spec for render/compose_door.py: Devold et al., PLoS Comput Biol
+# 2026, the paper's realistic muscle of Fig. 6 throughout (the female left
+# biceps femoris long head, a hamstring). Science. The muscle
+# growing over the MWF (DeFreitas) protocol, re-run as published on eX3
+# (ex3/run.sbatch: the Snakefile_realistic.smk runGrowthSimulation rule);
+# frames from views.npz (extract_views.py) by muscle_frames.py. Card text
+# from the paper (sources noted per card). Show, don't tell: few words, the
+# visuals carry the story.
+reference: "Devold et al., PLOS Computational Biology, 2026"
+link: "doi.org/10.1371/journal.pcbi.1014691"
+paper_pdf: results/paper/65-front.pdf  # the published first page, the contact e-mail line whited out (paper_front.py)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.93]  # title, authors and abstract
+panel:
+  frames: results/frames  # muscle_frames.py: muscle, sessions, signal, fibres, growth, uneven
+colorbar:  # the growth card: the computed growth displacement (true size, mm)
+  colors: ["#e3d0c6", "#e9a77f", "#d4592f", "#8a1c17"]  # still tissue in its own colour, more growth warmer (as the door on 4 Dec)
+  clim: [0, 1.54]  # 0 to the largest after nine weeks
+  label: "growth displacement (mm)"
+  lo: "0"
+  hi: "1.54"
+  outline: true
+tools:
+  - [FEniCSx, fenicsproject.org]
+  - [musclex, github.com/ingvilddevold/muscle-growth]
+  - [adios4dolfinx, github.com/jorgensd/adios4dolfinx]
+  - [PyVista, pyvista.org]
+rerun: "The simulation re-runs the openly published code on the paper's realistic muscle (MWF protocol). Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.17902802]
+thumbnail_t: 19.0  # the growth card, late in the weeks
+cards:
+  # Abstract: "Skeletal muscle displays remarkable plasticity, adapting its
+  # size and strength in response to mechanical loading, especially, from
+  # exercise"; muscle_frames.py (muscle): the paper's realistic muscle
+  # (Fig. 5, Visible Human data via Andreassen et al. 2023, CC BY 4.0), its
+  # fibres a0 (the shipped Stokes-flow fibre field) and its mesh; centred
+  # in the panel (no fit)
+  - {type: visual, dur: 2.4, phase: muscle, headline: "Exercise makes muscles grow.", caption: "a hamstring from the Visible Human data (Andreassen et al., 2023): its fibres, its mesh"}
+  # the door's question: the paper's training protocol
+  # and its two answers, how much (Fig. 6C-D) and where (growth across the
+  # fibres, uneven along the muscle, Fig. 6A)
+  - {type: text, dur: 2.6, bold: true, text: "Three sessions a week for eight weeks. How much does the muscle grow?"}
+  # Results, "Coupled model predicts protocol-dependent hypertrophy": the MWF
+  # protocol (DeFreitas: one rest week, then one-hour sessions on days 1, 3
+  # and 5 for eight weeks); muscle_frames.py (sessions): the 24 sessions one by one
+  - {type: visual, dur: 2.8, phase: sessions, headline: "Three sessions a week, for eight weeks."}
+  # Methods, the IGF1-AKT-FOXO-mTOR signalling model (Villota-Narvaez et al.
+  # 2021 parameters, k1 reduced): signal_ode.py runs the authors'
+  # ExerciseModel on the same protocol; IGF1 rises with each session, mTOR
+  # ("promoting synthesis", Results) steps up, the myofibril population z grows
+  - {type: visual, dur: 3.0, phase: signal, headline: "Each session sets off signals that build protein."}
+  # Methods, "From signaling to macroscopic growth through the growth tensor":
+  # F = AG; Eq. (10) G(t) = sqrt(G(t)) I + (1 - sqrt(G(t))) a0 (x) a0 (the
+  # code: theta = growth_factor ** (1 / 2)), "growth occurs
+  # exclusively in the plane perpendicular to the fiber direction"; Eq. (11)
+  # the feedback of the CSA on the synthesis rate (n = 4, K_A = 1)
+  - type: visual
+    dur: 2.8
+    phase: fibres  # muscle_frames.py: the fibres, the mid ring, arrows outward across the fibres
+    fit: top
+    eq_size: 32
+    row_h: 120
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    headline: "Tissue grows at right angles to the fibres."
+    overlay:
+      - ['\mathbf{G}(t) = \sqrt{G(t)}\,\mathbf{I} + \bigl(1 - \sqrt{G(t)}\bigr)\,\boldsymbol{a}_0 \otimes \boldsymbol{a}_0', 'none along the fibre direction $\boldsymbol{a}_0$']  # math keys may have colons
+  # Results, "Anatomically realistic models show protocol-dependent
+  # adaptation and non-uniform growth": the MWF protocol (DeFreitas: one rest
+  # week, then 1 h sessions on days 1, 3, 5 for eight weeks); Fig. 6A
+  # "Growth-induced displacements are amplified 10x for visualization";
+  # cb_at / cb_width: the colour bar in the free space under the muscle, its
+  # title whole, clear of the stats and 60 px from the right edge
+  # muscle_frames.py (growth): the computed displacement, its true size as
+  # colour, x10 on screen, a still camera; the mid cross-section (where the
+  # code measures the CSA) as a ring; the stamp ticks once a week; the
+  # computed volume and mid cross-section area
+  - {type: visual, dur: 6.0, phase: growth, slide_at: 0.6, stamp: true, colorbar: true, cb_at: [636, 735], cb_width: 380, slowdown: "growth ×10 on screen (Fig. 6A)", headline: "Over the weeks, the muscle thickens."}
+  # Author summary: "the complex internal fiber architecture of the muscle
+  # causes it to grow unevenly"; Results: "the subject-specific fiber
+  # orientation directly dictates the direction of expansion at every point",
+  # "peak displacement localized to specific regions of the muscle belly";
+  # muscle_frames.py (uneven): week 9, turning to the other side
+  - {type: visual, dur: 3.0, phase: uneven, stamp: true, colorbar: true, cb_at: [636, 735], cb_width: 380, slowdown: "growth ×10 on screen (Fig. 6A)", headline: "The fibres inside the muscle decide which way it grows."}
+  # Results: "As the muscle CSA increased in response to training, the
+  # mechanical feedback loop progressively downregulated the protein synthesis
+  # rate" (Fig. 6B: "a progressive downregulation of kM"); the run's
+  # growth_results.csv
+  - type: visual
+    dur: 3.2
+    headline: "As it grows, the muscle slows its own growth."
+    traces:
+      file: results/traces.json
+      x: weeks
+      xlabel: "weeks"
+      smooth: true
+      digits: {csa: 1, volume: 1, k1: 4}
+      series:
+        - [csa, "mid cross-section area", "%", "#e8e8e8", 1.0, 0.0]
+        - [volume, "volume", "%", "#e8d7ab", 1.0, 0.0]
+        - [k1, "protein synthesis rate", "/h", "#79d6ae", 1.0, 0.0]
+  - {type: tools, dur: 1.2}
+  - type: check  # our runs vs the paper's Fig. 6C-D (the text: 8-9 % and 3-6 %) and Fig. 4C-E (idealized, read off the plots), MWF
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Volume after nine weeks", "+8.8 %", "≈ 8–9 % (Fig. 6D)"]
+      - ["Mid cross-section area after nine weeks", "+4.1 %", "3–6 % (Fig. 6C)"]
+      - ["The paper's idealized muscle, volume", "+8.3 %", "≈ +8 % (Fig. 4D)"]
+      - ["The idealized muscle, mid cross-section area", "+8.4 %", "≈ +8 % (Fig. 4C)"]
+      - ["The idealized muscle, protein synthesis rate", "0.0084 /h", "≈ 0.0084 /h (Fig. 4E)"]
+    note: "The published code, MWF protocol, nine weeks: the realistic muscle (female left biceps femoris long head) on eX3, the idealized muscle on a workstation."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the Wu Tsai Human Performance Alliance, the Simula–UCSD–University of Oslo SUURPh programme (Norwegian Ministry of Education and Research), the K. G. Jebsen Centre for Brain Fluid Research, Wellcome (313298/Z/24/Z) and the Research Council of Norway (DigiCells, 360005; eX3, 270053)."
