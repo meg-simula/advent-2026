@@ -1,0 +1,4 @@
+# patched copy of the mpet module, recreated by run.sh
+.mpet/
+# the same for the convergence runs, recreated by run_conv.sh
+.mpet-conv/

@@ -36,3 +36,6 @@ headers and the terms of their sources.
 - `doors/09-sphere/torus_lsw.py`: ported from the supplement of Rognes et al.,
   Geoscientific Model Development 2013 (doi:10.5194/gmd-6-2099-2013, CC BY 3.0);
   Copyright (C) 2013 Andrew McRae and Imperial College London
+- `doors/25-mpet-brain/configs/`: from the code supplement of Lee et al., SIAM
+  Journal on Scientific Computing 2019 (Zenodo, doi:10.5281/zenodo.1215636,
+  CC BY 4.0), written by Eleonora Piersanti

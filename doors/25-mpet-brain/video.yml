@@ -1,0 +1,142 @@
+# Door spec for render/compose_door.py: Lee, Piersanti, Mardal, Rognes,
+# SIAM J Sci Comput 2019. The calendar's mathematical door. The
+# published code re-run (the convergence experiments of Tables 1-2 and the
+# 4-network brain run, both formulations); frames: extract_brain.py ->
+# mpet_frames.py; a Lean 4 / Mathlib check of the energy bound of Theorem 3.3
+# without sources (lean/MpetLean/Energy.lean), written for the calendar.
+# Order: Monro on the brain's incompressibility, the question, the moving
+# brain, the problem (the primal method), the fix (the total pressure), its
+# stability estimate and the Lean proof, the optimal rate, then the four
+# networks in the brain (their pressures).
+reference: "Lee et al., SIAM Journal on Scientific Computing, 2019"
+link: "doi.org/10.1137/18M1182395"
+paper_pdf: ../../papers/25-lee2019-sisc.pdf  # published version (CC BY)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.5]  # title, authors and abstract
+paper_stamps: [left]  # the publisher's download line in the left margin
+panel:
+  frames: results/frames  # mpet_frames.py: move, problem, fixed, pressures, compare
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [Waterscapes (mpet), github.com/meg-simula/waterscapes]
+  - [MUMPS, mumps-solver.org]
+  - [Lean 4 + Mathlib, lean-lang.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code, with a one-line API fix. The Lean proof and the visualisation are new."
+links:
+  - [Code, doi.org/10.5281/zenodo.1215636]
+thumbnail_t: 26.0  # the networks card, all four shown
+cards:
+  # Alexander Monro (secundus), Observations on the Structure and Functions of
+  # the Nervous System, Edinburgh 1783, p. 5 (the origin of the Monro-Kellie
+  # doctrine): "For, as the substance of the brain, like that of the other
+  # solids of our body, is nearly incompressible, the quantity of blood within
+  # the head must be the same, or very nearly the same, at all times ..."
+  - type: text
+    dur: 2.0
+    text: "“… the substance of the brain, like that of the other solids of our body, is nearly incompressible …”"
+    source: "Monro, 1783"
+  - {type: text, dur: 1.8, bold: true, text: "Can we simulate nearly incompressible tissue?"}
+  # Sect. 6: the 4-network brain (Colin27, 99,605 cells), total-pressure run,
+  # second and third heartbeats (periodic: |u(x0)| differs by at most 1.1e-4 mm
+  # between them), on a cut through one hemisphere and its ventricle; as the
+  # door on 4 Dec: the tissue in place, coloured by how far it has moved (the
+  # largest on the cut 0.042 mm, at the ventricle wall; the skull side is held
+  # fixed), light arrows x200 on a 3.5 mm grid
+  - type: visual
+    dur: 4.0
+    phase: move
+    slide_at: 0.82
+    stamp: true
+    colorbar: true
+    cb:
+      colors: ["#15110a", "#56401a", "#b4872c", "#e6c35c", "#fcf1cb"]  # MOTION_GOLD, as 4 Dec
+      clim: [0, 0.04]
+      label: "displacement (mm)"
+      lo: "0"
+      mid: "0.02"
+      hi: "0.04"
+      outline: true
+    cb_at: [600, 950]
+    slowdown: "two heartbeats, slowed down 2×; arrows ×200"
+    headline: "With every heartbeat, the brain moves."
+  # Example 1.1 and Table 1 (nu = 0.49999): the standard (primal) mixed
+  # scheme's displacement error falls at rate 2 (2.09, 2.04, 2.03, 2.09)
+  # instead of the optimal 3, "one order suboptimal"; our re-run (run_conv.sh)
+  # reproduces the table
+  - {type: visual, dur: 2.6, phase: problem, fit: top, headline: "For nearly incompressible tissue, the primal finite element method converges at a suboptimal rate."}
+  # Sect. 3.1, eqs (3.1)-(3.3): the total pressure p0 as one additional
+  # unknown; alpha_0 = 1 and alpha . p = p0 + sum_j alpha_j p_j (the paper's
+  # shorthand); as lambda -> infinity the 1/lambda terms vanish smoothly
+  - type: visual
+    dur: 3.2
+    eq_size: 30
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_anchor: top
+    eq_top: 0.10  # room under the headline
+    headline: "Introduce an additional field, the total pressure."
+    equations:
+      - ['p_0 = \lambda \operatorname{div}\mathbf{u} - \sum_{j} \alpha_j p_j', 'total pressure $p_0$, displacement $\mathbf{u}$, network pressures $p_j$']
+      - ['-\operatorname{div}\bigl(2\mu\,\varepsilon(\mathbf{u}) + p_0\,\mathbf{I}\bigr) = \mathbf{f}, \qquad \operatorname{div}\mathbf{u} - \lambda^{-1}\,\alpha\cdot p = 0', '$\alpha\cdot p = p_0 + \sum_j \alpha_j p_j$']
+  # Theorem 3.3 and eq. (3.17) without sources (f = 0, beta = 0, gamma_j = 0);
+  # "robust ... uniform for large Lame parameter lambda, small storage
+  # coefficients c_j" (Introduction), the constant independent of lambda and c_j:
+  # the energy (3.11) at time t is at most the initial energy (the dissipation
+  # terms dropped), for any lambda and any storage coefficients c_j >= 0
+  # plus the bound (3.13) on p0, uniform in lambda: the energy bound alone also
+  # holds for the primal formulation; (3.13) is what the total pressure adds
+  - type: visual
+    dur: 3.4
+    eq_size: 30
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_anchor: top
+    eq_top: 0.10  # room under the headline
+    headline: "The formulation is uniformly stable."
+    equations:
+      - ['E(t) = \|\varepsilon(\mathbf{u}(t))\|^2_{2\mu} + \sum_j \|p_j(t)\|^2_{c_j} + \|\alpha\cdot p(t)\|^2_{\lambda^{-1}}', 'the energy, in weighted norms $\|v\|^2_w = \langle w v, v \rangle$']
+      - ['E(t) \leq E(0)', 'the energy bound, without sources (Theorem 3.3), any $\lambda$, $c_j \geq 0$']
+      - ['\|p_0(t)\| \lesssim \|\varepsilon(\mathbf{u}(t))\|_{2\mu}', 'the total pressure, bounded by the strain for any $\lambda$ (3.13)']
+  # lean/MpetLean/Energy.lean (energy_decay), checked with lake build
+  # (Lean 4.36, Mathlib), no sorry
+  - type: code
+    dur: 3.2
+    size: 28
+    headline: "Checked by Lean."
+    code: |
+      theorem energy_decay
+          -- u, p: a solution of (3.10) without sources
+          -- (symmetric ξ ≥ 0, nonnegative K-forms)
+          (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+          energy Aop c lam α (u t) (p t)
+            ≤ energy Aop c lam α (u 0) (p 0)
+
+      -- ✓ checked by Lean 4 / Mathlib
+    mark: ["energy_decay", "✓ checked by Lean 4 / Mathlib"]
+    caption: "The energy bound of the paper's Theorem 3.3, without sources, for any λ and any storage coefficients. A formal proof written for this calendar (not part of the published code)."
+  # Table 2: the total-pressure scheme is optimal (3.11, 3.06, 3.02, 3.01);
+  # our re-run (run_conv.sh) reproduces the table
+  - {type: visual, dur: 2.4, phase: fixed, fit: top, headline: "The total pressure formulation converges at the optimal rate."}
+  # Sect. 6: the four networks (1 extracellular/CSF, 2 arterial, 3 venous,
+  # 4 capillary), one after the other, each pressure in its own colour on its
+  # own range over the hemisphere and the two heartbeats (0.5th-99.5th
+  # percentile), in 3D on the half brain with the mesh faintly on it; the
+  # second and third heartbeats, as the moving brain
+  - {type: visual, dur: 4.4, phase: pressures, slide_at: 0.9, fit: top, headline: "Four fluid networks, four pressures."}
+  - {type: tools, dur: 1.2}
+  # Sect. 6 and Fig. 4: "the displacement magnitude in the point x0 computed
+  # using the standard formulation is less than half the magnitude computed
+  # using the total pressure formulation"; our re-run of both
+  - {type: visual, dur: 2.0, video: false, phase: compare, slide_at: 0.72, headline: "Same brain, two methods"}
+  - type: check  # our re-runs vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Primal method, displacement L² rates (Table 1)", "2.09, 2.04, 2.03, 2.09", "the same"]
+      - ["Total pressure, displacement L² rates (Table 2)", "3.11, 3.06, 3.02, 3.01", "the same"]
+      - ["Brain: unknowns, primal / total pressure", "666,198 / 695,235", "the same"]
+      - ["Brain: |u(x0)|, primal / total pressure (peak, 3rd cycle)", "0.34", "less than half"]
+    note: "The published scripts on a workstation, serial, in the legacy FEniCS image the code names, with a one-line API fix."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (339643) and the Research Council of Norway (FRINATEK, 250731/F20, Waterscape)."

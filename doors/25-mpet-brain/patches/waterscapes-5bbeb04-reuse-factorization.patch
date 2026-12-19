@@ -1,0 +1,25 @@
+DOLFIN 2018.1 removed the LUSolver parameter 'reuse_factorization' (RuntimeError:
+"Parameter reuse_factorization not found"). The matrix A is assembled once and never
+modified; solver.solve(A, x, b) passes the same Mat to PETSc each step, and PETSc
+keeps the LU factors of an unchanged operator, so dropping the line keeps the
+intended factorisation reuse.
+--- a/mpet/mpetsolver.py
++++ b/mpet/mpetsolver.py
+@@ -410,7 +410,6 @@
+         
+         # Create LU solver and reuse LU factorization
+         solver = LUSolver(A, "mumps")
+-        solver.parameters['reuse_factorization'] = True 
+         
+         while (float(time) < (T - 1.e-9)):
+ 
+--- a/mpet/mpettotalpressuresolver.py
++++ b/mpet/mpettotalpressuresolver.py
+@@ -362,7 +362,6 @@
+         
+         # Create solver
+         solver = LUSolver(A, "mumps")
+-        solver.parameters['reuse_factorization'] = True 
+ 
+         self.up.assign(self.up_)
+ 
