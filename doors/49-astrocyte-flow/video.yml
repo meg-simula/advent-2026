@@ -1,0 +1,56 @@
+# Door spec for render/compose_door.py: Sætra, Ellingsrud & Rognes,
+# PLoS Comput Biol 2023 (20 Dec). Panels gathered by assemble_d2.py into
+# results/frames_d2 from the card scripts: card1_vessels.py (door 12's vessel
+# network, Goirand et al. 2021), card2_cube.py (door 1's cube), card_chain2.py
+# (the fine re-run, fine_run.py, 0-25 s every 10 ms, and M2.npz to 40 s) and
+# card_numbers.py. Wording: M1 and M2 differ only in the flow between
+# astrocytes; water crosses the membranes by osmosis and pressure in both.
+reference: "Sætra et al., PLOS Computational Biology, 2023"
+link: "doi.org/10.1371/journal.pcbi.1010996"
+paper_pdf: ../../papers/49-saetra2023-ploscb.pdf  # published version (CC BY 4.0)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.56]  # title, authors, abstract
+paper_mask: [[0.333, 0.311, 0.465, 0.326]]  # the corresponding author's e-mail
+panel:
+  frames: results/frames_d2
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [ffian, github.com/martejulie/fluid-flow-in-astrocyte-networks]
+  - [NumPy, numpy.org]
+  - [Matplotlib, matplotlib.org]
+  - [PyVista, pyvista.org]
+  - [Reproduction code, github.com/martejulie/fluid-flow-in-astrocyte-networks-analysis]
+rerun: "The simulations re-run the openly published code, unchanged, with the authors' own inputs, on the eX3 cluster and a workstation. Vessel network: Goirand et al. 2021; cortex cube: IARPA MICrONS (both open data). Visualisation is new."
+thumbnail_t: 20.0
+cards:
+  # door 12's network (Goirand et al. 2021): an arteriole and a venule ~300 um apart, then the model's square
+  - {type: visual, dur: 3.5, phase: card1, fit: top, fit_group: card1, headline: "Brain tissue between two blood vessels."}
+  - {type: visual, dur: 0.8, phase: card1, at: 1.0, join: true, slide: false, fit: top, fit_group: card1, headline: "Brain tissue between two blood vessels."}  # a pause on the square
+  # door 1's 5 um cube (MICrONS), then zoomed out to scale in the square
+  - {type: visual, dur: 1.5, phase: card2, span: [0.0, 0.4], fit: top, fit_group: card2, headline: "Neurons, glia and the extracellular space."}
+  - {type: visual, dur: 2.2, phase: card2, span: [0.4, 1.0], join: true, fit: top, fit_group: card2, headline: "Each point holds all three."}
+  - {type: visual, dur: 1.4, phase: card2, at: 1.0, join: true, slide: false, fit: top, fit_group: card2, headline: "Each point holds all three."}  # a pause before the question
+  - {type: text, dur: 3.6, bold: true, text: "Neurons fire. Ions move, potentials shift, cells swell, water flows. How are they coupled?"}
+  # the fine re-run (M2), 648 frames: extracellular K+ -> astrocyte K+ -> osmolarity difference -> swelling -> flow; one title per field
+  - {type: visual, dur: 4.20, phase: chain, span: [0.0000, 0.2234], slide_at: 0.74, fit: top, fit_group: chain, headline: "Firing neurons release potassium."}
+  - {type: visual, dur: 3.70, phase: chain, span: [0.2234, 0.4202], slide_at: 0.70, join: true, fit: top, fit_group: chain, headline: "The astrocytes take it up, and it drifts along their network."}
+  - {type: visual, dur: 3.70, phase: chain, span: [0.4202, 0.6170], slide_at: 0.70, join: true, fit: top, fit_group: chain, headline: "Near the firing neurons, osmosis draws water into the astrocytes. Further away, it flows out."}
+  - {type: visual, dur: 3.70, phase: chain, span: [0.6170, 0.8138], slide_at: 0.70, join: true, fit: top, fit_group: chain, headline: "The astrocytes swell."}
+  - {type: visual, dur: 3.50, phase: chain, span: [0.8138, 1.0000], slide_at: 1.00, join: true, fit: top, fit_group: chain, headline: "Water flows away through the astrocytes and back through the extracellular space."}
+  # peak water speeds within each space at 200 s, with and without osmosis between astrocytes (Table 1, intrinsic)
+  - {type: visual, dur: 3.5, phase: numbers, at: 0, fit: top, headline: "How fast the water moves."}
+  - {type: tools, dur: 1.6}
+  - type: check  # our three eX3 runs vs the paper's Table 1 (t = 200 s; x = 150 um or max over x)
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Astrocyte swelling, M1 / M2 / M3 (%)", "12.90 / 3.74 / 4.55", "12.9 / 3.74 / 4.55"]
+      - ["Largest water flow in the astrocytes (µm/min)", "0.313 / 14.1 / 12.8", "0.31 / 14 / 13"]
+      - ["Largest speed in the astrocytes (µm/min)", "0.713 / 34.1 / 31.0", "0.71 / 34 / 31"]
+      - ["Largest speed in the extracellular space (µm/min)", "1.96 / 75.2 / 68.9", "2.0 / 75 / 69"]
+      - ["Extracellular K⁺ rise at the centre, M1 (mM)", "6.68", "6.68"]
+    note: "M1: pressure moves water between astrocytes. M2: plus osmosis between astrocytes. M3: plus electro-osmosis in the extracellular space."
+  - type: paper
+    dur: 1.6
+    funding: "Supported by the European Research Council (Waterscales, 714892) and the Research Council of Norway (EMIx, 324239)."

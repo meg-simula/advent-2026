@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>19</b> of 24 doors open · the next one opens on <b>20 December</b>.</p>
+    <p class="status"><b>20</b> of 24 doors open · the next one opens on <b>21 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -123,8 +123,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/18.jpg" alt=""><span class="num">18</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-19" aria-label="19 December, open">
         <img src="media/19.jpg" alt=""><span class="num">19</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="20 December, not open yet">
-        <span class="num">20</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-20" aria-label="20 December, open">
+        <img src="media/20.jpg" alt=""><span class="num">20</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="21 December, not open yet">
         <span class="num">21</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="22 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-20">
+        <video src="media/20.mp4?v=bf486e9c" poster="media/20.jpg?v=e64e746d" controls muted playsinline
+               preload="metadata" aria-label="a real network of blood vessels in mouse cortex, moving in to an arteriole and a venule about 300 micrometres apart and the slice of tissue between them; a 5 micrometre cube of cortex from electron microscopy with its neurons, glia and extracellular space, zoomed out until it is a speck to scale in the slice; the question; at the firing neurons, one field after another, each with its own title: extracellular potassium rising, potassium taken up by the astrocytes and drifting along their network, the osmolarity difference that draws water into the astrocytes near the firing neurons and lets it out further away, the astrocytes swelling, and the water flowing away through the astrocytes and back through the extracellular space, with the water crossing the membrane between them; the peak water speeds with and without osmosis between astrocytes; tools and paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">20</span><span class="mon">December</span></div>
+          <p class="question">Neurons fire. Ions move, potentials shift, cells swell, water flows. How are they coupled?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3 with the published code and the authors&#39; reproduction script, unchanged: three 250 s scenarios, each in at most 1 h 30 min on one core. Table 1 is reproduced, and with osmosis between astrocytes the flow is 45 times larger (the paper: 34–45 times). The model&#39;s closed ends force the return flow in the extracellular space.</p>
+          <a class="carousel" href="media/20.pdf?v=ffd688e7"><img src="media/20-slides.jpg?v=deebf79e" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Sætra et al., PLOS Computational Biology, 2023 · <a href="https://doi.org/10.1371/journal.pcbi.1010996">doi.org/10.1371/journal.pcbi.1010996</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/49-astrocyte-flow">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-19">
         <video src="media/19.mp4?v=2070a318" poster="media/19.jpg?v=e186d972" controls muted playsinline
                preload="metadata" aria-label="Monro&#39;s words from 1783 that the brain is nearly incompressible, the question, the brain cut open over two heartbeats with the tissue gold where it moves and light arrows for its motion, the error of the primal finite element method falling too slowly with mesh refinement, the equations with the total pressure, the energy bound and the bound on the total pressure, the Lean proof of the energy bound, the error of the total-pressure method falling at the optimal rate, the pressures of the four fluid networks in 3D appearing one after the other, the tools and the paper"></video>
