@@ -1,0 +1,112 @@
+# Door spec for render/compose_door.py: Berre et al., SIAM J Sci Comput
+# 2024. Methods: the EMI model on a plain background grid, the cell
+# membrane cutting through it (CutFEM), stabilised by ghost penalties; from our
+# re-runs of the paper's scripts (run.sh; README.md): the sensitivity study of
+# Fig. 6d (sensitivity_pde.jl, M = 500; the ghost-penalty weight 0.1 of the
+# figure, configs/sensitivity_pde_M500_g01.jl) and the neuron action potential of
+# section 6.7 / Fig. 7 (EMI_hh_simulate.jl, 0-1.5 ms: the paper's middle grid
+# 78 x 106 x 26, h = 1.45, on eX3 for the action potential and extracellular
+# cards; the coarsest grid's cut cubes on the neuron and mesh cards); frames
+# by cutfem_frames.py. Card text from the paper (sections
+# noted per card).
+reference: "Berre et al., SIAM Journal on Scientific Computing, 2024"
+link: "doi.org/10.1137/23M1580632"
+paper_pdf: ../../papers/55-berre2024-sisc-arxiv.pdf  # arXiv version; the published version is not open access
+paper_page: 1
+paper_crop: [0.0, 0.05, 0.84, 0.490]  # title, authors, abstract, key words and AMS codes, the text block centred; the e-mails are in the footer, outside the crop
+paper_mask: [[0.0, 0.2, 0.09, 0.8]]  # whites out the arXiv identifier in the left margin
+panel:
+  frames: results/frames  # cutfem_frames.py: neuron, close (unused), slide1, slide2, ap, lfp, mesh
+colorbar:  # the action potential card: the computed membrane potential
+  colors: ["#3a3f73", "#5b3f8f", "#a23b8f", "#e0607e", "#f6a05a", "#fde08b"]  # cutfem_frames.V_CMAP
+  clim: [-70, 55]
+  label: "membrane potential (mV)"
+  lo: "−70"
+  mid: "−7.5"
+  hi: "55"
+  outline: true
+tools:
+  - [Gridap, gridap.github.io]
+  - [GridapEmbedded, github.com/gridap/GridapEmbedded.jl]
+  - [STLCutters, github.com/gridap/STLCutters.jl]
+  - [Julia, julialang.org]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code (the paper carries SIAM's reproducibility badge); the neuron on the paper's middle grid (78 × 106 × 26) on the eX3 cluster, with the gating variables at its probe point as an added output. Visualisation is new."
+links:
+  - [Code, doi.org/10.5281/zenodo.8068506]
+  - [Data, neuromorpho.org (NMO 76781)]
+thumbnail_t: 20.3  # the action potential halfway down the neuron
+cards:
+  # The neuron alone on card 1 with the EMI equations small and faint in
+  # the upper right (drawn into the panel frames, cutfem_frames.emi_layer; no
+  # labels), the credit at the bottom; the neuron in its mesh after the
+  # question; the ghost penalty in two steps, with the term the run uses; the
+  # membrane ODE solution at a probe point.
+  # (2.1a-f): the EMI model; 6.7: "The neuron-ECS interface is defined by a
+  # specific neuronal reconstruction meshed to an STL format".
+  - {type: visual, dur: 4.8, phase: neuron, headline: "The EMI equations describe the electrical potential inside and outside excitable cells."}
+  # Abstract: "A key challenge for the EMI model is the generation of
+  # high-quality meshes conforming to the complex geometries of brain cells"
+  - {type: text, dur: 3.0, bold: true, text: "Can we simulate a neuron's electrical activity on a mesh that does not conform to its shape?"}
+  # Abstract: "a structured and easy-to-generate background mesh", ghost
+  # penalties "insensitive to how the membrane surface mesh cuts the
+  # background mesh"; the box, its plain grid and the cubes the membrane
+  # cuts (the run's own)
+  - {type: visual, dur: 3.4, phase: mesh, headline: "The membrane cuts through a structured background mesh."}
+  # 6.2-6.3, Fig. 6d: condition numbers of the PDE step (multi-dimensional),
+  # without and with ghost penalties, as the cell is shifted across one grid
+  # cell; Abstract: ghost penalties "ensure stability ... insensitive to how
+  # the membrane surface mesh cuts the background mesh"; (4.14)-(4.15)
+  - {type: visual, dur: 3.4, phase: slide1, headline: "Slivers of cut squares make the solver fragile …"}  # no-break space: the ellipsis stays with its word; squares: Fig. 6 is 2D (N² square elements)
+  - type: visual
+    dur: 4.0
+    phase: slide2
+    join: true
+    headline: "… but adding ghost penalties keeps it stable."
+    eq_tex: '\usepackage{amsmath}\usepackage{arev}'
+    eq_size: 28
+    row_h: 80
+    overlay:
+      # the term the run uses (multiprimal_unfitted.jl, P1 potentials): the
+      # m = 1 term of (4.15), inside and outside; gamma = 0.1 in Fig. 6d
+      # and in the curve shown
+      - ['g_h(v, w) = \gamma\, h^3 \bigl([\partial_n v], [\partial_n w]\bigr)_{\mathcal{F}_h^g}', '']
+  # 6.7: "To induce an action potential, we apply a stimulus in the time
+  # interval [0, 0.5] in an upper part of the neuron" (the script: on the
+  # membrane where y > 100, t < 0.5 ms; Hodgkin-Huxley membrane everywhere);
+  # Fig. 7d; the inset:
+  # v and the gating variables at the script's probe point (an added output)
+  - {type: visual, dur: 5.8, phase: ap, slide_at: 0.45, stamp: true, colorbar: true, slowdown: "of 1.5 ms", headline: "In the simulation, a stimulus at the top starts a Hodgkin–Huxley action potential that runs down to the cell body …"}
+  # Fig. 7b-c: "Simulated extracellular potential"; the paper's horizontal
+  # slices through the box
+  - type: visual
+    dur: 2.8
+    phase: lfp
+    join: true
+    stamp: true
+    colorbar: true
+    cb: {cmap: berlin, clim: [-0.015, 0.015], label: "extracellular potential (mV)", lo: "−0.015", mid: "0", hi: "0.015", outline: true}
+    headline: "… inducing an extracellular potential."
+  - {type: tools, dur: 1.0}
+  - type: check  # our runs (README.md) vs the paper
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    # paper columns: Figs. 6b and 6d read from the PDF's vector drawing
+    # (fig6_values.py, calibrated on the axes' own ticks); Fig. 7i (raster)
+    # read at 600 dpi on its ticks, the h = 1.45 curve's centre at its peak.
+    # Fig. 6d's stabilised level is ~10x that of the published script's
+    # gamma = 1; ours is the M = 500 run at gamma = 0.1
+    # (configs/sensitivity_pde_M500_g01.jl; README.md). The neuron run uses
+    # the first of the two ODE stabilisations (s1h).
+    rows:
+      - ["Condition number, no ghost penalties (Fig. 6d)", "1.6·10⁶ … 3·10¹⁸", "1.6·10⁶ … > 10¹⁹"]
+      - ["Condition number, with ghost penalties (Fig. 6d)", "1.1·10⁴ … 2.2·10⁴", "1.1·10⁴ … 2.2·10⁴"]
+      - ["Membrane ODE step, no stabilisation (Fig. 6b)", "3·10¹⁶ … 2·10¹⁹", "4·10¹⁶ … 5·10¹⁸"]
+      - ["Membrane ODE step, first stabilisation (Fig. 6b)", "1.8·10³ … 5.5·10³", "the same"]
+      - ["Membrane ODE step, second stabilisation (Fig. 6b)", "16 … 34", "the same"]
+      - ["Neuron on the middle grid, peak at the probe (Fig. 7i)", "38.5 mV, 0.94 ms", "≈ 36.3 mV, 0.91 ms"]
+    note: "Ghost-penalty weight 0.1, as in Fig. 6d (the published script uses 1). The middle grid peaks about 2 mV above Fig. 7i; the coarsest grid is within 0.7 mV of the paper's coarsest curve."
+  - type: paper
+    dur: 1.4
+    funding: "Supported by the Research Council of Norway (EMIx, 324239)."
