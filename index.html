@@ -79,7 +79,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
     <p class="lede">Each door is a short video made by running the paper's openly published code again,
       on a workstation or the eX3 cluster, checking the numbers against the paper and showing what the
       simulations compute. The pipeline was built with Claude Code.</p>
-    <p class="status"><b>20</b> of 24 doors open · the next one opens on <b>21 December</b>.</p>
+    <p class="status"><b>21</b> of 24 doors open · the next one opens on <b>22 December</b>.</p>
   </header>
 
   <section aria-labelledby="h-doors">
@@ -125,8 +125,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
         <img src="media/19.jpg" alt=""><span class="num">19</span><span class="mon">Dec</span></a>
       <a class="tile open" href="#dec-20" aria-label="20 December, open">
         <img src="media/20.jpg" alt=""><span class="num">20</span><span class="mon">Dec</span></a>
-      <div class="tile" aria-label="21 December, not open yet">
-        <span class="num">21</span><span class="mon">Dec</span></div>
+      <a class="tile open" href="#dec-21" aria-label="21 December, open">
+        <img src="media/21.jpg" alt=""><span class="num">21</span><span class="mon">Dec</span></a>
       <div class="tile" aria-label="22 December, not open yet">
         <span class="num">22</span><span class="mon">Dec</span></div>
       <div class="tile" aria-label="23 December, not open yet">
@@ -140,6 +140,21 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--lin
   <section aria-labelledby="h-open">
     <h2 id="h-open">Open doors</h2>
     <div class="open-doors">
+      <article class="door" id="dec-21">
+        <video src="media/21.mp4?v=63800245" poster="media/21.jpg?v=e75513e6" controls muted playsinline
+               preload="metadata" aria-label="an electron-microscopy section of the arteriole, the segmented cells behind it and the mesh made from them, the computed flow in 3D over one heartbeat (streamlines coloured by speed in the cut-away model, tissue moving with its computed motion magnified 20 times), a zoom to one endfoot gap, the question, the computed flow through that gap over one heartbeat for the baseline, 4 times and 8 times stiffer perivascular space side by side (streamlines with arrows, coloured by speed, and a big arrow per case for the total flow through the gaps at that moment), the answer, flow traces for all three cases, the tools and the paper"></video>
+        <div class="side">
+          <div class="date"><span class="big">21</span><span class="mon">December</span></div>
+          <p class="question">The perivascular space around a brain arteriole stiffens. What happens to the flow?</p>
+          <p class="run"><b>Run again:</b> Re-run on eX3: baseline, 4× and 8× stiffer, 12.95 M unknowns over 3 heartbeats, about 30 min and 600 GB each. Peak flow through the endfoot gaps over the three heartbeats 29.1 vs the paper&#39;s 29 µm³/s.</p>
+          <a class="carousel" href="media/21.pdf?v=a7d55645"><img src="media/21-slides.jpg?v=07aa8f94" alt="The door as carousel slides (PDF)"></a>
+          <p class="caption">The slides (tap for the PDF)</p>
+          <p class="paper">Causemann et al., Proceedings of the National Academy of Sciences, 2026 · <a href="https://doi.org/10.1073/pnas.2517059123">doi.org/10.1073/pnas.2517059123</a></p>
+          <p class="links">
+            <a href="https://github.com/meg-simula/advent-2026/tree/main/doors/63-endfoot-stiffness">The code, and how to run it</a>
+          </p>
+        </div>
+      </article>
       <article class="door" id="dec-20">
         <video src="media/20.mp4?v=bf486e9c" poster="media/20.jpg?v=e64e746d" controls muted playsinline
                preload="metadata" aria-label="a real network of blood vessels in mouse cortex, moving in to an arteriole and a venule about 300 micrometres apart and the slice of tissue between them; a 5 micrometre cube of cortex from electron microscopy with its neurons, glia and extracellular space, zoomed out until it is a speck to scale in the slice; the question; at the firing neurons, one field after another, each with its own title: extracellular potassium rising, potassium taken up by the astrocytes and drifting along their network, the osmolarity difference that draws water into the astrocytes near the firing neurons and lets it out further away, the astrocytes swelling, and the water flowing away through the astrocytes and back through the extracellular space, with the water crossing the membrane between them; the peak water speeds with and without osmosis between astrocytes; tools and paper"></video>

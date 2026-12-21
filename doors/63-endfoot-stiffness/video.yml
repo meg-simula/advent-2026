@@ -1,0 +1,105 @@
+# Door spec for render/compose_door.py: Causemann et al., PNAS 2026.
+# Science first (PNAS). The paper's EM-derived mesh cut open, a zoom
+# to one endfoot gap in the paper's Fig. 2H plane, then the computed flow
+# through that gap over one heartbeat for the normal, 4x and 8x stiffer PVS
+# side by side (the paper's Fig. 3 comparison), shown faithfully: the Darcy
+# flux itself, no particles, nothing exaggerated. Card text from the
+# Significance statement, Results and Discussion (sources noted per card).
+reference: "Causemann et al., Proceedings of the National Academy of Sciences, 2026"
+link: "doi.org/10.1073/pnas.2517059123"
+paper_pdf: ../../papers/63-causemann2026-pnas.pdf  # published version (open access)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.43]  # top of the page with its margins, down to the end of the abstract
+paper_stamps: [left]  # the publisher's download line in the left margin
+panel:
+  frames: results/frames3d  # opening.py: open, zoom
+colorbar:  # card 2 and the gap cards: flow speed, as Fig. 2H (streamlines3d.py, gap_flow.py)
+  colors: ["#0b0405", "#332345", "#40498e", "#357ba3", "#38aaac", "#79d6ae", "#def5e5"]  # mako
+  clim: [0, 1]
+  label: "flow speed (µm/s)"
+  lo: "0"
+  mid: "0.5"
+  hi: "≥ 1"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [PETSc, petsc.org]
+  - [MUMPS, mumps-solver.org]
+  - [fTetWild, github.com/wildmeshing/fTetWild]  # made the paper's mesh (cited in the paper)
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code on its open mesh. Post-processing and visualisation are new."
+links:
+  - [Data, "IARPA MICrONS · microns-explorer.org"]
+  - [Code, doi.org/10.5281/zenodo.15303023]
+thumbnail_t: 21.5  # the three panels at peak dilation (answer card)
+cards:
+  # Significance: "Perivascular spaces, formed by astrocyte endfeet wrapping the
+  # vasculature, are high-conduit pathways for brain fluid flow and clearance."
+  # opening.py: the EM section at the cut (the paper's archive), the segmented
+  # cells behind it, then the mesh made from them (EM -> surfaces -> mesh)
+  - {type: visual, dur: 6.1, phase: open, slide_at: 0.3, fit: top, headline: "Astrocyte endfeet wrap the brain's blood vessels, forming perivascular spaces."}
+  # streamlines3d.py: the mesh cut away at the Fig. 2H plane, streamlines of
+  # the computed flux in the PVS and ECS over one beat, coloured by speed as
+  # Fig. 2H ("3D + time flow in this geometry"); its cut face is the
+  # plane of the close-ups that follow
+  - type: visual
+    dur: 2.8
+    frames: results/frames_flow3d
+    phase: flow3d
+    slide_at: 0.25  # peak dilation
+    colorbar: true
+    cb_at: [616, 960]  # bottom right, clear of the model
+    headline: "Each heartbeat moves fluid through these spaces and the tissue around them."
+  # Results: "arteriole dilation ... drives fluid into the surrounding neuropil,
+  # but interestingly, almost exclusively through the endfoot gaps"
+  # opening.py (zoom): the model cut lengthwise at the close-up plane, the
+  # camera moving in to one endfoot gap; the frame marks the close-ups' window
+  - {type: visual, dur: 2.8, phase: zoom, headline: "Fluid crosses mainly through gaps between endfeet."}
+  - {type: text, dur: 2.2, bold: true, text: "The perivascular space stiffens. What happens to the flow?"}
+  # gap_flow.py --frames: one heartbeat (100 ms) over 6 s; the three runs side
+  # by side at the same moment, in-plane streamlines with arrows (match
+  # card 2); the prescribed pulse above; below each panel a big arrow for the
+  # total flow through all the endfoot gaps at that moment (the paper's measure,
+  # as the traces card: show the main direction; it reverses within each beat,
+  # its net over a beat is near zero)
+  - {type: visual, dur: 6.6, frames: results/frames_gap, phase: gap, stamp: true, colorbar: true, slowdown: "one heartbeat, slowed down 66×"}
+  # Discussion: "A soft PVS compresses with vessel dilation and pushes fluid
+  # through the endfoot gaps, while a substantially stiffer PVS ... draws fluid
+  # through the endfoot gaps"; "At a certain PVS stiffness, radial compression
+  # and tangential stretch of the PVS balance each other, resulting in (almost)
+  # no fluid exchange ... at about a fourfold increase in PVS stiffness"; our
+  # runs: gap flow +-27 (baseline), +-6.5 (4x), +-21 (8x) um^3/s. One card for
+  # both (in/out depends on the moment)
+  # cb_at: the colour bar where the card before has it (60 px in, 24 px from
+  # the bottom), clear of the big arrows' labels
+  - {type: visual, dur: 2.8, frames: results/frames_gap, phase: gap, at: 0.25, colorbar: true, cb_at: [60, 951], headline: "Changes in stiffness alter the flow dynamics and directionality."}
+  # flow_metrics.py (the paper's), last heartbeat, as the paper's Fig. 3G;
+  # the code's endfeet_gap_flow counts flow into the PVS as positive, its sign
+  # is flipped here (gap_flow.gap_traces): above zero = out of the PVS
+  - type: visual
+    dur: 3.0
+    headline: "Flow out of the endfoot gaps"  # the sign is stated in the legend
+    traces:
+      file: results/frames_gap/gap_traces.json
+      x: t_ms
+      smooth: true  # a cubic through the 31 outputs of the beat, drawn only
+      xlabel: "time in the heartbeat (ms)"
+      legend: [["above the dashed line: out of the perivascular space; below: in", "#9a9a9a"]]
+      shared_y: true
+      digits: {baseline: 0, x4: 0, x8: 0}
+      series:
+        - [baseline, "baseline", "µm³/s", "#e8e8e8", 1.0, 0.0]
+        - [x4, "4× stiffer", "µm³/s", "#e8d7ab", 1.0, 0.0]
+        - [x8, "8× stiffer", "µm³/s", "#4fc0e6", 1.0, 0.0]
+  - {type: tools, dur: 1.6}
+  - type: check  # from flow_metrics.py on our runs vs the paper's text
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["Peak flow through the endfoot gaps (three beats)", "29.1 µm³/s", "29 µm³/s"]
+      - ["PVS flow speed, 8× stiffer vs baseline", "÷ 2.4", "more than a factor 2"]
+    note: "The published runs (baseline, 4× and 8× stiffer PVS) on the paper's mesh, re-run on eX3."
+  - type: paper
+    dur: 2.0
+    funding: "Supported by Stiftelsen Kristian Gerhard Jebsen (K. G. Jebsen Centre for Brain Fluid Research), Wellcome (313298/Z/24/Z), the Research Council of Norway (EMIx, 324239; eX3, 270053), the European Research Council (aCleanBrain, 101141807), the Chan Zuckerberg Initiative DAF, the South-Eastern Norway Regional Health Authority and the Letten Foundation."
