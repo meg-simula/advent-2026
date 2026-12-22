@@ -1,0 +1,192 @@
+# Door spec for render/compose_door.py: Causemann et al., Nat Commun
+# 2026, the calendar's finale (23 Dec). Science. The
+# paper's Results, section by section, from our eX3 re-run of the published
+# code and data: modelA (baseline) and modelA-strongVM (high perivascular
+# flow), 24 h of tracer each, the CSF production flow and the periarterial
+# net flows (ex3/extract.py -> results/extract/; results/extract_flow/);
+# finale4.py (the paper's own visual style, scripts/make_video.py and
+# plotting_utils.clip_plot; the tracer in gadolinium gold, linear 0-2 mmol/l,
+# everywhere; ex3/extract3d.py -> results/extract3/); finale5.py (the
+# domains one at a time on card 1, the first tracer cards). Card text from
+# the paper (sources noted per card).
+reference: "Causemann et al., Nature Communications, 2026"
+link: "doi.org/10.1038/s41467-026-77174-z"
+paper_pdf: ../../papers/64-causemann2026-natcommun.pdf  # published version (open access)
+paper_page: 1
+paper_crop: [0.0, 0.0, 1.0, 0.42]  # top of the page with its margins, title, authors and abstract
+panel:
+  frames: results/frames  # one folder per phase: finale5.py frames results/frames --phase ...
+colorbar:  # the tracer in the fluid, the tissue and around the vessels: gadolinium gold, linear 0-2 mmol/l (finale4.cb_colors)
+  colors: ["#000000", "#191408", "#332810", "#554318", "#785f20", "#a17d27", "#cf9d2b", "#f2c040", "#f8e77e", "#fbfcda"]
+  clim: [0, 1]
+  label: "tracer (mmol/l)"
+  lo: "0"
+  mid: "1"
+  hi: "2+"
+  outline: true
+tools:
+  - [FEniCS, fenicsproject.org]
+  - [FEniCS_ii, github.com/MiroK/fenics_ii]
+  - [MUMPS, mumps-solver.org]
+  - [Snakemake, snakemake.github.io]
+  - [PyVista, pyvista.org]
+rerun: "The simulations re-run the openly published code on its open data, on eX3. Visualisation is new."
+links:
+  - [Code and data, doi.org/10.5281/zenodo.14749162]
+  # the MRI data behind the meshes (the repo's data/pcbi.1007073.s007-8.nii.gz:
+  # the supporting files of Hodneland et al., PLOS Comput Biol 2019, CC BY 4.0)
+  - ["MRI data, CC BY 4.0", doi.org/10.1371/journal.pcbi.1007073]
+thumbnail_t: 16.6  # the first tracer card at 6 h
+cards:
+  # Results, "A computational framework for intracranial solute transport"
+  # (Fig. 1): "the CSF spaces and brain parenchyma as three-dimensional (3D)
+  # domains and with the PVSs surrounding major surface arteries and veins as
+  # networks of topologically one-dimensional (1D) curves" (Fig. 1B, D-E);
+  # finale5.py (model): the ventricles, then the brain, then the arteries in
+  # their perivascular spaces, then the subarachnoid space (its outer
+  # boundary, denser towards its rim), one at a time, each named in the scene
+  # as it appears (projected labels: fluid-filled ventricles, brain,
+  # vasculature / perivascular networks, surrounding fluid spaces); the whole
+  # head framed from the start, turning slowly; the brain's front surface
+  # only, light, with a denser silhouette (finale5.add_brain
+  # 'front'), so the networks behind it stay visible; the MRI data credit is
+  # on the tools card
+  - {type: visual, dur: 6.0, phase: model, headline: "The brain is surrounded by fluid and supplied by a dense vasculature."}
+  # Results, "In-silico tracer distribution after intrathecal injection": the
+  # model follows "0.5 mmol intrathecally injected Gadobutrol after its
+  # appearance at the craniocervical junction" (Gadobutrol: an MRI contrast
+  # agent; later cards say tracer); the Introduction motivates the work by
+  # "tailored intrathecal delivery of chemotherapies such as methotrexate"
+  - {type: text, dur: 3.6, bold: true, text: "0.5 mmol of contrast agent is injected into the fluid spaces.\nWhen, where, and how does it reach the brain?"}
+  # Results (Fig. 2B): "In this model, after one hour, the in-silico tracer
+  # moves upwards in the SAS frontally of the brainstem, and quickly reaches
+  # the supratentorial regions"; "the CSF space reaches its peak of 1.33
+  # mmol/l after 114 min, followed by the arterial PVS concentration peak
+  # (2.8 mmol/l after 3:46h)" (Fig. 2D); finale5.py (movie): the paper's movie
+  # view of the baseline run (modelA), stop-go through the first hours (to 2,
+  # 4 and 6 h, holding 0.7 s at each): the tracer in the CSF as a volume (the
+  # 3D extracts every 10 min, linear between them; fainter than the movie's,
+  # opacity 0.02 at 2 mmol/l, so the arteries show through), and the arteries
+  # as tubes coloured by the periarterial (PVS) concentration
+  # (transport_frames.conc_at, saved every 120 s) over it; no tissue (the
+  # next card). Compartment colours as the grid (compartments.py option C):
+  # the fluid gold, around the arteries rose, with stacked bars drawn in the
+  # frame (finale5.stacked_legend) instead of the single colour bar
+  - {type: visual, dur: 7.5, phase: movie, stamp: true, slowdown: "after arrival", headline: "In the first hours, it rises in the surrounding fluid and perivascular spaces."}  # the model's time 0: the tracer's first appearance at the craniocervical junction
+  # Fig. 2C: "Sagittal, coronal and axial views of in-silico tracer
+  # concentrations overlaid on T1-weighted magnetic resonance (MR) image after
+  # 1, 6, 12 and 24 h"; Results: "After 24 h, the tracer covers most of the
+  # brain surface (with the exception of some posterior regions) and has
+  # penetrated substantially into the parenchymal tissue", "the concentration
+  # in the parenchyma increases more slowly over the first 24 h, with a final
+  # value of 0.25 mmol/l"; finale5.py (grid): baseline (modelA), sagittal,
+  # coronal and axial slices through the paper's overview origin at 6, 12,
+  # 18 and 24 h, the columns revealed in time order; the fluid gold, the brain
+  # ember orange (compartments.py ember66, deep red to saturated orange, its
+  # top below gold's lightness) per tissue volume (compartments.tissue_bulk: the model's
+  # concentration is the extracellular one, ecs_share 0.2; the paper's slice
+  # figures scale the tissue the same way, overview_plot.py) on its own
+  # scale, 0-0.2 mmol/l (the paper's figure: 0-0.05; ours shows the 24 h
+  # uptake without saturating it: 90 % of the slice values below 0.33), the
+  # arterial network within 2.5 mm of each plane rose, the fluid and the
+  # arteries on 0-2 mmol/l (compartments.py, option C); grey context (the
+  # T1 image is not in the paper's public repository); its own legend
+  - {type: visual, dur: 5.0, phase: grid, headline: "Over the course of 24 hours, it spreads deeper into the brain tissue."}
+  # Results (Fig. 2E): "about 42% of the total amount of tracer remains in the
+  # cranium 24 h post-injection ... CSF (49%), followed by the parenchyma
+  # (31%), the unresolved continuation of the arterial PVS (8% ...), the
+  # venous PVS (7%) and the arterial PVS (5%)". Ours: 41.8 % left, 49 / 31 /
+  # 8 / 7 / 5 % of it; with high PVS flow 39.8 % left, 32 / 48 / 14 / 5 / 1 %.
+  # The ventricles from the 3D extracts (at most 0.13 % of the dose); around
+  # the vessels = arterial + venous PVS + the unresolved continuations; "gone"
+  # counted from what has entered (pvs_effects.py amounts). The baseline
+  # alone, right after the grid; each whole 0-24 h curve fades in,
+  # group by group: the fluid around the brain and the ventricles, the
+  # perivascular spaces, the brain, what has been cleared (amounts_build)
+  - {type: visual, dur: 5.0, phase: amounts, headline: "Within a day, more than half of the tracer has left the head."}
+  # Not in the video (it focuses on the perivascular spaces); the card's frames
+  # are in results/frames/csfflow/, and uncommenting it brings it back:
+  # # Results, "Modeling CSF flow and dispersion induced by pulsatility"
+  # # (Fig. 3A): "we impose a constant CSF inflow of 400 mL/day at the lateral
+  # # ventricle surfaces, representing the average daily physiological CSF
+  # # production rate" (configfiles/sas_flow.yml: 4.63e-9 m^3/s, "0.4 L / day");
+  # # max 1.85 mm/s in the aqueduct, mean 2.6 um/s in the SAS (ours: max 1.84
+  # # mm/s); Fig. 3A caption: "CSF flow is induced by CSF production";
+  # # finale5.py (csfflow): streamlines and cones downstream. After the tracer
+  # # cards (Fig. 2), before the periarterial flow (Figs. 4-5), as the Results
+  # - type: visual
+  #   dur: 4.0
+  #   phase: csfflow
+  #   colorbar: true
+  #   cb: {colors: ["#3e356b", "#3f4c92", "#36699f", "#3484a5", "#359fab", "#42b9ad", "#6ad2ad", "#aee3c0", "#def5e5"], clim: [0, 1], label: "CSF speed (µm/s)", lo: "1", mid: "30", hi: "1000+", outline: true}
+  #   headline: "Producing ~400 mL of cerebrospinal fluid a day sets up a circulation."
+  # Results, "Modeling net flow in human surface periarterial networks"
+  # (Fig. 4): cardiac pulse wave up to 7.51 um/s, strong vasomotion up to
+  # 60.05 um/s (ours: the same); net mean flow in the calendar's blues (N1);
+  # below each network its paper's year and number of branch points (1, 31,
+  # 609: 145 arterial and 464 venous, 3 of them splitting in three,
+  # pvs_hook.bifurcations)
+  - type: visual
+    dur: 6.5
+    phase: pvshook
+    headline: "The perivascular space strikes back: a network of cerebral arteries and veins."
+  # Results, Fig. 5: "we introduce a model variation with higher net flow in
+  # the PVS by adding the contribution from strong ultraslow vasomotion to
+  # that from the cardiac pulse wave"; "At all upstream locations along the
+  # middle cerebral arteries (MCAs) and anterior cerebral artery (ACA), we
+  # found substantially reduced FTAs with higher perivascular flow (Fig. 5B),
+  # up to 2:36 h earlier in the left M2 segment of the MCA". The network only
+  # (the periarterial concentration in rose), baseline (modelA) beside faster
+  # flow (modelA-strongVM), time flowing to 12 h (no stops). Ours: share of the
+  # network reached (c > 0.1 mmol/l) 9 / 16 % at 2 h, 21 / 56 % at 4 h,
+  # 35 / 83 % at 6 h; MCA2-L first arrival 4:44 -> 2:08 h, 2:36 earlier
+  # (pvs_effects.py pvsnet; 7.5 s)
+  - {type: visual, dur: 7.5, phase: pvsnet, stamp: true, headline: "In the model, strong low-frequency vasomotion speeds up the perivascular transport."}  # a model scenario (Fig. 5: strong ultraslow vasomotion added)
+  # Results, Fig. 5: "differences in tracer transport along the PVS translate
+  # to altered distribution patterns on the whole-organ scale". Fig. 5F-H's
+  # layout: sagittal and coronal planes, baseline against faster flow, the
+  # fluid and the brain tissue only, time flowing to 24 h (no stops). The tissue per
+  # volume of tissue (compartments.tissue_bulk, extracellular share 0.2, as
+  # the paper's overview_plot.py) on its own scale, 0-0.2 mmol/l
+  # (compartments.TISSUE_TOP, shared with the grid). Ours
+  # (amounts): at 24 h the brain holds 19 % of the dose with faster flow
+  # against 13 %, the fluid 13 % against 20 % (pvs_effects.py strongflow;
+  # 7.0 s)
+  - {type: visual, dur: 7.0, phase: strongflow, stamp: true, headline: "…which in turn accelerates and shifts the tracer distribution pattern."}
+  # Not in the video (for time); the card's frames are in
+  # results/frames/widepvs/, and uncommenting it brings it back:
+  # # Results, Fig. 7: wider perivascular spaces (outer radius 3 R instead of
+  # # 2 R): "the cardiac and vasomotion-induced net CSF flow velocities drop from
+  # # a mean of 1.05 μm/s to 0.19 μm/s and from 12.87 μm/s to 2.30 μm/s"; "we
+  # # observe later tracer arrival in all MCA segments, with up to 2:04 h later
+  # # arrival in the MCA2s for the high PVS flow scenario". Ours
+  # # (LargePVS against modelA-strongVM, first arrival c > 0.1 mmol/l):
+  # # MCA2-L +2:00 h, MCA2-R +1:48, MCA-L +0:30, MCA-R +0:26 (fig67_fta.json);
+  # # per network vertex the delay grows downstream (median 3.6 h). Fig. 6:
+  # # "neither the time of first arrival nor the time-to-peak is substantially
+  # # affected by the PVS-CSF diffusive permeability at any of the periarterial
+  # # segments considered (BA, MCAs, ACAs)"; ours (modelB2-100): at most 18 min
+  # # at the BA, MCAs, MCA2s and ACA-A2-A3 (pvs_effects.py widepvs)
+  # - type: visual
+  #   dur: 4.0
+  #   phase: widepvs
+  #   colorbar: true
+  #   cb_at: [40, 860]
+  #   cb: {colors: ["#4a4f57", "#1f6f78", "#2fa9a3", "#8fe0c8", "#e6fff4"], clim: [0, 6], label: "arrives later by (h)", lo: "0", mid: "3", hi: "6+", outline: true}
+  #   headline: "In wider perivascular spaces, the pumping weakens and the tracer arrives hours later."
+  - {type: tools, dur: 1.6}
+  - type: check  # our runs vs the paper's text
+    dur: 2.8
+    video: false  # carousel only
+    title: "Checked against the paper"
+    rows:
+      - ["CSF mean peak, baseline", "1.34 mmol/l, 114 min", "1.33, 114 min"]
+      - ["Tracer left in the head at 24 h", "42 %", "42 %"]
+      - ["Of what is left: CSF / tissue / beyond / veins / arteries", "49/31/8/7/5 %", "the same"]
+      - ["Peak net PVS flow, pulse / vasomotion", "7.51 / 60.05 µm/s", "the same"]
+      - ["First arrival, basilar artery, baseline / high flow", "0:52 / 0:58 h", "52 / 58 min"]
+      - ["Earlier arrival, left M2 (middle cerebral)", "2:36 h", "up to 2:36 h"]
+    note: "The published code and data (repo at c216a95) on eX3: the three CSF flow fields in 47 min on 64 cores, the two 24 h tracer runs side by side in 2 h 56 min on 32 cores."
+  - type: paper
+    dur: 2.0
+    funding: "Supported by the Research Council of Norway (EMIx, 324239; DigiCells, 360005; 303362; eX3, 270053), Stiftelsen Kristian Gerhard Jebsen (K. G. Jebsen Centre for Brain Fluid Research) and the European Research Council (aCleanBrain, 101141807)."
